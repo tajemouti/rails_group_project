@@ -21,7 +21,7 @@
 
 # 📖 Recipe App <a name="about-project"></a>
 
-**Recipe App** is a user-friendly web application designed to help users discover, organize, and share their favorite recipes. With an intuitive interface, users can browse a diverse collection of recipes, add their own culinary creations, and explore cooking ideas from a vibrant community.
+**Recipe App** is an easy-to-use web platform created to assist users in finding, organizing, and sharing their favorite recipes. Featuring a straightforward interface, users can peruse a wide variety of recipes, contribute their own culinary masterpieces, and discover new cooking inspirations from an active community.
 
 ## 🛠 Built With <a name="built-with"></a>
 Ruby on Rails, Visual Studia Code, WSL
