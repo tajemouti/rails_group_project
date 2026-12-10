@@ -1,25 +1,44 @@
-<section class="auth-forms">
-  <div class="form-box">
-    <div class="left-food"></div>
-    <div class="right">
-      <h2>Add Food</h2>
-      <%= form_with(model: @food) do |f| %>
-        <div class="field">
-          <%= f.text_field :food, placeholder: "Food name", autofocus: true, required: true %>
-        </div>
+<% content_for(:title, t('foods.add_heading')) %>
 
-        <div class="field">
-          <%= f.text_field :measurement_unit, placeholder: "Measurement unit", required: true %>
-        </div>
+<div class="max-w-xl mx-auto rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm">
+  <h1 class="font-editorial text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mb-6">
+    <%= t('foods.add_heading') %>
+  </h1>
 
-        <div class="field">
-          <%= f.text_field :price, placeholder: "Unit price", required: true %>
-        </div>
-        
-        <div class="actions">
-          <%= f.submit "Add Food" %>
-        </div>
-      <% end %>
+  <%= form_with model: @food, class: "space-y-4" do |f| %>
+    <% if @food.errors.any? %>
+      <div class="rounded-2xl border border-[#C2410C]/30 bg-[#C2410C]/10 p-4 text-sm text-[#9A3412] dark:text-[#FDBA74]">
+        <ul class="list-disc pl-5">
+          <% @food.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= f.label :food, t('foods.name'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+      <%= f.text_field :food, required: true, class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
     </div>
-  </div>
-</section>
+
+    <div class="grid grid-cols-3 gap-3">
+      <div>
+        <%= f.label :measurement_unit, t('foods.unit'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.select :measurement_unit, Food::MEASUREMENT_UNITS, {}, class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm" %>
+      </div>
+      <div>
+        <%= f.label :price, t('foods.price'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.number_field :price, min: 0, required: true, class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm font-mono tabular-nums" %>
+      </div>
+      <div>
+        <%= f.label :quantity, t('foods.quantity'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.number_field :quantity, min: 0, required: true, class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm font-mono tabular-nums" %>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 pt-2">
+      <%= f.submit t('foods.add_btn'), class: "px-6 py-2.5 rounded-full text-sm font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white cursor-pointer" %>
+      <%= link_to t('recipes.form.cancel'), foods_path, class: "px-5 py-2.5 rounded-full text-sm font-semibold border border-[#E8DFD1] dark:border-[#362C26]" %>
+    </div>
+  <% end %>
+</div>

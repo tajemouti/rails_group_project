@@ -1,0 +1,69 @@
+<%= turbo_frame_tag 'ai_sous_chef_result' do %>
+  <div class="rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-5 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="font-editorial text-lg font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+        <%= guidance[:suggestedDish][:name] %>
+      </h3>
+      <div class="flex items-center gap-2">
+        <span class="font-mono tabular-nums text-xs px-2.5 py-1 rounded-full bg-[#E8DFD1]/70 dark:bg-[#221C18] text-[#5C4F46] dark:text-[#D6CCC2]">
+          <%= guidance[:suggestedDish][:prepTime] %>
+        </span>
+        <% if guidance[:source] == 'ai' %>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#C2410C]/15 text-[#C2410C] dark:bg-[#FB923C]/20 dark:text-[#FB923C]">
+            ✦ <%= t('ai_sous_chef.badge_ai') %>
+          </span>
+        <% else %>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/20 dark:text-[#84CC16]">
+            ⚙ <%= t('ai_sous_chef.badge_engine') %>
+          </span>
+        <% end %>
+      </div>
+    </div>
+
+    <p class="text-sm leading-relaxed text-[#5C4F46] dark:text-[#C4B7AA]">
+      <%= guidance[:suggestedDish][:description] %>
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-[#FFFDF9] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26] p-4">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-[#C2410C] dark:text-[#FB923C] mb-3">
+          <%= t('ai_sous_chef.substitutions') %>
+        </h4>
+        <ul class="space-y-2.5 text-xs">
+          <% guidance[:smartSubstitutions].each do |sub| %>
+            <li class="leading-relaxed">
+              <span class="font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= sub[:original] %></span>
+              <span class="text-[#C2410C] dark:text-[#FB923C] mx-1">→</span>
+              <span class="font-medium text-[#4D7C0F] dark:text-[#84CC16]"><%= sub[:substitute] %></span>
+              <p class="text-[#5C4F46] dark:text-[#B8ACA0] mt-0.5"><%= sub[:note] %></p>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl bg-[#FFFDF9] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26] p-4">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-[#4D7C0F] dark:text-[#84CC16] mb-3">
+          <%= t('ai_sous_chef.chef_tips') %>
+        </h4>
+        <ul class="space-y-2 text-xs text-[#5C4F46] dark:text-[#C4B7AA] list-disc pl-4">
+          <% guidance[:chefTips].each do |tip| %>
+            <li class="leading-relaxed"><%= tip %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+
+    <% if guidance[:missingEssentials].present? %>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8DFD1] dark:border-[#362C26]">
+        <span class="text-xs font-semibold text-[#5C4F46] dark:text-[#B8ACA0] mr-1">
+          <%= t('ai_sous_chef.missing_essentials') %>:
+        </span>
+        <% guidance[:missingEssentials].each do |item| %>
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#FFFDF9] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26] text-[#1F1916] dark:text-[#F7F3EC]">
+            + <%= item %>
+          </span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

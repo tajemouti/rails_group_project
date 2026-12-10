@@ -1,106 +1,177 @@
-<section class="hero">
-  <div>
-    <h3><%= @recipe.name%></h3>
-    <div>
-      <div class="recipe-details">
-        <div class="recipes">
-          <div class="recipe-public">
-            <p> Public: </p>
-              <%= form_with url:recipe_path(@recipe.id), :method => :patch do |f| %>
-                <%= f.check_box :public, checked: @recipe.public, onchange: "this.form.submit();" %>
-              <% end %>
+<% content_for(:title, @recipe.name) %>
+
+<div data-controller="recipe-scaler" data-recipe-scaler-base-servings-value="<%= @recipe.servings %>" class="space-y-8">
+  <!-- Recipe Editorial Header -->
+  <section class="rounded-[2rem] overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] shadow-sm">
+    <div class="grid lg:grid-cols-12">
+      <div class="lg:col-span-5 relative min-h-[260px] bg-[#E8DFD1]/30 dark:bg-[#161210]" data-cook-hide>
+        <img src="<%= @recipe.image_path %>" alt="<%= @recipe.name %>" class="w-full h-full object-cover">
+      </div>
+
+      <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C]">
+                <%= @recipe.cuisine %>
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#E8DFD1]/70 dark:bg-[#161210] text-[#5C4F46] dark:text-[#D6CCC2]">
+                <%= @recipe.difficulty %>
+              </span>
+              <span class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
+                <%= t('recipes.by_chef', name: @recipe.user.name) %>
+              </span>
+            </div>
+
+            <% if can?(:update, @recipe) %>
+              <%= render 'recipes/visibility_toggle', recipe: @recipe %>
+            <% end %>
           </div>
-          <p> Preparation time: <%= @recipe.preparation_time %> min</p>
+
+          <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1916] dark:text-[#F7F3EC] leading-tight">
+            <%= @recipe.name %>
+          </h1>
+
+          <p class="mt-3 text-base leading-relaxed text-[#5C4F46] dark:text-[#C4B7AA]">
+            <%= @recipe.description %>
+          </p>
         </div>
-        <p> Cooking time: <%= @recipe.cooking_time %> min </p>
-        <div class="recipe-buttons">
-            <a id="openInventoryModal">Generate shopping list</a>
-            <a id="openRecipeModal">Add ingredient</a>
+
+        <!-- Timing & Interactive Controls -->
+        <div class="space-y-4">
+          <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] border border-[#E8DFD1] dark:border-[#362C26] p-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82] block"><%= t('recipes.prep_time') %></span>
+              <span class="font-mono tabular-nums text-lg font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= @recipe.preparation_time %> min</span>
+            </div>
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82] block"><%= t('recipes.cook_time') %></span>
+              <span class="font-mono tabular-nums text-lg font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= @recipe.cooking_time %> min</span>
+            </div>
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82] block"><%= t('recipes.total_time') %></span>
+              <span class="font-mono tabular-nums text-lg font-semibold text-[#C2410C] dark:text-[#FB923C]"><%= @recipe.total_time %> min</span>
+            </div>
+            <div class="col-span-3 sm:col-span-1">
+              <span class="text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82] block"><%= t('recipes.est_cost') %></span>
+              <span class="font-mono tabular-nums text-lg font-semibold text-[#4D7C0F] dark:text-[#84CC16]">$<%= @recipe.total_price %></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Dynamic Serving-Size Scaler -->
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-1.5">
+              <span class="text-xs font-semibold text-[#5C4F46] dark:text-[#C4B7AA] pl-1"><%= t('recipes.scaler_label') %></span>
+              <button type="button" data-action="click->recipe-scaler#decrement"
+                      class="w-7 h-7 rounded-full bg-[#FFFDF9] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26] font-bold text-sm hover:border-[#C2410C] cursor-pointer">−</button>
+              <span data-recipe-scaler-target="servingsDisplay" class="font-mono tabular-nums text-sm font-bold min-w-[2ch] text-center text-[#C2410C] dark:text-[#FB923C]"><%= @recipe.servings %></span>
+              <button type="button" data-action="click->recipe-scaler#increment"
+                      class="w-7 h-7 rounded-full bg-[#FFFDF9] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26] font-bold text-sm hover:border-[#C2410C] cursor-pointer">+</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Distraction-Free Cook Mode Toggle -->
+              <button
+                type="button"
+                data-recipe-scaler-target="cookModeBtn"
+                data-action="click->recipe-scaler#toggleCookMode"
+                aria-pressed="false"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm cursor-pointer transition-colors"
+              >
+                <span data-recipe-scaler-target="cookModeLabel"
+                      data-idle-label="<%= t('recipes.cook_mode') %>"
+                      data-active-label="<%= t('recipes.cook_mode_active') %>">
+                  <%= t('recipes.cook_mode') %>
+                </span>
+              </button>
+
+              <span data-recipe-scaler-target="progressDisplay"
+                    data-template="<%= t('recipes.cook_progress') %>"
+                    class="font-mono tabular-nums text-xs px-3 py-1.5 rounded-full bg-[#E8DFD1]/60 dark:bg-[#161210] text-[#5C4F46] dark:text-[#C4B7AA]">
+              </span>
+
+              <% if can?(:update, @recipe) %>
+                <%= link_to t('recipes.edit_recipe'), edit_recipe_path(@recipe),
+                    class: "px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] hover:border-[#C2410C]" %>
+              <% end %>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <% if @recipe.recipe_foods.empty? %>
-    <p>No ingredients added yet.</p>
-  <% else %>
-  <table>
-    <thead>
-      <tr>
-        <th>Food</th>
-        <th>Quantity</th>
-        <th>Value</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @recipe.recipe_foods.includes(:food).each do |recipe| %>
-        <tr>
-          <td><%= recipe.food.food %></td>
-          <td><%= recipe.quantity %><%= recipe.food.measurement_unit %></td>
-          <td>$<%= recipe.quantity * recipe.food.price %></td>
-          <td>
-            <% if can? :destroy, recipe %>
-              <%= link_to 'Remove', recipe_recipe_food_path(@recipe.id, recipe.id), data: { turbo_method: :delete, turbo_confirm: 'You are about to remove this recipe food. Do you want to continue?' }, type:"button" %>
+  <!-- Ingredients & Steps Split -->
+  <div class="grid lg:grid-cols-12 gap-8 items-start">
+    <!-- Ingredients Column -->
+    <section class="lg:col-span-5 rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 shadow-sm">
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mb-4">
+        <%= t('recipes.ingredients_heading') %>
+      </h2>
+
+      <%= render 'recipes/ingredients_list', recipe: @recipe, recipe_foods: @recipe_foods %>
+
+      <% if can?(:update, @recipe) %>
+        <div class="mt-6 pt-5 border-t border-[#E8DFD1] dark:border-[#362C26]" data-cook-hide>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#C2410C] dark:text-[#FB923C] mb-3">
+            <%= t('recipes.add_ingredient') %>
+          </h3>
+          <% if @available_foods.any? %>
+            <%= form_with model: [@recipe, @recipe_food], class: "flex flex-col sm:flex-row gap-2.5" do |f| %>
+              <%= f.collection_select :food_id, @available_foods, :id,
+                  ->(food) { "#{food.food} (#{food.measurement_unit})" },
+                  { prompt: t('recipes.select_food') },
+                  { required: true, class: "flex-1 rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm text-[#1F1916] dark:text-[#F7F3EC]" } %>
+              <%= f.number_field :quantity, min: 1, value: 1, required: true, placeholder: t('recipes.quantity'),
+                  class: "w-24 rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm font-mono tabular-nums text-[#1F1916] dark:text-[#F7F3EC]" %>
+              <%= f.submit t('recipes.add_btn'),
+                  class: "px-4 py-2 rounded-xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer" %>
             <% end %>
-          </td>
-        </tr> 
+          <% else %>
+            <p class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
+              <%= t('recipes.need_pantry_hint') %>
+              <%= link_to t('recipes.go_to_pantry'), foods_path, class: "text-[#C2410C] dark:text-[#FB923C] font-semibold underline ml-1" %>
+            </p>
+          <% end %>
+        </div>
       <% end %>
-    </tbody>
-  </table>
-  <% end %>
+    </section>
 
-  <div id="recipeModal" class="modal">
-    <div>
-      <span id='close-button'>x</span>  
-    </div>
-    <div>
-      <h2>Add recipe food</h2>
-      <hr>
-    </div>
+    <!-- Method & Steps Column -->
+    <section class="lg:col-span-7 rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm">
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mb-5">
+        <%= t('recipes.steps_heading') %>
+      </h2>
 
-    <div>
-      <%= form_with url: recipe_recipe_foods_path(params[:id]), scope: :recipe_foods do |f| %>
-        <% if @foods.empty? %>
-          <p>No food added! Please add food.</p>
-        <% else %>
-          <div class="field">
-            <%= f.select :food_id,@foods.collect { |food| [food.food, food.id] }, { :prompt => 'Select food'}, required: true %>
-          </div>
-          <div class="field">
-            <%= f.number_field :quantity, placeholder: "Quantity", required: true %>
-          </div>
-          <div class="actions">
-            <%= f.submit "Add quantity" %>
-          </div>
-        <% end %>
+      <% if @recipe.step_list.any? %>
+        <ol class="space-y-3">
+          <% @recipe.step_list.each_with_index do |step, idx| %>
+            <li data-check-row class="cook-step-item flex items-start gap-4 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-4 transition-all">
+              <input
+                type="checkbox"
+                data-recipe-scaler-target="checkItem"
+                data-action="change->recipe-scaler#toggleCheck"
+                class="mt-1 w-5 h-5 rounded accent-[#4D7C0F] cursor-pointer shrink-0"
+              >
+              <div class="flex-1">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C] dark:text-[#FB923C]">
+                  Step <%= idx + 1 %>
+                </span>
+                <p class="mt-1 text-sm sm:text-base leading-relaxed text-[#1F1916] dark:text-[#F7F3EC]">
+                  <%= step %>
+                </p>
+              </div>
+            </li>
+          <% end %>
+        </ol>
+      <% else %>
+        <p class="text-sm text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('recipes.no_steps') %></p>
       <% end %>
-    </div>
+    </section>
   </div>
 
-  <div id="inventoryModal" class="modal">
-    <div>
-      <span id="close-button-inventory">x</span>
-    </div>
-    <div>
-      <h2>Generating Shopping List</h2>
-      <hr>
-    </div>
-
-    <p>Choose an inventory</p>
-
-    <div>
-      <%= form_with url: shopping_lists_path, method: :get  do |f| %>
-        <div class="field">
-          <%= f.select :inventory_id, @inventories.collect { |inventory| [inventory.name, inventory.id] }, :prompt => 'Select inventory', required: true %>
-        </div>
-        <div class="field">
-          <%= f.hidden_field :recipe_id, value: @recipes.id, required: true %>
-        </div>
-        <div class="actions">
-          <%= f.submit "Generate" %>
-        </div>
-      <% end %>
-    </div>
+  <!-- Contextual AI Sous-Chef for this Recipe -->
+  <div data-cook-hide>
+    <%= render 'ai_sous_chef/panel', recipe: @recipe %>
   </div>
-</section>
+</div>

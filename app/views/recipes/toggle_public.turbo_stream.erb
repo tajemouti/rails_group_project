@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "recipe_visibility_#{@recipe.id}" do %>
+  <%= render 'recipes/visibility_toggle', recipe: @recipe %>
+<% end %>

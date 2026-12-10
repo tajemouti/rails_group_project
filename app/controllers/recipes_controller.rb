@@ -1,60 +1,70 @@
 class RecipesController < ApplicationController
-  before_action :set_recipe, only: %i[show destroy]
+  skip_before_action :authenticate_user!, only: [:show]
+  before_action :set_recipe, only: %i[show edit update destroy toggle_public]
 
   def index
-    @recipes = current_user.recipes
+    @recipes = current_user.recipes.with_summary_stats.recent
+  end
+
+  def show
+    authorize! :read, @recipe
+    @recipe_foods = @recipe.recipe_foods.includes(:food).order(created_at: :asc)
+    @available_foods = current_user ? current_user.foods.alphabetical : Food.none
+    @recipe_food = RecipeFood.new
   end
 
   def new
-    @recipe = Recipe.new
+    @recipe = current_user.recipes.new(servings: 4, cuisine: 'Mediterranean', difficulty: 'Medium', public: true)
   end
 
   def create
     @recipe = current_user.recipes.new(recipe_params)
+    if @recipe.save
+      redirect_to recipe_path(@recipe), notice: t('flash.recipe_created')
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+    authorize! :update, @recipe
+  end
+
+  def update
+    authorize! :update, @recipe
+    if @recipe.update(recipe_params)
+      redirect_to recipe_path(@recipe), notice: t('flash.recipe_updated')
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def toggle_public
+    authorize! :update, @recipe
+    @recipe.update!(public: !@recipe.public)
 
     respond_to do |format|
-      if @recipe.save
-        format.html { redirect_to recipes_url, notice: 'Recipe Added successfully.' }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-      end
+      format.turbo_stream
+      format.html { redirect_to recipe_path(@recipe), notice: t('flash.visibility_updated') }
     end
   end
 
   def destroy
-    @recipe.destroy
     authorize! :destroy, @recipe
-
-    respond_to do |format|
-      format.html { redirect_to recipes_url, notice: 'Recipe removed successfully.' }
-    end
-  end
-
-  def show
-    @foods = current_user.foods
-    @inventories = Inventory.all
-    @recipe = current_user.recipes.includes(:recipe_foods).find(params[:id])
-    @recipes = Recipe.find(params[:id])
-  end
-
-  def update
-    @recipe = Recipe.find(params[:id])
-    if @recipe.public
-      @recipe.update(public: false)
-      flash.now[:notice] = 'Status changed to private.'
-    else
-      @recipe.update(public: true)
-      flash.now[:notice] = 'Status changed to public'
-    end
+    @recipe.destroy!
+    redirect_to recipes_path, notice: t('flash.recipe_deleted'), status: :see_other
   end
 
   private
 
   def set_recipe
-    @recipe = Recipe.find(params[:id])
+    @recipe = Recipe.includes(:user).find(params[:id])
   end
 
   def recipe_params
-    params.require(:recipe).permit(:name, :preparation_time, :cooking_time, :description, :public)
+    params.require(:recipe).permit(
+      :name, :preparation_time, :cooking_time, :description,
+      :public, :cuisine, :difficulty, :servings, :image_key, :steps
+    )
   end
 end

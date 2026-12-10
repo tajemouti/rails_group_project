@@ -1,0 +1,220 @@
+demo_foods:
+  - { food: "Extra Virgin Olive Oil", measurement_unit: "tbsp", price: 2, quantity: 6 }
+  - { food: "Saffron Threads", measurement_unit: "tsp", price: 8, quantity: 0 }
+  - { food: "Preserved Lemons", measurement_unit: "pcs", price: 3, quantity: 1 }
+  - { food: "Free-Range Chicken Thighs", measurement_unit: "pcs", price: 4, quantity: 2 }
+  - { food: "Arborio Rice", measurement_unit: "cups", price: 3, quantity: 1 }
+  - { food: "Wild Porcini Mushrooms", measurement_unit: "g", price: 1, quantity: 2 }
+  - { food: "Fresh Rosemary", measurement_unit: "bunch", price: 2, quantity: 3 }
+  - { food: "Type 00 Bread Flour", measurement_unit: "cups", price: 2, quantity: 2 }
+  - { food: "Heirloom Tomatoes", measurement_unit: "pcs", price: 2, quantity: 2 }
+  - { food: "Sea Bass Fillets", measurement_unit: "pcs", price: 9, quantity: 0 }
+  - { food: "Garlic Cloves", measurement_unit: "cloves", price: 1, quantity: 8 }
+  - { food: "Greek Feta Cheese", measurement_unit: "pcs", price: 5, quantity: 0 }
+  - { food: "Free-Range Eggs", measurement_unit: "pcs", price: 1, quantity: 4 }
+  - { food: "Sicilian Pistachios", measurement_unit: "cups", price: 7, quantity: 0 }
+  - { food: "Artisanal Paccheri Pasta", measurement_unit: "cups", price: 3, quantity: 2 }
+  - { food: "Japanese White Miso", measurement_unit: "tbsp", price: 2, quantity: 1 }
+  - { food: "Purple Aubergine", measurement_unit: "pcs", price: 3, quantity: 1 }
+  - { food: "Dark Valrhona Chocolate", measurement_unit: "cups", price: 6, quantity: 0 }
+  - { food: "Fresh Basil Leaves", measurement_unit: "bunch", price: 2, quantity: 2 }
+  - { food: "Flaky Sea Salt", measurement_unit: "tsp", price: 1, quantity: 10 }
+
+demo_recipes:
+  - name: "Moroccan Saffron & Preserved Lemon Tagine"
+    cuisine: "Moroccan"
+    difficulty: "Medium"
+    servings: 4
+    preparation_time: 25
+    cooking_time: 55
+    public: true
+    image_key: "tagine"
+    description: "Slow-braised chicken thighs infused with Atlas saffron, preserved lemons, and fragrant herbs."
+    steps: |
+      Bloom saffron threads in warm water for 10 minutes until deeply golden.
+      Sear seasoned chicken thighs in extra virgin olive oil inside a heavy tagine or Dutch oven.
+      Fold in crushed garlic, bloomed saffron, and sliced preserved lemon rinds with stock.
+      Cover and braise gently for 45 minutes until tender and the sauce reduces to a glossy glaze.
+      Finish with fresh herbs and serve warm alongside crusty bread.
+    ingredients:
+      Free-Range Chicken Thighs: 6
+      Saffron Threads: 2
+      Preserved Lemons: 3
+      Extra Virgin Olive Oil: 3
+      Garlic Cloves: 4
+
+  - name: "Tuscan Rosemary & Sea Salt Focaccia"
+    cuisine: "Italian"
+    difficulty: "Easy"
+    servings: 6
+    preparation_time: 20
+    cooking_time: 25
+    public: true
+    image_key: "focaccia"
+    description: "Crisp-bottomed, airy olive oil flatbread dimpled with fresh garden rosemary and flaky sea salt."
+    steps: |
+      Whisk warm water, yeast, and olive oil, then fold into Type 00 flour until a shaggy dough forms.
+      Rest and fold the dough twice over 60 minutes until light, elastic, and bubbly.
+      Transfer to an oiled sheet pan, dimple deeply with fingertips, and drizzle with olive oil.
+      Scatter fresh rosemary needles and flaky sea salt evenly across the surface.
+      Bake at 220C for 22-25 minutes until deeply golden and crisp along the edges.
+    ingredients:
+      Type 00 Bread Flour: 4
+      Extra Virgin Olive Oil: 5
+      Fresh Rosemary: 2
+      Flaky Sea Salt: 2
+
+  - name: "Lemon Herb Grilled Mediterranean Sea Bass"
+    cuisine: "Mediterranean"
+    difficulty: "Medium"
+    servings: 2
+    preparation_time: 15
+    cooking_time: 18
+    public: true
+    image_key: "seabass"
+    description: "Crisp-skinned sea bass fillets brushed with garlic-herb oil over charred heirloom tomatoes."
+    steps: |
+      Pat sea bass fillets dry and score the skin lightly with a sharp knife.
+      Mash garlic cloves with olive oil, chopped rosemary, and flaky sea salt.
+      Sear fillets skin-side down in a cast-iron skillet until crisp and golden, about 5 minutes.
+      Blister halved heirloom tomatoes alongside the fish with preserved lemon juice.
+      Plate skin-side up and spoon the warm herb oil over the top.
+    ingredients:
+      Sea Bass Fillets: 2
+      Heirloom Tomatoes: 4
+      Extra Virgin Olive Oil: 3
+      Fresh Rosemary: 1
+      Garlic Cloves: 3
+
+  - name: "Creamy Wild Porcini Mushroom Risotto"
+    cuisine: "Italian"
+    difficulty: "Chef"
+    servings: 4
+    preparation_time: 15
+    cooking_time: 35
+    public: true
+    image_key: "risotto"
+    description: "Velvety Arborio rice slowly coaxed with warm porcini broth, roasted garlic, and sweet basil."
+    steps: |
+      Soak wild porcini mushrooms in hot stock for 15 minutes, then strain and keep broth simmering.
+      Toast Arborio rice in olive oil and minced garlic until the edges turn translucent.
+      Add warm mushroom broth one ladle at a time, stirring gently until absorbed.
+      Fold in sautéed porcini mushrooms during the final 5 minutes of cooking.
+      Rest off the heat for 2 minutes, finish with olive oil and fresh basil.
+    ingredients:
+      Arborio Rice: 3
+      Wild Porcini Mushrooms: 6
+      Garlic Cloves: 3
+      Extra Virgin Olive Oil: 2
+      Fresh Basil Leaves: 1
+
+  - name: "Spiced Cast-Iron Shakshuka with Feta"
+    cuisine: "Levantine"
+    difficulty: "Easy"
+    servings: 4
+    preparation_time: 10
+    cooking_time: 22
+    public: true
+    image_key: "shakshuka"
+    description: "Runny poached eggs nestled in a smoky heirloom tomato sauce crowned with crumbled Greek feta."
+    steps: |
+      Simmer chopped heirloom tomatoes with olive oil and sliced garlic until thick and jammy.
+      Season with sea salt and create four shallow wells in the bubbling sauce.
+      Crack free-range eggs gently into each well and cover the skillet for 6 minutes.
+      Crumble tangy Greek feta over the set whites while yolks remain silky.
+      Top with fresh basil leaves and bring the skillet straight to the table.
+    ingredients:
+      Heirloom Tomatoes: 6
+      Free-Range Eggs: 6
+      Greek Feta Cheese: 2
+      Garlic Cloves: 4
+      Extra Virgin Olive Oil: 2
+
+  - name: "Sicilian Pistachio & Basil Pesto Paccheri"
+    cuisine: "Italian"
+    difficulty: "Easy"
+    servings: 4
+    preparation_time: 12
+    cooking_time: 14
+    public: false
+    image_key: "pesto"
+    description: "Bronze-die paccheri tossed in coarse Bronte pistachio and sweet basil pesto (Chef Reserve)."
+    steps: |
+      Pulse roasted Sicilian pistachios, fresh basil, garlic, and sea salt until coarsely ground.
+      Stream in extra virgin olive oil to form a vibrant, textured pesto.
+      Boil paccheri in salted water until al dente, reserving a cup of pasta water.
+      Toss pasta off the heat with pesto and splashes of pasta water until glossy.
+      Serve immediately with crushed pistachios on top.
+    ingredients:
+      Artisanal Paccheri Pasta: 4
+      Sicilian Pistachios: 2
+      Fresh Basil Leaves: 2
+      Extra Virgin Olive Oil: 3
+      Garlic Cloves: 2
+
+  - name: "Dark Chocolate & Olive Oil Bistro Tart"
+    cuisine: "French"
+    difficulty: "Chef"
+    servings: 8
+    preparation_time: 25
+    cooking_time: 20
+    public: false
+    image_key: "tart"
+    description: "Silky Valrhona ganache infused with fruity olive oil and finished with flaky sea salt."
+    steps: |
+      Blind-bake a crisp flour and olive oil pastry shell until lightly golden.
+      Melt dark Valrhona chocolate gently over a bain-marie until glossy and smooth.
+      Whisk in extra virgin olive oil and egg yolks until emulsified into a satin ganache.
+      Pour into the warm tart shell and chill for 2 hours until sliceable.
+      Finish each slice with a pinch of flaky sea salt right before serving.
+    ingredients:
+      Dark Valrhona Chocolate: 3
+      Type 00 Bread Flour: 2
+      Extra Virgin Olive Oil: 4
+      Free-Range Eggs: 3
+      Flaky Sea Salt: 1
+
+community_recipes:
+  - chef_email: "elena@recipeatelier.app"
+    chef_name: "Chef Elena Moretti"
+    name: "Roasted Ratatouille Provençale"
+    cuisine: "French"
+    difficulty: "Medium"
+    servings: 4
+    preparation_time: 25
+    cooking_time: 45
+    image_key: "ratatouille"
+    description: "Paper-thin ribbons of heirloom tomato and aubergine baked over a garlicky herb confit."
+    steps: |
+      Simmer a quick tomato-garlic base and spread across a ceramic gratin dish.
+      Slice aubergine and heirloom tomatoes into uniform rounds.
+      Arrange vegetables in tight concentric spirals brushed with rosemary olive oil.
+      Roast at 190C for 35 minutes covered, then uncover for 10 minutes to caramelize.
+      Garnish with fresh basil leaves before serving.
+    foods:
+      - { food: "Purple Aubergine", measurement_unit: "pcs", price: 3, quantity: 4, recipe_qty: 2 }
+      - { food: "Heirloom Tomatoes", measurement_unit: "pcs", price: 2, quantity: 6, recipe_qty: 4 }
+      - { food: "Extra Virgin Olive Oil", measurement_unit: "tbsp", price: 2, quantity: 8, recipe_qty: 3 }
+      - { food: "Fresh Rosemary", measurement_unit: "bunch", price: 2, quantity: 2, recipe_qty: 1 }
+
+  - chef_email: "karim@recipeatelier.app"
+    chef_name: "Chef Karim Benali"
+    name: "Caramelized White Miso Glazed Aubergine"
+    cuisine: "Japanese"
+    difficulty: "Easy"
+    servings: 2
+    preparation_time: 10
+    cooking_time: 25
+    image_key: "aubergine"
+    description: "Cross-hatched aubergine halves roasted until meltingly soft and lacquered with white miso."
+    steps: |
+      Halve aubergines lengthwise and score the flesh in a deep diamond pattern.
+      Brush with oil and roast cut-side down at 210C for 18 minutes until tender.
+      Whisk white miso with warm water and grated garlic into a glossy glaze.
+      Flip aubergines, spoon miso glaze generously over the flesh, and broil 4 minutes.
+      Finish with flaky sea salt and serve with steamed rice.
+    foods:
+      - { food: "Purple Aubergine", measurement_unit: "pcs", price: 3, quantity: 4, recipe_qty: 2 }
+      - { food: "Japanese White Miso", measurement_unit: "tbsp", price: 2, quantity: 5, recipe_qty: 3 }
+      - { food: "Garlic Cloves", measurement_unit: "cloves", price: 1, quantity: 6, recipe_qty: 2 }
+      - { food: "Flaky Sea Salt", measurement_unit: "tsp", price: 1, quantity: 5, recipe_qty: 1 }

@@ -1,34 +1,103 @@
-<section class="hero">
-    <h1>Food List</h1>
-    <%= link_to 'Add Food', new_food_path %>
+<% content_for(:title, t('foods.title')) %>
 
-  <% if @foods.empty? %>
-    <p>Please add foods using the Add Food button</p>
-  <% else %>
-  <table>
-    <thead>
-      <tr>
-        <th>Food</th>
-        <th>Measurement Unit</th>
-        <th>Unit Price</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
+<div class="space-y-8">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+        <%= t('foods.title') %>
+      </h1>
+      <p class="mt-1 text-sm text-[#5C4F46] dark:text-[#B8ACA0]">
+        <%= t('foods.subtitle') %>
+      </p>
+    </div>
 
-    <tbody>
-      <% @foods.each do |food| %>
-        <tr>
-          <td><%= food.food %></td>
-          <td><%= food.measurement_unit %></td>
-          <td>$<%= food.price %></td>
-          <td>
-            <% if can? :destroy, food %>
-              <%= link_to 'Delete', food, data: { turbo_method: :delete, turbo_confirm: 'You are about to delete this food! Do you want to continue?' }, type:"button" %>
-            <% end %>
-          </td>
-        </tr>
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] font-mono tabular-nums">
+        <%= @in_stock_count %> <%= t('foods.in_stock') %>
+      </span>
+      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C2410C]/12 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-mono tabular-nums">
+        <%= @low_stock_count %> <%= t('foods.out_of_stock') %>
+      </span>
+      <%= link_to general_shopping_list_path,
+          class: "px-5 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm transition-colors" do %>
+        <%= t('foods.shopping_cta') %> →
       <% end %>
-    </tbody>
-  </table>
-  <% end %>
-</section>
+    </div>
+  </div>
+
+  <!-- Quick Inline Add Form -->
+  <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5 sm:p-6 shadow-sm">
+    <h2 class="text-xs font-semibold uppercase tracking-wider text-[#C2410C] dark:text-[#FB923C] mb-4">
+      + <%= t('foods.add_heading') %>
+    </h2>
+    <%= form_with model: @food, id: 'new_food_form', class: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end" do |f| %>
+      <div class="lg:col-span-4">
+        <%= f.label :food, t('foods.name'), class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.text_field :food, required: true, placeholder: "e.g., Smoked Paprika",
+            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3.5 py-2 text-sm" %>
+      </div>
+      <div class="lg:col-span-2">
+        <%= f.label :measurement_unit, t('foods.unit'), class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.select :measurement_unit, Food::MEASUREMENT_UNITS, {},
+            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm" %>
+      </div>
+      <div class="lg:col-span-2">
+        <%= f.label :price, t('foods.price'), class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.number_field :price, min: 0, required: true,
+            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm font-mono tabular-nums" %>
+      </div>
+      <div class="lg:col-span-2">
+        <%= f.label :quantity, t('foods.quantity'), class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.number_field :quantity, min: 0, required: true,
+            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm font-mono tabular-nums" %>
+      </div>
+      <div class="lg:col-span-2">
+        <%= f.submit t('foods.add_btn'),
+            class: "w-full px-4 py-2 rounded-xl text-sm font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white cursor-pointer transition-colors" %>
+      </div>
+    <% end %>
+  </section>
+
+  <!-- Search Pantry -->
+  <div class="flex items-center justify-between gap-3">
+    <%= form_with url: foods_path, method: :get, local: true, class: "flex-1 max-w-md flex gap-2" do |f| %>
+      <%= f.text_field :q, value: params[:q], placeholder: t('foods.search_placeholder'),
+          class: "flex-1 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-4 py-2 text-sm focus:outline-none focus:border-[#C2410C]" %>
+      <%= f.submit t('filters.apply'),
+          class: "px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] text-white cursor-pointer" %>
+    <% end %>
+  </div>
+
+  <!-- Pantry Inventory Table -->
+  <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] overflow-hidden shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]">
+            <th class="px-5 py-3.5 font-semibold"><%= t('foods.name') %></th>
+            <th class="px-5 py-3.5 font-semibold"><%= t('foods.unit') %></th>
+            <th class="px-5 py-3.5 font-semibold"><%= t('foods.price') %></th>
+            <th class="px-5 py-3.5 font-semibold"><%= t('foods.quantity') %></th>
+            <th class="px-5 py-3.5 font-semibold text-right"><%= t('foods.actions') %></th>
+          </tr>
+        </thead>
+        <tbody id="foods_tbody" class="divide-y divide-[#E8DFD1] dark:divide-[#362C26]">
+          <% if @foods.any? %>
+            <% @foods.each do |food| %>
+              <%= render 'foods/food_row', food: food %>
+            <% end %>
+          <% else %>
+            <tr id="foods_empty_row">
+              <td colspan="5" class="px-5 py-10 text-center text-sm text-[#5C4F46] dark:text-[#B8ACA0]">
+                <%= t('foods.empty_body') %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- AI Sous-Chef Pantry Pairing Companion -->
+  <%= render 'ai_sous_chef/panel', recipe: nil %>
+</div>

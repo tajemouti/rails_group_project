@@ -1,0 +1,11 @@
+<% if notice.present? %>
+  <div class="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[#4D7C0F]/30 bg-[#4D7C0F]/10 dark:bg-[#84CC16]/12 px-4 py-3 text-sm font-medium text-[#365314] dark:text-[#BEF264]">
+    <span><%= notice %></span>
+  </div>
+<% end %>
+
+<% if alert.present? %>
+  <div class="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[#C2410C]/30 bg-[#C2410C]/10 dark:bg-[#FB923C]/15 px-4 py-3 text-sm font-medium text-[#9A3412] dark:text-[#FDBA74]">
+    <span><%= alert %></span>
+  </div>
+<% end %>

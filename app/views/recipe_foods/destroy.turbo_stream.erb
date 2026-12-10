@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "recipe_ingredients_#{@recipe.id}" do %>
+  <%= render 'recipes/ingredients_list', recipe: @recipe, recipe_foods: @recipe_foods %>
+<% end %>

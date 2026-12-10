@@ -1,31 +1,173 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  app:
+    name: "Recipe Atelier"
+    tagline: "Artisanal Cookbook & Smart Kitchen Pantry"
+    description: "Discover Mediterranean & world recipes, scale servings effortlessly, track pantry inventory, and consult your AI Sous-Chef."
+  nav:
+    discover: "Discover"
+    my_recipes: "My Recipes"
+    pantry: "Pantry"
+    shopping_list: "Shopping List"
+    sign_in: "Sign In"
+    sign_up: "Create Account"
+    sign_out: "Sign Out"
+    try_demo: "Try Live Demo"
+    theme_toggle: "Toggle dark or light theme"
+  hero:
+    eyebrow: "Artisanal Culinary Journal"
+    title: "Cook with clarity, waste nothing."
+    subtitle: "Organize signature recipes, scale servings on the fly, auto-generate exact shopping lists from your pantry, and get real-time guidance from your AI Sous-Chef."
+    explore_cta: "Browse Public Recipes"
+    demo_cta: "Try Live Demo Account"
+    demo_hint: "1-click access to Chef Ajrass's pantry & 7 curated recipes"
+    featured_label: "Featured Creation"
+    stats:
+      recipes: "Public Recipes"
+      avg_prep: "Avg. Prep Time"
+      cuisines: "World Cuisines"
+      minutes: "min"
+  filters:
+    search_placeholder: "Search recipes, ingredients, or cuisines..."
+    all_cuisines: "All Cuisines"
+    all_difficulties: "All Levels"
+    any_time: "Any Time"
+    under_30: "Under 30 min"
+    under_45: "Under 45 min"
+    under_60: "Under 60 min"
+    apply: "Filter"
+    reset: "Reset"
+    empty_title: "No recipes match your filters"
+    empty_body: "Try clearing one of the filters or search for another dish."
+  recipes:
+    my_title: "My Culinary Notebook"
+    my_subtitle: "Manage your private drafts and published signature dishes."
+    new_recipe: "New Recipe"
+    edit_recipe: "Edit Recipe"
+    delete_recipe: "Delete"
+    delete_confirm: "Remove this recipe permanently?"
+    view_recipe: "Open Recipe"
+    by_chef: "by %{name}"
+    public_badge: "Public"
+    private_badge: "Private"
+    toggle_public: "Make Public"
+    toggle_private: "Make Private"
+    prep_time: "Prep"
+    cook_time: "Cook"
+    total_time: "Total"
+    servings: "Servings"
+    ingredients_count: "%{count} ingredients"
+    est_cost: "Est. cost"
+    scaler_label: "Scale Servings"
+    cook_mode: "Cook Mode"
+    cook_mode_active: "Exit Cook Mode"
+    cook_progress: "%{done} of %{total} checked"
+    ingredients_heading: "Ingredients"
+    steps_heading: "Method & Steps"
+    no_steps: "No step-by-step instructions added yet."
+    add_ingredient: "Add Ingredient"
+    select_food: "Select from pantry"
+    quantity: "Quantity"
+    add_btn: "Add"
+    remove_btn: "Remove"
+    need_pantry_hint: "Add ingredients to your Pantry first to attach them here."
+    go_to_pantry: "Open Pantry"
+    form:
+      name: "Recipe Title"
+      cuisine: "Cuisine"
+      difficulty: "Difficulty"
+      servings: "Servings"
+      preparation_time: "Preparation Time (min)"
+      cooking_time: "Cooking Time (min)"
+      image_key: "Editorial Artwork"
+      description: "Short Editorial Summary"
+      steps: "Cooking Steps (one step per line)"
+      public: "Publish to Public Discovery"
+      save: "Save Recipe"
+      cancel: "Cancel"
+    empty_title: "Your notebook is waiting for its first dish"
+    empty_body: "Create your own recipe or explore the community collection for inspiration."
+  foods:
+    title: "Smart Pantry Inventory"
+    subtitle: "Track what is on your shelves so Recipe Atelier calculates exact missing ingredients."
+    in_stock: "In Stock"
+    out_of_stock: "Out of Stock"
+    search_placeholder: "Search pantry ingredients..."
+    add_heading: "Quick Add Ingredient"
+    name: "Ingredient"
+    unit: "Unit"
+    price: "Unit Price ($)"
+    quantity: "In Stock Qty"
+    actions: "Actions"
+    add_btn: "Add to Pantry"
+    update_qty: "Save"
+    delete_btn: "Delete"
+    delete_confirm: "Delete this ingredient from your pantry?"
+    empty_title: "Your pantry is empty"
+    empty_body: "Add ingredients above to start tracking stock and generating shopping lists."
+    shopping_cta: "Generate Shopping List"
+  shopping:
+    title: "General Shopping List"
+    subtitle: "Automatically calculated across all your recipes against your current pantry stock."
+    missing_items: "Missing Items"
+    estimated_total: "Estimated Total"
+    checked_progress: "Basket Progress"
+    export_csv: "Export CSV"
+    export_txt: "Export TXT"
+    print: "Print List"
+    ingredient: "Ingredient"
+    needed: "Needed"
+    in_pantry: "In Pantry"
+    to_buy: "To Buy"
+    est_price: "Est. Cost"
+    empty_title: "Your pantry is fully stocked!"
+    empty_body: "Every ingredient needed across your recipes is already available on your shelves."
+  ai_sous_chef:
+    title: "AI Sous-Chef"
+    subtitle: "Instant pantry pairings, smart ingredient swaps, and pro kitchen techniques."
+    focus_placeholder: "Ask a culinary question (e.g., quick dinner, vegetarian swap, wine pairing)..."
+    ask_btn: "Ask Sous-Chef"
+    thinking: "Simmering culinary advice..."
+    badge_ai: "AI Sous-Chef"
+    badge_engine: "Culinary Engine"
+    suggested_dish: "Suggested Dish"
+    substitutions: "Smart Substitutions"
+    chef_tips: "Chef Technique Tips"
+    missing_essentials: "Pantry Boosters"
+  auth:
+    sign_in_title: "Welcome Back, Chef"
+    sign_in_subtitle: "Sign in to manage your pantry, recipes, and automated shopping list."
+    sign_up_title: "Join Recipe Atelier"
+    sign_up_subtitle: "Create your personal cookbook and smart kitchen inventory."
+    name: "Full Name"
+    email: "Email Address"
+    password: "Password"
+    password_confirmation: "Confirm Password"
+    remember_me: "Keep me signed in"
+    sign_in_btn: "Sign In"
+    sign_up_btn: "Create Account"
+    or_divider: "or explore instantly"
+    no_account: "New to Recipe Atelier?"
+    have_account: "Already have an account?"
+  loader:
+    loading: "Preparing your kitchen..."
+    cold_start: "Waking up the Render server (free tier cold start can take up to 30s)..."
+    dismiss: "Dismiss"
+  footer:
+    credit: "Designed & Built by Ajrass Tajemouti"
+    install_app: "Install App"
+    installed: "App Installed"
+    portfolio: "Portfolio"
+    github: "GitHub"
+  flash:
+    unauthorized: "You are not authorized to perform that action."
+    demo_signed_in: "Signed in as %{name} (Live Demo). Explore recipes, pantry, and shopping list!"
+    recipe_created: "Recipe added to your culinary notebook."
+    recipe_updated: "Recipe updated successfully."
+    recipe_deleted: "Recipe removed from your notebook."
+    visibility_updated: "Recipe visibility updated."
+    ingredient_added: "Ingredient added to recipe."
+    ingredient_updated: "Ingredient quantity updated."
+    ingredient_removed: "Ingredient removed from recipe."
+    food_created: "Ingredient added to your pantry."
+    food_updated: "Pantry quantity updated."
+    food_deleted: "Ingredient removed from your pantry."

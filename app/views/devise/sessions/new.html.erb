@@ -1,34 +1,53 @@
-<section class="auth-forms">
-  <div class="form-box">
-  <div class="left"></div>
-  <div class="right">
-    <h2>Log in</h2>
+<% content_for(:title, t('auth.sign_in_title')) %>
 
-    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-      <div class="field">
-        <%= f.label :email %><br />
-        <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-      </div>
+<div class="max-w-md mx-auto rounded-[2rem] border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-7 sm:p-9 shadow-md">
+  <div class="text-center mb-6">
+    <img src="/favicon.svg" alt="" class="w-12 h-12 mx-auto rounded-2xl shadow-sm mb-3">
+    <h1 class="font-editorial text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC]"><%= t('auth.sign_in_title') %></h1>
+    <p class="mt-1.5 text-sm text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('auth.sign_in_subtitle') %></p>
+  </div>
 
-      <div class="field">
-        <%= f.label :password %><br />
-        <%= f.password_field :password, autocomplete: "current-password" %>
-      </div>
+  <!-- Prominent 1-Click Recruiter Demo -->
+  <%= button_to demo_session_path, method: :post,
+      form: { data: { action: 'submit->loader#triggerImmediate' } },
+      class: "w-full py-3 px-5 rounded-full text-sm font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm cursor-pointer transition-colors mb-5" do %>
+    ✦ <%= t('hero.demo_cta') %>
+  <% end %>
 
-      <% if devise_mapping.rememberable? %>
-        <div class="remember-me">
-          <%= f.check_box :remember_me %>
-          <%= f.label :remember_me %>
-        </div>
-      <% end %>
+  <div class="relative flex items-center justify-center my-5">
+    <div class="border-t border-[#E8DFD1] dark:border-[#362C26] w-full"></div>
+    <span class="bg-[#FFFDF9] dark:bg-[#221C18] px-3 text-xs uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82] whitespace-nowrap">
+      <%= t('auth.or_divider') %>
+    </span>
+    <div class="border-t border-[#E8DFD1] dark:border-[#362C26] w-full"></div>
+  </div>
 
-      <div class="actions">
-        <%= f.submit "Log in" %>
-      </div>
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4" }) do |f| %>
+    <div>
+      <%= f.label :email, t('auth.email'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+    </div>
+
+    <div>
+      <%= f.label :password, t('auth.password'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+      <%= f.password_field :password, autocomplete: "current-password", required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <label class="flex items-center gap-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
+        <%= f.check_box :remember_me, class: "rounded accent-[#C2410C]" %>
+        <span><%= t('auth.remember_me') %></span>
+      </label>
     <% end %>
 
-    <%= render "devise/shared/links" %>
-  </div>
-  </div>
+    <%= f.submit t('auth.sign_in_btn'),
+        class: "w-full py-3 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors" %>
+  <% end %>
 
-</section>
+  <p class="mt-6 text-center text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
+    <%= t('auth.no_account') %>
+    <%= link_to t('nav.sign_up'), new_user_registration_path, class: "font-semibold text-[#C2410C] dark:text-[#FB923C] hover:underline ml-1" %>
+  </p>
+</div>

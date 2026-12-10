@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-linen: #FBF8F3;
+  --color-cream: #FFFDF9;
+  --color-sand: #E8DFD1;
+  --color-espresso: #1F1916;
+  --color-walnut: #5C4F46;
+  --color-terracotta: #C2410C;
+  --color-paprika: #EA580C;
+  --color-terracotta-glow: #FB923C;
+  --color-olive: #4D7C0F;
+  --color-herb: #65A30D;
+  --color-sage: #84CC16;
+  --color-cast-iron: #161210;
+  --color-bistro: #221C18;
+  --color-bistro-border: #362C26;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-linen);
+    color: var(--color-espresso);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    background-color: var(--color-cast-iron);
+    color: #F7F3EC;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Turbo 8 progress bar in Terracotta gradient */
+.turbo-progress-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #C2410C 0%, #EA580C 55%, #FB923C 100%);
+  box-shadow: 0 0 10px rgba(234, 88, 12, 0.45);
+}
+
+/* Cook Mode focus styling */
+.cook-mode-active [data-cook-hide] {
+  display: none !important;
+}
+
+.cook-mode-active .cook-step-item {
+  padding: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+@media print {
+  header, footer, nav, [data-no-print] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}

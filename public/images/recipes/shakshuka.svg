@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="bg-shakshuka" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#451A03"/>
+      <stop offset="1" stop-color="#B91C1C"/>
+    </linearGradient>
+    <radialGradient id="glow-shakshuka" cx="0.5" cy="0.45" r="0.55">
+      <stop stop-color="#FDE68A" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#451A03" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg-shakshuka)"/>
+  <rect width="800" height="520" fill="url(#glow-shakshuka)"/>
+  <circle cx="110" cy="95" r="120" fill="#FDE68A" fill-opacity="0.08"/>
+  <circle cx="710" cy="440" r="150" fill="#84CC16" fill-opacity="0.1"/>
+  <circle cx="400" cy="275" r="165" fill="#1F1916"/><rect x="550" y="258" width="95" height="34" rx="17" fill="#1F1916"/><circle cx="400" cy="275" r="142" fill="#DC2626"/><g><circle cx="345" cy="245" r="34" fill="#FFFDF9"/><circle cx="345" cy="245" r="15" fill="#F59E0B"/><circle cx="452" cy="252" r="34" fill="#FFFDF9"/><circle cx="452" cy="252" r="15" fill="#F59E0B"/><circle cx="395" cy="332" r="34" fill="#FFFDF9"/><circle cx="395" cy="332" r="15" fill="#F59E0B"/></g><g fill="#FBF8F3"><rect x="392" y="218" width="16" height="16" rx="3"/><rect x="435" y="315" width="14" height="14" rx="3"/><rect x="315" y="305" width="14" height="14" rx="3"/></g>
+  <rect x="36" y="428" width="728" height="60" rx="16" fill="#161210" fill-opacity="0.32"/>
+  <text x="58" y="456" fill="#FFFDF9" font-family="Georgia, serif" font-size="22" font-weight="700">Cast-Iron Shakshuka</text>
+  <text x="58" y="478" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="13" letter-spacing="0.08em">SPICED TOMATO & GREEK FETA</text>
+</svg>

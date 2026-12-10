@@ -1,15 +1,79 @@
 class Recipe < ApplicationRecord
+  CUISINES = %w[Mediterranean Moroccan Italian French Japanese Levantine].freeze
+  DIFFICULTIES = %w[Easy Medium Chef].freeze
+  IMAGE_KEYS = %w[
+    tagine focaccia seabass ratatouille risotto
+    shakshuka aubergine pesto tart
+  ].freeze
+
   belongs_to :user
   has_many :recipe_foods, foreign_key: :recipe_id, dependent: :destroy
+  has_many :foods, through: :recipe_foods
 
   validates :name, :preparation_time, :cooking_time, :description, presence: true
+  validates :preparation_time, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
+  validates :cooking_time, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
+  validates :servings, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 24 }
+  validates :cuisine, inclusion: { in: CUISINES }, allow_blank: true
+  validates :difficulty, inclusion: { in: DIFFICULTIES }, allow_blank: true
+
+  scope :public_only, -> { where(public: true) }
+  scope :recent, -> { order(updated_at: :desc) }
+  scope :with_summary_stats, lambda {
+    left_joins(recipe_foods: :food)
+      .select(
+        'recipes.*',
+        'COUNT(recipe_foods.id) AS total_food_items_count',
+        'COALESCE(SUM(recipe_foods.quantity * foods.price), 0) AS total_food_price_sum'
+      )
+      .group('recipes.id')
+  }
+  scope :filter_by_query, lambda { |query|
+    return all if query.blank?
+
+    pattern = "%#{sanitize_sql_like(query.strip)}%"
+    where('recipes.name ILIKE :q OR recipes.description ILIKE :q OR recipes.cuisine ILIKE :q', q: pattern)
+  }
+  scope :filter_by_cuisine, ->(cuisine) { cuisine.present? ? where(cuisine: cuisine) : all }
+  scope :filter_by_difficulty, ->(difficulty) { difficulty.present? ? where(difficulty: difficulty) : all }
+  scope :filter_by_max_time, lambda { |max_time|
+    return all if max_time.blank? || max_time.to_i <= 0
+
+    where('(recipes.preparation_time + recipes.cooking_time) <= ?', max_time.to_i)
+  }
 
   def self.calculate_total_amount(recipe)
-    total_amount = 0
-    recipe.recipe_foods.includes(:food).each do |recipe_food|
-      food = recipe_food.food
-      total_amount += recipe_food.quantity * food.price
+    recipe.total_price
+  end
+
+  def total_time
+    preparation_time.to_i + cooking_time.to_i
+  end
+
+  def total_food_items
+    if has_attribute?(:total_food_items_count)
+      self[:total_food_items_count].to_i
+    else
+      recipe_foods.size
     end
-    total_amount
+  end
+
+  def total_price
+    if has_attribute?(:total_food_price_sum)
+      self[:total_food_price_sum].to_i
+    else
+      recipe_foods.joins(:food).sum('recipe_foods.quantity * foods.price').to_i
+    end
+  end
+
+  def step_list
+    return [] if steps.blank?
+
+    steps.split(/\r?\n+/).map(&:strip).reject(&:blank?)
+  end
+
+  def image_path
+    key = IMAGE_KEYS.include?(image_key) ? image_key : IMAGE_KEYS[id.to_i % IMAGE_KEYS.length]
+    "/images/recipes/#{key}.svg"
   end
 end

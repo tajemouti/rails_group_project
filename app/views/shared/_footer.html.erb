@@ -1,0 +1,41 @@
+<footer class="mt-16 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#5C4F46] dark:text-[#B8ACA0]">
+    <div class="flex items-center gap-3">
+      <img src="/favicon.svg" alt="" class="w-7 h-7 rounded-lg">
+      <div>
+        <p class="font-medium text-[#1F1916] dark:text-[#F7F3EC]">
+          <a href="https://ajrass.vercel.app" target="_blank" rel="noopener noreferrer" class="hover:text-[#C2410C] dark:hover:text-[#FB923C] transition-colors">
+            <%= t('footer.credit') %>
+          </a>
+        </p>
+        <p class="text-xs text-[#5C4F46] dark:text-[#9A8E82]">
+          Ruby on Rails 7.2 · PostgreSQL · Tailwind CSS v4 · Hotwire
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        data-pwa-install-target="installBtn"
+        data-action="click->pwa-install#install"
+        data-installed-label="<%= t('footer.installed') %>"
+        class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#4D7C0F]/20 cursor-pointer transition-colors"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        <%= t('footer.install_app') %>
+      </button>
+
+      <a href="https://ajrass.vercel.app" target="_blank" rel="noopener noreferrer"
+         class="px-3 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] transition-colors">
+        <%= t('footer.portfolio') %>
+      </a>
+      <a href="https://github.com/tajemouti" target="_blank" rel="noopener noreferrer"
+         class="px-3 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] transition-colors">
+        <%= t('footer.github') %>
+      </a>
+    </div>
+  </div>
+</footer>

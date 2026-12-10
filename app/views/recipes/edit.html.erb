@@ -1,0 +1,8 @@
+<% content_for(:title, t('recipes.edit_recipe')) %>
+
+<div class="max-w-3xl mx-auto rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm">
+  <h1 class="font-editorial text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mb-6">
+    <%= t('recipes.edit_recipe') %>
+  </h1>
+  <%= render 'form', recipe: @recipe %>
+</div>

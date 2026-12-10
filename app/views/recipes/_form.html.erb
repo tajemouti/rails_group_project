@@ -1,0 +1,79 @@
+<%= form_with model: recipe, class: "space-y-6" do |f| %>
+  <% if recipe.errors.any? %>
+    <div class="rounded-2xl border border-[#C2410C]/30 bg-[#C2410C]/10 p-4 text-sm text-[#9A3412] dark:text-[#FDBA74]">
+      <ul class="list-disc pl-5 space-y-1">
+        <% recipe.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div class="sm:col-span-2">
+      <%= f.label :name, t('recipes.form.name'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.text_field :name, required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
+    </div>
+
+    <div>
+      <%= f.label :cuisine, t('recipes.form.cuisine'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.select :cuisine, Recipe::CUISINES, {},
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC]" %>
+    </div>
+
+    <div>
+      <%= f.label :difficulty, t('recipes.form.difficulty'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.select :difficulty, Recipe::DIFFICULTIES, {},
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC]" %>
+    </div>
+
+    <div>
+      <%= f.label :preparation_time, t('recipes.form.preparation_time'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.number_field :preparation_time, min: 0, required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm font-mono tabular-nums" %>
+    </div>
+
+    <div>
+      <%= f.label :cooking_time, t('recipes.form.cooking_time'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.number_field :cooking_time, min: 0, required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm font-mono tabular-nums" %>
+    </div>
+
+    <div>
+      <%= f.label :servings, t('recipes.form.servings'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.number_field :servings, min: 1, max: 24, required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm font-mono tabular-nums" %>
+    </div>
+
+    <div>
+      <%= f.label :image_key, t('recipes.form.image_key'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.select :image_key, Recipe::IMAGE_KEYS.map { |k| [k.titleize, k] }, { include_blank: 'Auto' },
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= f.label :description, t('recipes.form.description'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.text_area :description, rows: 3, required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= f.label :steps, t('recipes.form.steps'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.text_area :steps, rows: 5,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+    </div>
+
+    <div class="sm:col-span-2 flex items-center gap-3">
+      <%= f.check_box :public, class: "w-4 h-4 rounded accent-[#4D7C0F]" %>
+      <%= f.label :public, t('recipes.form.public'), class: "text-sm font-medium text-[#1F1916] dark:text-[#F7F3EC]" %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3 pt-2">
+    <%= f.submit t('recipes.form.save'),
+        class: "px-6 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer" %>
+    <%= link_to t('recipes.form.cancel'), recipes_path,
+        class: "px-5 py-2.5 rounded-full text-sm font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#5C4F46] dark:text-[#D6CCC2]" %>
+  </div>
+<% end %>

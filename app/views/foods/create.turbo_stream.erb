@@ -1,0 +1,4 @@
+<%= turbo_stream.remove 'foods_empty_row' %>
+<%= turbo_stream.prepend 'foods_tbody' do %>
+  <%= render 'foods/food_row', food: @food %>
+<% end %>

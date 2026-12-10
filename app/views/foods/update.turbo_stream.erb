@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "food_row_#{@food.id}" do %>
+  <%= render 'foods/food_row', food: @food %>
+<% end %>

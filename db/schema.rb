@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2023_11_21_103331) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_10_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -21,6 +21,8 @@ ActiveRecord::Schema[7.1].define(version: 2023_11_21_103331) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id"
+    t.integer "quantity", default: 1, null: false
+    t.index ["user_id", "food"], name: "index_foods_on_user_id_and_food"
     t.index ["user_id"], name: "index_foods_on_user_id"
   end
 
@@ -51,6 +53,7 @@ ActiveRecord::Schema[7.1].define(version: 2023_11_21_103331) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["food_id"], name: "index_recipe_foods_on_food_id"
+    t.index ["recipe_id", "food_id"], name: "index_recipe_foods_on_recipe_id_and_food_id", unique: true
     t.index ["recipe_id"], name: "index_recipe_foods_on_recipe_id"
   end
 
@@ -63,6 +66,15 @@ ActiveRecord::Schema[7.1].define(version: 2023_11_21_103331) do
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "cuisine", default: "Mediterranean", null: false
+    t.string "difficulty", default: "Medium", null: false
+    t.integer "servings", default: 4, null: false
+    t.string "image_key"
+    t.text "steps"
+    t.index ["cuisine"], name: "index_recipes_on_cuisine"
+    t.index ["difficulty"], name: "index_recipes_on_difficulty"
+    t.index ["public", "updated_at"], name: "index_recipes_on_public_and_updated_at"
+    t.index ["user_id", "updated_at"], name: "index_recipes_on_user_id_and_updated_at"
     t.index ["user_id"], name: "index_recipes_on_user_id"
   end
 

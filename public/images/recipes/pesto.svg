@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="bg-pesto" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#365314"/>
+      <stop offset="1" stop-color="#4D7C0F"/>
+    </linearGradient>
+    <radialGradient id="glow-pesto" cx="0.5" cy="0.45" r="0.55">
+      <stop stop-color="#D9F99D" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#365314" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg-pesto)"/>
+  <rect width="800" height="520" fill="url(#glow-pesto)"/>
+  <circle cx="110" cy="95" r="120" fill="#D9F99D" fill-opacity="0.08"/>
+  <circle cx="710" cy="440" r="150" fill="#F59E0B" fill-opacity="0.1"/>
+  <circle cx="400" cy="275" r="165" fill="#FFFDF9" fill-opacity="0.95"/><circle cx="400" cy="275" r="136" fill="#65A30D" fill-opacity="0.22"/><g stroke="#4D7C0F" stroke-width="18" stroke-linecap="round" fill="none"><path d="M295 255c45-48 165-48 210 0"/><path d="M305 295c45 48 145 48 190 0"/><path d="M325 275h150"/></g><g fill="#FDE68A"><circle cx="345" cy="235" r="12"/><circle cx="455" cy="240" r="11"/><circle cx="395" cy="318" r="12"/></g>
+  <rect x="36" y="428" width="728" height="60" rx="16" fill="#161210" fill-opacity="0.32"/>
+  <text x="58" y="456" fill="#FFFDF9" font-family="Georgia, serif" font-size="22" font-weight="700">Pistachio Pesto Pasta</text>
+  <text x="58" y="478" fill="#D9F99D" font-family="system-ui, sans-serif" font-size="13" letter-spacing="0.08em">BRONTE PISTACHIO & SWEET BASIL</text>
+</svg>
