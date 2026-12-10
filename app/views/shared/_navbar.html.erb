@@ -29,7 +29,7 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <!-- Bilingual EN / FR Switcher -->
+        <!-- Trilingual EN / FR / AR Switcher -->
         <div class="inline-flex items-center rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#221C18] p-0.5 text-xs font-semibold">
           <%= button_to 'EN', locale_path(locale: 'en'), method: :post,
               form: { class: 'inline' },
@@ -37,6 +37,9 @@
           <%= button_to 'FR', locale_path(locale: 'fr'), method: :post,
               form: { class: 'inline' },
               class: "px-2.5 py-1 rounded-full cursor-pointer transition-colors #{I18n.locale == :fr ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA] hover:text-[#1F1916] dark:hover:text-white'}" %>
+          <%= button_to 'عربي', locale_path(locale: 'ar'), method: :post,
+              form: { class: 'inline' },
+              class: "px-2.5 py-1 rounded-full cursor-pointer transition-colors #{I18n.locale == :ar ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA] hover:text-[#1F1916] dark:hover:text-white'}" %>
         </div>
 
         <!-- Dark / Light Theme Toggle -->

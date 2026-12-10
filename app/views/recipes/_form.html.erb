@@ -18,13 +18,13 @@
 
     <div>
       <%= f.label :cuisine, t('recipes.form.cuisine'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
-      <%= f.select :cuisine, Recipe::CUISINES, {},
+      <%= f.select :cuisine, Recipe::CUISINES.map { |c| [t("cuisines.#{c}", default: c), c] }, {},
           class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC]" %>
     </div>
 
     <div>
       <%= f.label :difficulty, t('recipes.form.difficulty'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
-      <%= f.select :difficulty, Recipe::DIFFICULTIES, {},
+      <%= f.select :difficulty, Recipe::DIFFICULTIES.map { |d| [t("difficulties.#{d}", default: d), d] }, {},
           class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC]" %>
     </div>
 
@@ -46,10 +46,48 @@
           class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm font-mono tabular-nums" %>
     </div>
 
-    <div>
-      <%= f.label :image_key, t('recipes.form.image_key'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
-      <%= f.select :image_key, Recipe::IMAGE_KEYS.map { |k| [k.titleize, k] }, { include_blank: 'Auto' },
-          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+    <div class="sm:col-span-2" data-controller="image-picker">
+      <%= f.label :image_key, t('recipes.form.image_key'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-2" %>
+      <%= f.hidden_field :image_key, data: { image_picker_target: 'input' } %>
+
+      <div class="flex flex-col sm:flex-row gap-4 items-start">
+        <div class="w-full sm:w-48 shrink-0 aspect-[16/10] rounded-2xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210]">
+          <img
+            src="<%= recipe_image_path(recipe) %>"
+            alt=""
+            data-image-picker-target="preview"
+            class="w-full h-full object-cover"
+          >
+        </div>
+
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 flex-1">
+          <button
+            type="button"
+            data-image-picker-target="option"
+            data-image-key=""
+            data-image-path="<%= RecipesHelper::DEFAULT_RECIPE_IMAGE %>"
+            data-action="click->image-picker#select"
+            class="group relative aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all <%= recipe.image_key.blank? ? 'border-[#C2410C] ring-2 ring-[#C2410C]' : 'border-[#E8DFD1] dark:border-[#362C26]' %>"
+            title="<%= t('recipes.form.image_default') %>"
+          >
+            <img src="<%= RecipesHelper::DEFAULT_RECIPE_IMAGE %>" alt="<%= t('recipes.form.image_default') %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+          </button>
+
+          <% recipe_gallery_options.each do |opt| %>
+            <button
+              type="button"
+              data-image-picker-target="option"
+              data-image-key="<%= opt[:key] %>"
+              data-image-path="<%= opt[:path] %>"
+              data-action="click->image-picker#select"
+              class="group relative aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all <%= recipe.image_key == opt[:key] ? 'border-[#C2410C] ring-2 ring-[#C2410C]' : 'border-[#E8DFD1] dark:border-[#362C26]' %>"
+              title="<%= opt[:label] %>"
+            >
+              <img src="<%= opt[:path] %>" alt="<%= opt[:label] %>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+            </button>
+          <% end %>
+        </div>
+      </div>
     </div>
 
     <div class="sm:col-span-2">

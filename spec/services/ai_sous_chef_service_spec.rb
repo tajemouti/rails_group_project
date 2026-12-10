@@ -28,4 +28,14 @@ RSpec.describe AiSousChefService do
     expect(result[:smartSubstitutions].first[:original]).to eq('Citrons confits')
     expect(result[:chefTips].size).to eq(3)
   end
+
+  it 'returns structured Arabic deterministic culinary guidance when locale is :ar' do
+    result = described_class.new(user: user, locale: :ar).call
+
+    expect(result[:source]).to eq('engine')
+    expect(result[:suggestedDish][:name]).to include('شكشوكة')
+    expect(result[:smartSubstitutions].first[:original]).to eq('الليمون المرقد')
+    expect(result[:chefTips].size).to eq(3)
+    expect(result[:missingEssentials]).not_to be_empty
+  end
 end

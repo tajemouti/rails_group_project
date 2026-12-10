@@ -1,0 +1,113 @@
+en:
+  recipe_pairing:
+    name: "Bistro Pairing for %{recipe}"
+    prepTime: "15 min"
+    description: "Serve with shaved fennel and citrus salad in olive oil to balance %{cuisine} aromatics."
+  dishes:
+    tomato_egg:
+      name: "Skillet Herb & Garlic Baked Eggs"
+      prepTime: "20 min"
+      description: "Simmer ripe tomatoes with crushed garlic and olive oil, then poach eggs in the bubbling sauce."
+    rice_mushroom:
+      name: "Warm Herb & Roasted Garlic Pilaf"
+      prepTime: "25 min"
+      description: "Toast grains in olive oil with rosemary and garlic, finishing with a bright squeeze of citrus."
+    default:
+      name: "Mediterranean Pantry Warm Skillet Bowl"
+      prepTime: "20 min"
+      description: "Pan-roast stocked vegetables with garlic, olive oil, and sea salt for a fast weeknight plate."
+  substitutions:
+    - original: "Preserved Lemons"
+      substitute: "Fresh lemon zest + 1/2 tsp flaky sea salt"
+      note: "Bright citrus punch without waiting weeks to cure."
+    - original: "Saffron Threads"
+      substitute: "Pinch of turmeric + smoked paprika"
+      note: "Delivers warm golden color and gentle earthy depth."
+    - original: "Greek Feta Cheese"
+      substitute: "Crumbled goat cheese or ricotta salata"
+      note: "Keeps the salty, creamy contrast over warm dishes."
+  tips:
+    - "Salt aromatics lightly as soon as they hit warm olive oil to draw out moisture and prevent scorching."
+    - "Reserve half a cup of starchy cooking liquid or broth to emulsify sauces off the heat for a glossy finish."
+    - "Add delicate fresh herbs like basil only in the final 30 seconds so their essential oils stay vibrant."
+  missing_essentials:
+    - "Smoked Paprika"
+    - "Sherry Vinegar"
+    - "Toasted Pine Nuts"
+    - "Vegetable Stock"
+
+fr:
+  recipe_pairing:
+    name: "Accord Bistrot pour %{recipe}"
+    prepTime: "15 min"
+    description: "Servez avec une salade de fenouil croquant aux agrumes et huile d'olive vierge."
+  dishes:
+    tomato_egg:
+      name: "Œufs Cocotte aux Tomates & Herbes"
+      prepTime: "20 min"
+      description: "Faites compoter les tomates à l'ail et à l'huile d'olive avant d'y pocher les œufs."
+    rice_mushroom:
+      name: "Pilaf Parfumé au Romarin & Ail Rôti"
+      prepTime: "25 min"
+      description: "Nacrez les grains dans l'huile d'olive avec du romarin frais, de l'ail et du citron."
+    default:
+      name: "Poêlée Méditerranéenne du Garde-Manger"
+      prepTime: "20 min"
+      description: "Faites rôtir vos ingrédients à l'huile d'olive, ail et fleur de sel pour un dîner rapide."
+  substitutions:
+    - original: "Citrons confits"
+      substitute: "Zeste de citron frais + 1/2 c. à café de fleur de sel"
+      note: "Apporte une fraîcheur citronnée immédiate."
+    - original: "Pistils de safran"
+      substitute: "Pincée de curcuma + paprika fumé"
+      note: "Offre une belle teinte dorée et une chaleur douce."
+    - original: "Feta grecque"
+      substitute: "Fromage de chèvre frais ou ricotta salée"
+      note: "Préserve le contraste salé et crémeux sur les plats chauds."
+  tips:
+    - "Salez légèrement les aromates dès leur entrée dans l'huile tiède pour libérer leurs sucs sans les brûler."
+    - "Réservez une demi-tasse de bouillon ou d'eau de cuisson pour émulsionner la sauce hors du feu."
+    - "Ajoutez les herbes délicates comme le basilic au tout dernier moment pour préserver tout leur parfum."
+  missing_essentials:
+    - "Paprika fumé"
+    - "Vinaigre de Xérès"
+    - "Pignons de pin grillés"
+    - "Bouillon de légumes"
+
+ar:
+  recipe_pairing:
+    name: "تنسيق جانبي لطبق %{recipe}"
+    prepTime: "15 د"
+    description: "قدّمه مع سلطة الشمر المقرمش والحمضيات بزيت الزيتون البكر لموازنة النكهات العطرية."
+  dishes:
+    tomato_egg:
+      name: "شكشوكة الأعشاب والثوم في المقلاة"
+      prepTime: "20 د"
+      description: "اطهُ الطماطم الناضجة مع الثوم المهروس وزيت الزيتون، ثم اطهُ البيض برفق داخل الصلصة."
+    rice_mushroom:
+      name: "أرز بيلاف دافئ بإكليل الجبل والثوم المشوي"
+      prepTime: "25 د"
+      description: "حمّص الحبوب في زيت الزيتون مع إكليل الجبل والثوم، واختتمها بعصرة ليمون طازج."
+    default:
+      name: "مقلاة متوسطية سريعة من مخزن المطبخ"
+      prepTime: "20 د"
+      description: "حمّر الخضار المتوفرة لديك مع الثوم وزيت الزيتون وملح البحر لطبق عشاء شهي وسريع."
+  substitutions:
+    - original: "الليمون المرقد"
+      substitute: "بشر ليمون طازج + نصف ملعقة ملح بحري"
+      note: "يمنح انتعاشاً حمضياً فورياً دون انتظار التخليل."
+    - original: "خيوط الزعفران"
+      substitute: "رشة كركم + بابريكا مدخنة"
+      note: "يعطي لوناً ذهبياً دافئاً وعمقاً لطيفاً في النكهة."
+    - original: "جبنة الفيتا اليونانية"
+      substitute: "جبن ماعز طري أو ريكوتا مملحة"
+      note: "يحافظ على التوازن الكريمي والمالح فوق الأطباق الدافئة."
+  tips:
+    - "رشّ القليل من الملح على الثوم والبصل فور ملامستها زيت الزيتون الدافئ لإبراز العصارة ومنع الاحتراق."
+    - "احتفظ بنصف كوب من ماء السلق أو المرق لتجانس الصلصات خارج النار والحصول على قوام لامع."
+    - "أضف الأعشاب الطازجة الرقيقة كالريحان في آخر 30 ثانية للحفاظ على زيوتها العطرية."
+  missing_essentials:
+    - "بابريكا مدخنة"
+    - "خل بلسميك"
+    - "صنوبر محمص"
+    - "مرق خضار طبيعي"

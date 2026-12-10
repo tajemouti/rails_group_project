@@ -43,8 +43,12 @@ class ShoppingListCalculator
   end
 
   def to_csv
+    headers = I18n.t(
+      'shopping.csv_headers',
+      default: ['Ingredient', 'Missing Quantity', 'Unit', 'In Pantry', 'Needed', 'Unit Price ($)', 'Total Cost ($)']
+    )
     CSV.generate(headers: true) do |csv|
-      csv << ['Ingredient', 'Missing Quantity', 'Unit', 'In Pantry', 'Needed', 'Unit Price ($)', 'Total Cost ($)']
+      csv << headers
       items.each do |item|
         csv << [
           item.name,

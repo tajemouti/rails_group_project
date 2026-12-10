@@ -3,7 +3,7 @@ class LocalesController < ApplicationController
 
   def update
     chosen = params[:locale].to_s
-    session[:locale] = %w[en fr].include?(chosen) ? chosen : 'en'
+    session[:locale] = %w[en fr ar].include?(chosen) ? chosen : 'en'
     redirect_back(fallback_location: root_path)
   end
 end

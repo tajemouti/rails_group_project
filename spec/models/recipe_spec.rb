@@ -35,7 +35,7 @@ RSpec.describe Recipe, type: :model do
   it 'computes total_time, step_list, and image_path' do
     expect(recipe.total_time).to eq(45)
     expect(recipe.step_list).to eq(['Mix dough', 'Rest 1 hour', 'Bake at 220C'])
-    expect(recipe.image_path).to eq('/images/recipes/focaccia.svg')
+    expect(recipe.image_path).to eq('/images/recipes/focaccia.jpg')
   end
 
   it 'calculates total_price from recipe_foods' do

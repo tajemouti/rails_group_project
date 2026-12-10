@@ -1,16 +1,17 @@
 <article class="group flex flex-col rounded-3xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
   <%= link_to recipe_path(recipe), class: "block relative aspect-[16/10] overflow-hidden bg-[#E8DFD1]/40 dark:bg-[#161210]" do %>
-    <img src="<%= recipe.image_path %>" alt="<%= recipe.name %>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-    <div class="absolute top-3 left-3 flex items-center gap-1.5">
+    <img src="<%= recipe_image_path(recipe) %>" alt="<%= recipe.name %>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/45 via-transparent to-transparent"></div>
+    <div class="absolute top-3 start-3 flex items-center gap-1.5">
       <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FFFDF9]/90 dark:bg-[#161210]/85 text-[#1F1916] dark:text-[#F7F3EC] backdrop-blur-sm">
-        <%= recipe.cuisine %>
+        <%= t("cuisines.#{recipe.cuisine}", default: recipe.cuisine) %>
       </span>
       <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#C2410C]/90 text-white">
-        <%= recipe.difficulty %>
+        <%= t("difficulties.#{recipe.difficulty}", default: recipe.difficulty) %>
       </span>
     </div>
     <% if show_owner_actions %>
-      <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold <%= recipe.public? ? 'bg-[#4D7C0F] text-white' : 'bg-[#1F1916]/80 text-[#FBF8F3]' %>">
+      <span class="absolute top-3 end-3 px-2.5 py-1 rounded-full text-[11px] font-semibold <%= recipe.public? ? 'bg-[#4D7C0F] text-white' : 'bg-[#1F1916]/80 text-[#FBF8F3]' %>">
         <%= recipe.public? ? t('recipes.public_badge') : t('recipes.private_badge') %>
       </span>
     <% end %>

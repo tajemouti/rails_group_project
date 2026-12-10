@@ -23,13 +23,13 @@
               form: { class: 'inline', data: { action: 'submit->loader#triggerImmediate' } },
               class: "inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-md shadow-[#C2410C]/20 cursor-pointer transition-all" do %>
             <span><%= t('hero.demo_cta') %></span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
           <% end %>
         <% else %>
           <%= link_to recipes_path,
               class: "inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-md shadow-[#C2410C]/20 transition-all" do %>
             <span><%= t('nav.my_recipes') %></span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
           <% end %>
           <%= link_to general_shopping_list_path,
               class: "inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#4D7C0F]/20 transition-colors" do %>
@@ -59,7 +59,7 @@
         </div>
         <div>
           <p class="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#C2410C] dark:text-[#FB923C]">
-            <%= @average_prep_time %><span class="text-sm font-normal ml-0.5"><%= t('hero.stats.minutes') %></span>
+            <%= @average_prep_time %><span class="text-sm font-normal ms-0.5"><%= t('hero.stats.minutes') %></span>
           </p>
           <p class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('hero.stats.avg_prep') %></p>
         </div>
@@ -77,14 +77,15 @@
       <div class="lg:col-span-5">
         <%= link_to recipe_path(@featured_recipe), class: "block group rounded-3xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] shadow-md hover:shadow-xl transition-all" do %>
           <div class="relative aspect-[16/10] overflow-hidden">
-            <img src="<%= @featured_recipe.image_path %>" alt="<%= @featured_recipe.name %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#161210]/75 text-[#FBF8F3] backdrop-blur-sm">
+            <img src="<%= recipe_image_path(@featured_recipe) %>" alt="<%= @featured_recipe.name %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/55 via-transparent to-transparent"></div>
+            <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#161210]/75 text-[#FBF8F3] backdrop-blur-sm">
               <%= t('hero.featured_label') %>
             </span>
           </div>
           <div class="p-5">
             <div class="flex items-center justify-between gap-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0] mb-1.5">
-              <span class="font-semibold text-[#C2410C] dark:text-[#FB923C]"><%= @featured_recipe.cuisine %></span>
+              <span class="font-semibold text-[#C2410C] dark:text-[#FB923C]"><%= t("cuisines.#{@featured_recipe.cuisine}", default: @featured_recipe.cuisine) %></span>
               <span class="font-mono tabular-nums"><%= @featured_recipe.total_time %> <%= t('hero.stats.minutes') %></span>
             </div>
             <h2 class="font-editorial text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC] group-hover:text-[#C2410C] dark:group-hover:text-[#FB923C] transition-colors">
@@ -112,14 +113,14 @@
 
       <div class="lg:col-span-2">
         <%= f.select :cuisine,
-            options_for_select([[t('filters.all_cuisines'), '']] + Recipe::CUISINES.map { |c| [c, c] }, params[:cuisine]),
+            options_for_select([[t('filters.all_cuisines'), '']] + Recipe::CUISINES.map { |c| [t("cuisines.#{c}", default: c), c] }, params[:cuisine]),
             {},
             class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
       </div>
 
       <div class="lg:col-span-2">
         <%= f.select :difficulty,
-            options_for_select([[t('filters.all_difficulties'), '']] + Recipe::DIFFICULTIES.map { |d| [d, d] }, params[:difficulty]),
+            options_for_select([[t('filters.all_difficulties'), '']] + Recipe::DIFFICULTIES.map { |d| [t("difficulties.#{d}", default: d), d] }, params[:difficulty]),
             {},
             class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
       </div>

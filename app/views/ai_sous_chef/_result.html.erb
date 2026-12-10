@@ -33,7 +33,7 @@
           <% guidance[:smartSubstitutions].each do |sub| %>
             <li class="leading-relaxed">
               <span class="font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= sub[:original] %></span>
-              <span class="text-[#C2410C] dark:text-[#FB923C] mx-1">→</span>
+              <span class="text-[#C2410C] dark:text-[#FB923C] mx-1 inline-block rtl:rotate-180">→</span>
               <span class="font-medium text-[#4D7C0F] dark:text-[#84CC16]"><%= sub[:substitute] %></span>
               <p class="text-[#5C4F46] dark:text-[#B8ACA0] mt-0.5"><%= sub[:note] %></p>
             </li>
@@ -45,7 +45,7 @@
         <h4 class="text-xs font-semibold uppercase tracking-wider text-[#4D7C0F] dark:text-[#84CC16] mb-3">
           <%= t('ai_sous_chef.chef_tips') %>
         </h4>
-        <ul class="space-y-2 text-xs text-[#5C4F46] dark:text-[#C4B7AA] list-disc pl-4">
+        <ul class="space-y-2 text-xs text-[#5C4F46] dark:text-[#C4B7AA] list-disc ps-4">
           <% guidance[:chefTips].each do |tip| %>
             <li class="leading-relaxed"><%= tip %></li>
           <% end %>
@@ -55,7 +55,7 @@
 
     <% if guidance[:missingEssentials].present? %>
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8DFD1] dark:border-[#362C26]">
-        <span class="text-xs font-semibold text-[#5C4F46] dark:text-[#B8ACA0] mr-1">
+        <span class="text-xs font-semibold text-[#5C4F46] dark:text-[#B8ACA0] me-1">
           <%= t('ai_sous_chef.missing_essentials') %>:
         </span>
         <% guidance[:missingEssentials].each do |item| %>

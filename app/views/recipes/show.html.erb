@@ -5,7 +5,8 @@
   <section class="rounded-[2rem] overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] shadow-sm">
     <div class="grid lg:grid-cols-12">
       <div class="lg:col-span-5 relative min-h-[260px] bg-[#E8DFD1]/30 dark:bg-[#161210]" data-cook-hide>
-        <img src="<%= @recipe.image_path %>" alt="<%= @recipe.name %>" class="w-full h-full object-cover">
+        <img src="<%= recipe_image_path(@recipe) %>" alt="<%= @recipe.name %>" class="w-full h-full object-cover">
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/35 via-transparent to-transparent"></div>
       </div>
 
       <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
@@ -13,10 +14,10 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C]">
-                <%= @recipe.cuisine %>
+                <%= t("cuisines.#{@recipe.cuisine}", default: @recipe.cuisine) %>
               </span>
               <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#E8DFD1]/70 dark:bg-[#161210] text-[#5C4F46] dark:text-[#D6CCC2]">
-                <%= @recipe.difficulty %>
+                <%= t("difficulties.#{@recipe.difficulty}", default: @recipe.difficulty) %>
               </span>
               <span class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
                 <%= t('recipes.by_chef', name: @recipe.user.name) %>
@@ -61,7 +62,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <!-- Dynamic Serving-Size Scaler -->
             <div class="inline-flex items-center gap-2 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-1.5">
-              <span class="text-xs font-semibold text-[#5C4F46] dark:text-[#C4B7AA] pl-1"><%= t('recipes.scaler_label') %></span>
+              <span class="text-xs font-semibold text-[#5C4F46] dark:text-[#C4B7AA] ps-1"><%= t('recipes.scaler_label') %></span>
               <button type="button" data-action="click->recipe-scaler#decrement"
                       class="w-7 h-7 rounded-full bg-[#FFFDF9] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26] font-bold text-sm hover:border-[#C2410C] cursor-pointer">−</button>
               <span data-recipe-scaler-target="servingsDisplay" class="font-mono tabular-nums text-sm font-bold min-w-[2ch] text-center text-[#C2410C] dark:text-[#FB923C]"><%= @recipe.servings %></span>
@@ -130,7 +131,7 @@
           <% else %>
             <p class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
               <%= t('recipes.need_pantry_hint') %>
-              <%= link_to t('recipes.go_to_pantry'), foods_path, class: "text-[#C2410C] dark:text-[#FB923C] font-semibold underline ml-1" %>
+              <%= link_to t('recipes.go_to_pantry'), foods_path, class: "text-[#C2410C] dark:text-[#FB923C] font-semibold underline ms-1" %>
             </p>
           <% end %>
         </div>
@@ -155,7 +156,7 @@
               >
               <div class="flex-1">
                 <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#C2410C] dark:text-[#FB923C]">
-                  Step <%= idx + 1 %>
+                  <%= t('recipes.step_label', number: idx + 1) %>
                 </span>
                 <p class="mt-1 text-sm sm:text-base leading-relaxed text-[#1F1916] dark:text-[#F7F3EC]">
                   <%= step %>

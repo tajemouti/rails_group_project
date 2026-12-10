@@ -73,7 +73,8 @@ class Recipe < ApplicationRecord
   end
 
   def image_path
-    key = IMAGE_KEYS.include?(image_key) ? image_key : IMAGE_KEYS[id.to_i % IMAGE_KEYS.length]
-    "/images/recipes/#{key}.svg"
+    return '/images/recipes/default-dish.jpg' unless IMAGE_KEYS.include?(image_key)
+
+    "/images/recipes/#{image_key}.jpg"
   end
 end

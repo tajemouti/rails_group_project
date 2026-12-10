@@ -40,6 +40,17 @@
     font-family: var(--font-serif);
   }
 
+  [dir="rtl"] body {
+    font-family: "Cairo", var(--font-sans);
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] .font-editorial {
+    font-family: "Amiri", Georgia, serif;
+  }
+
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }

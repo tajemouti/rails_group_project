@@ -19,8 +19,9 @@
         <%= @low_stock_count %> <%= t('foods.out_of_stock') %>
       </span>
       <%= link_to general_shopping_list_path,
-          class: "px-5 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm transition-colors" do %>
-        <%= t('foods.shopping_cta') %> →
+          class: "inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm transition-colors" do %>
+        <span><%= t('foods.shopping_cta') %></span>
+        <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
       <% end %>
     </div>
   </div>
@@ -71,14 +72,14 @@
   <!-- Pantry Inventory Table -->
   <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] overflow-hidden shadow-sm">
     <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse">
+      <table class="w-full text-start border-collapse">
         <thead>
           <tr class="border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]">
-            <th class="px-5 py-3.5 font-semibold"><%= t('foods.name') %></th>
-            <th class="px-5 py-3.5 font-semibold"><%= t('foods.unit') %></th>
-            <th class="px-5 py-3.5 font-semibold"><%= t('foods.price') %></th>
-            <th class="px-5 py-3.5 font-semibold"><%= t('foods.quantity') %></th>
-            <th class="px-5 py-3.5 font-semibold text-right"><%= t('foods.actions') %></th>
+            <th class="px-5 py-3.5 font-semibold text-start"><%= t('foods.name') %></th>
+            <th class="px-5 py-3.5 font-semibold text-start"><%= t('foods.unit') %></th>
+            <th class="px-5 py-3.5 font-semibold text-start"><%= t('foods.price') %></th>
+            <th class="px-5 py-3.5 font-semibold text-start"><%= t('foods.quantity') %></th>
+            <th class="px-5 py-3.5 font-semibold text-end"><%= t('foods.actions') %></th>
           </tr>
         </thead>
         <tbody id="foods_tbody" class="divide-y divide-[#E8DFD1] dark:divide-[#362C26]">

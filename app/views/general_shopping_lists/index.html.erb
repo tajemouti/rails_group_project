@@ -54,15 +54,15 @@
   <% if @items.any? %>
     <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] overflow-hidden shadow-sm">
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+        <table class="w-full text-start border-collapse">
           <thead>
             <tr class="border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]">
               <th class="px-5 py-3.5 w-12"></th>
-              <th class="px-5 py-3.5 font-semibold"><%= t('shopping.ingredient') %></th>
-              <th class="px-5 py-3.5 font-semibold"><%= t('shopping.needed') %></th>
-              <th class="px-5 py-3.5 font-semibold"><%= t('shopping.in_pantry') %></th>
-              <th class="px-5 py-3.5 font-semibold"><%= t('shopping.to_buy') %></th>
-              <th class="px-5 py-3.5 font-semibold text-right"><%= t('shopping.est_price') %></th>
+              <th class="px-5 py-3.5 font-semibold text-start"><%= t('shopping.ingredient') %></th>
+              <th class="px-5 py-3.5 font-semibold text-start"><%= t('shopping.needed') %></th>
+              <th class="px-5 py-3.5 font-semibold text-start"><%= t('shopping.in_pantry') %></th>
+              <th class="px-5 py-3.5 font-semibold text-start"><%= t('shopping.to_buy') %></th>
+              <th class="px-5 py-3.5 font-semibold text-end"><%= t('shopping.est_price') %></th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E8DFD1] dark:divide-[#362C26]">
@@ -86,7 +86,7 @@
                 <td class="px-5 py-3.5 text-sm font-mono tabular-nums font-bold text-[#C2410C] dark:text-[#FB923C]">
                   <%= item.missing_quantity %> <%= item.measurement_unit %>
                 </td>
-                <td class="px-5 py-3.5 text-sm font-mono tabular-nums font-bold text-right text-[#4D7C0F] dark:text-[#84CC16]">
+                <td class="px-5 py-3.5 text-sm font-mono tabular-nums font-bold text-end text-[#4D7C0F] dark:text-[#84CC16]">
                   $<%= item.total_price %>
                 </td>
               </tr>

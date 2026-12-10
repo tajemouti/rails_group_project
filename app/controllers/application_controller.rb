@@ -11,7 +11,7 @@ class ApplicationController < ActionController::Base
 
   def set_locale
     candidate = params[:locale].presence || session[:locale].presence
-    I18n.locale = %w[en fr].include?(candidate.to_s) ? candidate.to_sym : I18n.default_locale
+    I18n.locale = %w[en fr ar].include?(candidate.to_s) ? candidate.to_sym : I18n.default_locale
     session[:locale] = I18n.locale.to_s
   end
 

@@ -7,10 +7,13 @@ class AiSousChefService
   OPEN_TIMEOUT = 5
   READ_TIMEOUT = 15
 
+  LOCALE_LANGUAGES = { en: 'English', fr: 'French', ar: 'Arabic' }.freeze
+
   def initialize(user: nil, recipe: nil, locale: :en, focus: nil)
     @user = user
     @recipe = recipe
-    @locale = locale.to_s.downcase == 'fr' ? :fr : :en
+    normalized = locale.to_s.downcase.to_sym
+    @locale = LOCALE_LANGUAGES.key?(normalized) ? normalized : :en
     @focus = focus.to_s.strip
   end
 
@@ -66,7 +69,7 @@ class AiSousChefService
   end
 
   def build_prompt
-    language = @locale == :fr ? 'French' : 'English'
+    language = LOCALE_LANGUAGES.fetch(@locale, 'English')
     <<~PROMPT
       You are an executive Mediterranean & world-cuisine Sous-Chef for "Recipe Atelier".
       Respond ONLY with valid JSON (no markdown fences) in #{language} using this exact schema:
