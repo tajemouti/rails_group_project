@@ -10,7 +10,7 @@ env:
 
 jobs:
   rubocop:
-    name: CI / RuboCop
+    name: RuboCop
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
         run: bundle exec rubocop --color
 
   rspec:
-    name: CI / RSpec
+    name: RSpec
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -34,7 +34,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U postgres"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -50,13 +50,15 @@ jobs:
         with:
           ruby-version: .ruby-version
           bundler-cache: true
+      - name: Build Tailwind CSS v4
+        run: bin/rails tailwindcss:build
       - name: Prepare Test Database
         run: bundle exec rails db:prepare
       - name: Run RSpec Suite
         run: bundle exec rspec
 
   tailwind:
-    name: CI / Tailwind CSS Build
+    name: Tailwind CSS Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
