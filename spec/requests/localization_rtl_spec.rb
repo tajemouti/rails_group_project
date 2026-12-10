@@ -9,8 +9,14 @@ RSpec.describe 'Trilingual & Arabic RTL Localization', type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('lang="ar"')
     expect(response.body).to include('dir="rtl"')
+    expect(response.body).to include('Recipe Atelier')
     expect(response.body).to include('أجرس التجمعتي')
     expect(response.body).to include('طاجين الدجاج المغربي بالزعفران والليمون المرقّد')
+  end
+
+  it 'serves /up health check with 200 OK' do
+    get rails_health_check_path
+    expect(response).to have_http_status(:ok)
   end
 
   it 'renders Arabic recipe steps, ingredients, and units on /recipes/:id' do

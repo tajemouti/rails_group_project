@@ -1,6 +1,6 @@
 ar:
   app:
-    name: "ريسيبي أتيليه"
+    name: "Recipe Atelier"
     tagline: "دفتر وصفات حرفي ومخزن مطبخ ذكي"
     description: "اكتشف وصفات متوسطية وعالمية، عدّل عدد الحصص فوراً، تتبّع مخزون مطبخك، واستشر مساعد الشيف بالذكاء الاصطناعي."
   nav:
@@ -101,7 +101,8 @@ ar:
     empty_body: "أنشئ وصفتك الأولى أو استلهم من وصفات المجتمع."
   foods:
     title: "مخزن المطبخ الذكي"
-    subtitle: "تتبّع مكوناتك المتوفرة ليحسب ريسيبي أتيليه النواقص بدقة."
+    subtitle: "تتبّع مكوناتك المتوفرة ليحسب Recipe Atelier النواقص بدقة."
+    subtitle_html: 'تتبّع مكوناتك المتوفرة ليحسب <span dir="ltr">Recipe Atelier</span> النواقص بدقة.'
     in_stock: "متوفر"
     out_of_stock: "نفد المخزون"
     search_placeholder: "ابحث في مكونات المخزن..."
@@ -157,7 +158,8 @@ ar:
   auth:
     sign_in_title: "أهلاً بعودتك يا شيف"
     sign_in_subtitle: "سجّل دخولك لإدارة مخزنك ووصفاتك وقائمة التسوق التلقائية."
-    sign_up_title: "انضم إلى ريسيبي أتيليه"
+    sign_up_title: "انضم إلى Recipe Atelier"
+    sign_up_title_html: 'انضم إلى <span dir="ltr">Recipe Atelier</span>'
     sign_up_subtitle: "أنشئ دفتر وصفاتك الشخصي ومخزن مطبخك الذكي."
     name: "الاسم الكامل"
     email: "البريد الإلكتروني"
@@ -167,7 +169,8 @@ ar:
     sign_in_btn: "تسجيل الدخول"
     sign_up_btn: "إنشاء حساب"
     or_divider: "أو استكشف فوراً"
-    no_account: "جديد في ريسيبي أتيليه؟"
+    no_account: "جديد في Recipe Atelier؟"
+    no_account_html: 'جديد في <span dir="ltr">Recipe Atelier</span>؟'
     have_account: "لديك حساب بالفعل؟"
   loader:
     loading: "جارٍ تجهيز مطبخك..."

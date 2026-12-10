@@ -102,6 +102,7 @@ fr:
   foods:
     title: "Garde-Manger Intelligent"
     subtitle: "Suivez vos stocks pour que Recipe Atelier calcule vos ingrédients manquants."
+    subtitle_html: "Suivez vos stocks pour que Recipe Atelier calcule vos ingrédients manquants."
     in_stock: "En Stock"
     out_of_stock: "Épuisé"
     search_placeholder: "Rechercher dans le garde-manger..."
@@ -158,6 +159,7 @@ fr:
     sign_in_title: "Bon Retour, Chef"
     sign_in_subtitle: "Connectez-vous pour gérer votre garde-manger, vos recettes et vos courses."
     sign_up_title: "Rejoindre Recipe Atelier"
+    sign_up_title_html: "Rejoindre Recipe Atelier"
     sign_up_subtitle: "Créez votre carnet culinaire personnel et votre inventaire intelligent."
     name: "Nom Complet"
     email: "Adresse E-mail"
@@ -168,6 +170,7 @@ fr:
     sign_up_btn: "Créer un Compte"
     or_divider: "ou explorer immédiatement"
     no_account: "Nouveau sur Recipe Atelier ?"
+    no_account_html: "Nouveau sur Recipe Atelier ?"
     have_account: "Déjà inscrit ?"
   loader:
     loading: "Préparation de votre cuisine..."

@@ -102,6 +102,7 @@ en:
   foods:
     title: "Smart Pantry Inventory"
     subtitle: "Track what is on your shelves so Recipe Atelier calculates exact missing ingredients."
+    subtitle_html: "Track what is on your shelves so Recipe Atelier calculates exact missing ingredients."
     in_stock: "In Stock"
     out_of_stock: "Out of Stock"
     search_placeholder: "Search pantry ingredients..."
@@ -158,6 +159,7 @@ en:
     sign_in_title: "Welcome Back, Chef"
     sign_in_subtitle: "Sign in to manage your pantry, recipes, and automated shopping list."
     sign_up_title: "Join Recipe Atelier"
+    sign_up_title_html: "Join Recipe Atelier"
     sign_up_subtitle: "Create your personal cookbook and smart kitchen inventory."
     name: "Full Name"
     email: "Email Address"
@@ -168,6 +170,7 @@ en:
     sign_up_btn: "Create Account"
     or_divider: "or explore instantly"
     no_account: "New to Recipe Atelier?"
+    no_account_html: "New to Recipe Atelier?"
     have_account: "Already have an account?"
   loader:
     loading: "Preparing your kitchen..."
