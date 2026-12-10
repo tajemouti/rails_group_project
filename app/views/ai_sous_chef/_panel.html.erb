@@ -1,0 +1,29 @@
+<section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm" data-no-print>
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+    <div>
+      <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#4D7C0F] dark:text-[#84CC16]">
+        ✦ <%= t('ai_sous_chef.title') %>
+      </span>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mt-1">
+        <%= t('ai_sous_chef.subtitle') %>
+      </h2>
+    </div>
+  </div>
+
+  <%= form_with url: ai_sous_chef_path, method: :post,
+      data: { turbo_frame: 'ai_sous_chef_result' },
+      class: "flex flex-col sm:flex-row gap-3 mb-5" do |f| %>
+    <%= hidden_field_tag :recipe_id, recipe&.id %>
+    <%= f.text_field :focus,
+        placeholder: t('ai_sous_chef.focus_placeholder'),
+        class: "flex-1 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-3 text-sm text-[#1F1916] dark:text-[#F7F3EC] placeholder:text-[#5C4F46]/70 focus:outline-none focus:border-[#C2410C]" %>
+    <%= f.submit t('ai_sous_chef.ask_btn'),
+        class: "px-6 py-3 rounded-2xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors" %>
+  <% end %>
+
+  <%= turbo_frame_tag 'ai_sous_chef_result' do %>
+    <p class="text-xs text-[#5C4F46] dark:text-[#9A8E82]">
+      <%= t('ai_sous_chef.subtitle') %>
+    </p>
+  <% end %>
+</section>

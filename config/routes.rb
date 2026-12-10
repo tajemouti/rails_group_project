@@ -1,35 +1,24 @@
 Rails.application.routes.draw do
+  get 'up' => 'rails/health#show', as: :rails_health_check
+
   devise_for :users
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  # get "up" => "rails/health#show", as: :rails_health_check
+  root 'public_recipes#index'
 
-  # Defines the root path route ("/")
+  post 'demo_session', to: 'demo_sessions#create', as: :demo_session
+  post 'locale', to: 'locales#update', as: :locale
 
-  devise_scope :user do
-    authenticated :user do
-      root :to => "foods#index", as: :authenticated_root
-      get '/users/sign_out' => 'devise/sessions#destroy'
-    end
-    unauthenticated :user do
-      root :to => "devise/sessions#new", as: :unauthenticated_root
-    end
-  end
-
-  resources :users, only: [:index]
-  resources :foods, except: [:update]
-  resources :public_recipes,except: [:update]
-  resources :shopping_lists, except: [:update]
+  resources :public_recipes, only: [:index]
+  resources :foods, only: %i[index new create update destroy]
 
   resources :recipes do
-    resources :recipe_foods, only: [:create, :destroy]
+    member do
+      patch :toggle_public
+    end
+    resources :recipe_foods, only: %i[create update destroy]
   end
 
-  resources :inventories, except: [:update] do
-    resources :inventory_foods, only: [:new, :create, :destroy]
-  end 
-
-  get 'shopping_lists/index'
+  get 'general_shopping_list', to: 'general_shopping_lists#index', as: :general_shopping_list
+  get 'shopping_lists', to: redirect('/general_shopping_list')
+  post 'ai_sous_chef', to: 'ai_sous_chef#create', as: :ai_sous_chef
 end

@@ -1,0 +1,27 @@
+<tr id="food_row_<%= food.id %>" class="hover:bg-[#FBF8F3]/70 dark:hover:bg-[#161210]/50 transition-colors">
+  <td class="px-5 py-3.5">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full <%= food.in_stock? ? 'bg-[#65A30D]' : 'bg-[#EA580C]' %>"></span>
+      <span class="text-sm font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= food.localized_name %></span>
+    </div>
+  </td>
+  <td class="px-5 py-3.5 text-sm text-[#5C4F46] dark:text-[#B8ACA0] font-mono">
+    <%= food.localized_measurement_unit %>
+  </td>
+  <td class="px-5 py-3.5 text-sm font-mono tabular-nums font-medium text-[#1F1916] dark:text-[#F7F3EC]">
+    $<%= food.price %>
+  </td>
+  <td class="px-5 py-3.5">
+    <%= form_with model: food, method: :patch, class: "inline-flex items-center gap-2" do |f| %>
+      <%= f.number_field :quantity, min: 0, value: food.quantity,
+          class: "w-20 rounded-lg border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-2.5 py-1 text-sm font-mono tabular-nums" %>
+      <%= f.submit t('foods.update_qty'),
+          class: "px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] hover:border-[#4D7C0F] hover:text-[#4D7C0F] cursor-pointer" %>
+    <% end %>
+  </td>
+  <td class="px-5 py-3.5 text-end">
+    <%= button_to t('foods.delete_btn'), food_path(food), method: :delete,
+        form: { class: 'inline', data: { turbo_confirm: t('foods.delete_confirm') } },
+        class: "px-3 py-1 rounded-full text-xs font-semibold text-[#C2410C] dark:text-[#FB923C] hover:bg-[#C2410C]/10 cursor-pointer" %>
+  </td>
+</tr>

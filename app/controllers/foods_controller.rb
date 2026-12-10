@@ -1,43 +1,60 @@
 class FoodsController < ApplicationController
-  load_and_authorize_resource
+  before_action :set_food, only: %i[update destroy]
 
   def index
-    @foods = Food.all
-  end
-
-  def show
-    @food = Food.find(params[:id])
+    @foods = current_user.foods.search_by_name(params[:q]).alphabetical
+    @food = current_user.foods.new(measurement_unit: 'g', quantity: 1, price: 2)
+    @in_stock_count = current_user.foods.where('quantity > 0').count
+    @low_stock_count = current_user.foods.where(quantity: 0).count
   end
 
   def new
-    @food = Food.new
+    @food = current_user.foods.new(measurement_unit: 'g', quantity: 1, price: 2)
   end
 
   def create
     @food = current_user.foods.new(food_params)
 
-    respond_to do |format|
-      if @food.save
-        format.html { redirect_to foods_path, notice: 'Food was created successfully' }
-      else
-        format.html { render :new, status: :unprocessable_entity }
+    if @food.save
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to foods_path, notice: t('flash.food_created') }
       end
+    else
+      @foods = current_user.foods.alphabetical
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    authorize! :update, @food
+    if @food.update(food_params)
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to foods_path, notice: t('flash.food_updated') }
+      end
+    else
+      redirect_to foods_path, alert: @food.errors.full_messages.to_sentence
     end
   end
 
   def destroy
-    @food = Food.find(params[:id])
     authorize! :destroy, @food
     @food.destroy!
 
     respond_to do |format|
-      format.html { redirect_to foods_url, notice: 'Food was successfully deleted.' }
+      format.turbo_stream
+      format.html { redirect_to foods_path, notice: t('flash.food_deleted'), status: :see_other }
     end
   end
 
   private
 
+  def set_food
+    @food = Food.find(params[:id])
+  end
+
   def food_params
-    params.require(:food).permit(:food, :measurement_unit, :price)
+    params.require(:food).permit(:food, :measurement_unit, :price, :quantity)
   end
 end

@@ -1,0 +1,567 @@
+demo_foods:
+  - food: "Extra Virgin Olive Oil"
+    measurement_unit: "tbsp"
+    price: 2
+    quantity: 6
+    translations:
+      fr: { name: "Huile d'olive vierge extra", measurement_unit: "c. à soupe" }
+      ar: { name: "زيت زيتون بكر ممتاز", measurement_unit: "ملعقة كبيرة" }
+  - food: "Saffron Threads"
+    measurement_unit: "tsp"
+    price: 8
+    quantity: 0
+    translations:
+      fr: { name: "Pistils de safran", measurement_unit: "c. à café" }
+      ar: { name: "خيوط الزعفران الحر", measurement_unit: "ملعقة صغيرة" }
+  - food: "Preserved Lemons"
+    measurement_unit: "pcs"
+    price: 3
+    quantity: 1
+    translations:
+      fr: { name: "Citrons confits", measurement_unit: "pcs" }
+      ar: { name: "ليمون مرقّد", measurement_unit: "حبة" }
+  - food: "Free-Range Chicken Thighs"
+    measurement_unit: "pcs"
+    price: 4
+    quantity: 2
+    translations:
+      fr: { name: "Cuisses de poulet fermier", measurement_unit: "pcs" }
+      ar: { name: "أفخاذ دجاج بلدي", measurement_unit: "قطعة" }
+  - food: "Arborio Rice"
+    measurement_unit: "cups"
+    price: 3
+    quantity: 1
+    translations:
+      fr: { name: "Riz Arborio", measurement_unit: "tasses" }
+      ar: { name: "أرز أربوريو", measurement_unit: "كوب" }
+  - food: "Wild Porcini Mushrooms"
+    measurement_unit: "g"
+    price: 1
+    quantity: 2
+    translations:
+      fr: { name: "Cèpes sauvages", measurement_unit: "g" }
+      ar: { name: "فطر بورسيني بري", measurement_unit: "غ" }
+  - food: "Fresh Rosemary"
+    measurement_unit: "bunch"
+    price: 2
+    quantity: 3
+    translations:
+      fr: { name: "Romarin frais", measurement_unit: "botte" }
+      ar: { name: "إكليل الجبل الطازج", measurement_unit: "حزمة" }
+  - food: "Type 00 Bread Flour"
+    measurement_unit: "cups"
+    price: 2
+    quantity: 2
+    translations:
+      fr: { name: "Farine de blé Type 00", measurement_unit: "tasses" }
+      ar: { name: "دقيق خبز فاخر نوع 00", measurement_unit: "كوب" }
+  - food: "Heirloom Tomatoes"
+    measurement_unit: "pcs"
+    price: 2
+    quantity: 2
+    translations:
+      fr: { name: "Tomates anciennes", measurement_unit: "pcs" }
+      ar: { name: "طماطم بلدية ناضجة", measurement_unit: "حبة" }
+  - food: "Sea Bass Fillets"
+    measurement_unit: "pcs"
+    price: 9
+    quantity: 0
+    translations:
+      fr: { name: "Filets de bar", measurement_unit: "pcs" }
+      ar: { name: "شرائح سمك القاروص", measurement_unit: "شريحة" }
+  - food: "Garlic Cloves"
+    measurement_unit: "cloves"
+    price: 1
+    quantity: 8
+    translations:
+      fr: { name: "Gousses d'ail", measurement_unit: "gousses" }
+      ar: { name: "فصوص ثوم", measurement_unit: "فص" }
+  - food: "Greek Feta Cheese"
+    measurement_unit: "pcs"
+    price: 5
+    quantity: 0
+    translations:
+      fr: { name: "Fromage feta grec", measurement_unit: "pcs" }
+      ar: { name: "جبنة فيتا يونانية", measurement_unit: "قطعة" }
+  - food: "Free-Range Eggs"
+    measurement_unit: "pcs"
+    price: 1
+    quantity: 4
+    translations:
+      fr: { name: "Œufs fermiers", measurement_unit: "pcs" }
+      ar: { name: "بيض بلدي طازج", measurement_unit: "حبة" }
+  - food: "Sicilian Pistachios"
+    measurement_unit: "cups"
+    price: 7
+    quantity: 0
+    translations:
+      fr: { name: "Pistaches de Sicile", measurement_unit: "tasses" }
+      ar: { name: "فستق صقلي محمّص", measurement_unit: "كوب" }
+  - food: "Artisanal Paccheri Pasta"
+    measurement_unit: "cups"
+    price: 3
+    quantity: 2
+    translations:
+      fr: { name: "Pâtes paccheri artisanales", measurement_unit: "tasses" }
+      ar: { name: "معكرونة باكري حرفية", measurement_unit: "كوب" }
+  - food: "Japanese White Miso"
+    measurement_unit: "tbsp"
+    price: 2
+    quantity: 1
+    translations:
+      fr: { name: "Miso blanc japonais", measurement_unit: "c. à soupe" }
+      ar: { name: "معجون ميسو أبيض ياباني", measurement_unit: "ملعقة كبيرة" }
+  - food: "Purple Aubergine"
+    measurement_unit: "pcs"
+    price: 3
+    quantity: 1
+    translations:
+      fr: { name: "Aubergine violette", measurement_unit: "pcs" }
+      ar: { name: "باذنجان بنفسجي طازج", measurement_unit: "حبة" }
+  - food: "Dark Valrhona Chocolate"
+    measurement_unit: "cups"
+    price: 6
+    quantity: 0
+    translations:
+      fr: { name: "Chocolat noir Valrhona", measurement_unit: "tasses" }
+      ar: { name: "شوكولاتة داكنة فاخرة", measurement_unit: "كوب" }
+  - food: "Fresh Basil Leaves"
+    measurement_unit: "bunch"
+    price: 2
+    quantity: 2
+    translations:
+      fr: { name: "Feuilles de basilic frais", measurement_unit: "botte" }
+      ar: { name: "أوراق ريحان طازج", measurement_unit: "حزمة" }
+  - food: "Flaky Sea Salt"
+    measurement_unit: "tsp"
+    price: 1
+    quantity: 10
+    translations:
+      fr: { name: "Fleur de sel", measurement_unit: "c. à café" }
+      ar: { name: "رقائق ملح بحري", measurement_unit: "ملعقة صغيرة" }
+
+demo_recipes:
+  - name: "Moroccan Saffron & Preserved Lemon Tagine"
+    cuisine: "Moroccan"
+    difficulty: "Medium"
+    servings: 4
+    preparation_time: 25
+    cooking_time: 55
+    public: true
+    image_key: "tagine"
+    description: "Slow-braised chicken thighs infused with Atlas saffron, preserved lemons, and fragrant herbs."
+    steps: |
+      Bloom saffron threads in warm water for 10 minutes until deeply golden.
+      Sear seasoned chicken thighs in extra virgin olive oil inside a heavy tagine or Dutch oven.
+      Fold in crushed garlic, bloomed saffron, and sliced preserved lemon rinds with stock.
+      Cover and braise gently for 45 minutes until tender and the sauce reduces to a glossy glaze.
+      Finish with fresh herbs and serve warm alongside crusty bread.
+    translations:
+      fr:
+        name: "Tajine Marocain au Safran et Citrons Confits"
+        description: "Cuisses de poulet mijotées lentement au safran de l'Atlas, citrons confits dorés et herbes aromatiques."
+        steps: |
+          Faites infuser les pistils de safran dans de l'eau tiède pendant 10 minutes jusqu'à obtenir une teinte dorée.
+          Saisissez les cuisses de poulet assaisonnées dans l'huile d'olive vierge extra dans un tajine ou une cocotte.
+          Ajoutez l'ail écrasé, le safran infusé et les lamelles de citron confit avec un peu de bouillon.
+          Couvrez et laissez mijoter doucement 45 minutes jusqu'à ce que la viande soit fondante et la sauce nappante.
+          Parsemez d'herbes fraîches et servez bien chaud avec du pain croustillant.
+      ar:
+        name: "طاجين الدجاج المغربي بالزعفران والليمون المرقّد"
+        description: "أفخاذ دجاج مطهوة ببطء مع زعفران الأطلس الحر والليمون المرقّد الذهبي والأعشاب العطرية."
+        steps: |
+          انقع خيوط الزعفران في ماء دافئ لمدة 10 دقائق حتى تكتسب لوناً ذهبياً غنياً.
+          حمّر أفخاذ الدجاج المتبّلة في زيت الزيتون البكر الممتاز داخل طاجين فخاري أو قدر ثقيل.
+          أضف الثوم المهروس ومنقوع الزعفران وشرائح قشر الليمون المرقّد مع قليل من المرق.
+          غطِّ القدر واتركه ينضج على نار هادئة لمدة 45 دقيقة حتى يطرى الدجاج وتتكاثف الصلصة.
+          زيّن الطبق بالأعشاب الطازجة وقدّمه ساخناً مع الخبز المقرمش.
+    ingredients:
+      Free-Range Chicken Thighs: 6
+      Saffron Threads: 2
+      Preserved Lemons: 3
+      Extra Virgin Olive Oil: 3
+      Garlic Cloves: 4
+
+  - name: "Tuscan Rosemary & Sea Salt Focaccia"
+    cuisine: "Italian"
+    difficulty: "Easy"
+    servings: 6
+    preparation_time: 20
+    cooking_time: 25
+    public: true
+    image_key: "focaccia"
+    description: "Crisp-bottomed, airy olive oil flatbread dimpled with fresh garden rosemary and flaky sea salt."
+    steps: |
+      Whisk warm water, yeast, and olive oil, then fold into Type 00 flour until a shaggy dough forms.
+      Rest and fold the dough twice over 60 minutes until light, elastic, and bubbly.
+      Transfer to an oiled sheet pan, dimple deeply with fingertips, and drizzle with olive oil.
+      Scatter fresh rosemary needles and flaky sea salt evenly across the surface.
+      Bake at 220C for 22-25 minutes until deeply golden and crisp along the edges.
+    translations:
+      fr:
+        name: "Focaccia Toscane au Romarin et Fleur de Sel"
+        description: "Pain plat italien aérien et croustillant à l'huile d'olive, parsemé de romarin frais et de fleur de sel."
+        steps: |
+          Mélangez l'eau tiède, la levure et l'huile d'olive, puis incorporez la farine Type 00 jusqu'à former une pâte souple.
+          Laissez reposer et rabattez la pâte deux fois pendant 60 minutes jusqu'à ce qu'elle soit légère et bullée.
+          Déposez sur une plaque huilée, creusez profondément avec le bout des doigts et arrosez d'huile d'olive.
+          Parsemez uniformément d'aiguilles de romarin frais et de fleur de sel.
+          Enfournez à 220°C pendant 22 à 25 minutes jusqu'à obtenir une croûte dorée et croustillante.
+      ar:
+        name: "فوكاتشيا توسكانية بإكليل الجبل وملح البحر"
+        description: "خبز إيطالي هش ومقرمش بزيت الزيتون البكر، منكّه بأوراق إكليل الجبل الطازج ورقائق ملح البحر."
+        steps: |
+          امزج الماء الدافئ مع الخميرة وزيت الزيتون، ثم أضف دقيق النوع 00 حتى تتكوّن عجينة لينة.
+          اترك العجينة ترتاح وقم بطيّها مرتين خلال 60 دقيقة حتى تصبح هشة ومليئة بالفقاعات.
+          انقلها إلى صينية مدهونة بالزيت، اصنع تجاويف بأطراف الأصابع ووزّع فوقها زيت الزيتون.
+          انثر أوراق إكليل الجبل الطازج ورقائق ملح البحر بالتساوي على السطح.
+          اخبزها على حرارة 220 درجة مئوية لمدة 22 إلى 25 دقيقة حتى تتحمر وتقرمش أطرافها.
+    ingredients:
+      Type 00 Bread Flour: 4
+      Extra Virgin Olive Oil: 5
+      Fresh Rosemary: 2
+      Flaky Sea Salt: 2
+
+  - name: "Lemon Herb Grilled Mediterranean Sea Bass"
+    cuisine: "Mediterranean"
+    difficulty: "Medium"
+    servings: 2
+    preparation_time: 15
+    cooking_time: 18
+    public: true
+    image_key: "seabass"
+    description: "Crisp-skinned sea bass fillets brushed with garlic-herb oil over charred heirloom tomatoes."
+    steps: |
+      Pat sea bass fillets dry and score the skin lightly with a sharp knife.
+      Mash garlic cloves with olive oil, chopped rosemary, and flaky sea salt.
+      Sear fillets skin-side down in a cast-iron skillet until crisp and golden, about 5 minutes.
+      Blister halved heirloom tomatoes alongside the fish with preserved lemon juice.
+      Plate skin-side up and spoon the warm herb oil over the top.
+    translations:
+      fr:
+        name: "Bar Grillé Méditerranéen au Citron et Herbes"
+        description: "Filets de bar à la peau croustillante nappés d'huile aux herbes et servis sur tomates anciennes rôties."
+        steps: |
+          Épongez soigneusement les filets de bar et incisez légèrement la peau avec un couteau bien aiguisé.
+          Écrasez l'ail avec l'huile d'olive, le romarin ciselé et la fleur de sel.
+          Saisissez les filets côté peau dans une poêle en fonte environ 5 minutes jusqu'à ce qu'elle soit dorée et croustillante.
+          Faites rôtir les tomates anciennes coupées en deux à côté du poisson avec un trait de jus de citron confit.
+          Dressez côté peau vers le haut et arrosez d'huile parfumée aux herbes.
+      ar:
+        name: "سمك القاروص المتوسطي المشوي بالليمون والأعشاب"
+        description: "شرائح سمك قاروص بجلد مقرمش مدهونة بزيت الثوم والأعشاب فوق طماطم بلدية مشوية."
+        steps: |
+          جفّف شرائح القاروص جيداً واصنع شقوقاً خفيفة في الجلد بسكين حاد.
+          اهرس فصوص الثوم مع زيت الزيتون وإكليل الجبل المفروم ورقائق ملح البحر.
+          شوّح الشرائح من جهة الجلد في مقلاة حديدية لمدة 5 دقائق حتى تصبح ذهبية ومقرمشة.
+          حمّر أنصاف الطماطم البلدية بجانب السمك مع عصرة من عصير الليمون المرقّد.
+          قدّم السمك مع توجيه الجلد للأعلى واسكب فوقه زيت الأعشاب الدافئ.
+    ingredients:
+      Sea Bass Fillets: 2
+      Heirloom Tomatoes: 4
+      Extra Virgin Olive Oil: 3
+      Fresh Rosemary: 1
+      Garlic Cloves: 3
+
+  - name: "Creamy Wild Porcini Mushroom Risotto"
+    cuisine: "Italian"
+    difficulty: "Chef"
+    servings: 4
+    preparation_time: 15
+    cooking_time: 35
+    public: true
+    image_key: "risotto"
+    description: "Velvety Arborio rice slowly coaxed with warm porcini broth, roasted garlic, and sweet basil."
+    steps: |
+      Soak wild porcini mushrooms in hot stock for 15 minutes, then strain and keep broth simmering.
+      Toast Arborio rice in olive oil and minced garlic until the edges turn translucent.
+      Add warm mushroom broth one ladle at a time, stirring gently until absorbed.
+      Fold in sautéed porcini mushrooms during the final 5 minutes of cooking.
+      Rest off the heat for 2 minutes, finish with olive oil and fresh basil.
+    translations:
+      fr:
+        name: "Risotto Crémeux aux Cèpes Sauvages"
+        description: "Riz Arborio velouté cuit lentement au bouillon de cèpes chaud, ail parfumé et basilic frais."
+        steps: |
+          Réhydratez les cèpes sauvages dans du bouillon chaud 15 minutes, puis filtrez et gardez le bouillon frémissant.
+          Nacrez le riz Arborio dans l'huile d'olive avec l'ail haché jusqu'à ce que les grains deviennent translucides.
+          Ajoutez le bouillon de champignons louche par louche en remuant doucement jusqu'à absorption.
+          Incorporez les cèpes poêlés durant les 5 dernières minutes de cuisson.
+          Laissez reposer 2 minutes hors du feu, puis terminez avec un filet d'huile d'olive et du basilic frais.
+      ar:
+        name: "ريزوتو كريمي بفطر البورسيني البري"
+        description: "أرز أربوريو مخملي مطهو ببطء في مرق فطر البورسيني الدافئ مع الثوم والريحان الطازج."
+        steps: |
+          انقع فطر البورسيني البري في مرق ساخن لمدة 15 دقيقة، ثم صفّه وحافظ على المرق دافئاً.
+          حمّص أرز الأربوريو في زيت الزيتون والثوم المفروم حتى تصبح أطراف الحبات شفافة.
+          أضف مرق الفطر الدافئ مغرفة تلو الأخرى مع التحريك الهادئ حتى يتشربه الأرز.
+          أضف قطع فطر البورسيني المشوّحة خلال الدقائق الخمس الأخيرة من الطهي.
+          اتركه يرتاح دقيقتين بعيداً عن النار، ثم اختتمه بزيت الزيتون وأوراق الريحان الطازج.
+    ingredients:
+      Arborio Rice: 3
+      Wild Porcini Mushrooms: 6
+      Garlic Cloves: 3
+      Extra Virgin Olive Oil: 2
+      Fresh Basil Leaves: 1
+
+  - name: "Spiced Cast-Iron Shakshuka with Feta"
+    cuisine: "Levantine"
+    difficulty: "Easy"
+    servings: 4
+    preparation_time: 10
+    cooking_time: 22
+    public: true
+    image_key: "shakshuka"
+    description: "Runny poached eggs nestled in a smoky heirloom tomato sauce crowned with crumbled Greek feta."
+    steps: |
+      Simmer chopped heirloom tomatoes with olive oil and sliced garlic until thick and jammy.
+      Season with sea salt and create four shallow wells in the bubbling sauce.
+      Crack free-range eggs gently into each well and cover the skillet for 6 minutes.
+      Crumble tangy Greek feta over the set whites while yolks remain silky.
+      Top with fresh basil leaves and bring the skillet straight to the table.
+    translations:
+      fr:
+        name: "Chakchouka Épicée à la Poêle et Feta Grecque"
+        description: "Œufs pochés coulants nichés dans une compotée de tomates anciennes à l'ail et couronnés de feta."
+        steps: |
+          Faites mijoter les tomates anciennes concassées avec l'huile d'olive et l'ail émincé jusqu'à épaississement.
+          Salez à la fleur de sel puis creusez quatre petits puits dans la sauce frémissante.
+          Cassez délicatement les œufs fermiers dans chaque puits et couvrez la poêle 6 minutes.
+          Émiettez la feta grecque sur les blancs pris tout en gardant les jaunes bien coulants.
+          Parsemez de feuilles de basilic frais et servez directement dans la poêle en fonte.
+      ar:
+        name: "شكشوكة متبّلة في المقلاة الحديدية مع جبنة الفيتا"
+        description: "بيض بلدي مطهو برفق داخل صلصة طماطم بلدية غنية بالثوم ومزيّنة بفتات جبنة الفيتا اليونانية."
+        steps: |
+          اطهُ الطماطم البلدية المقطّعة مع زيت الزيتون وشرائح الثوم حتى تتسبّك وتثقل الصلصة.
+          تبّلها بملح البحر واصنع أربع حفر صغيرة داخل الصلصة الساخنة.
+          اكسر البيض البلدي برفق في كل حفرة وغطِّ المقلاة لمدة 6 دقائق.
+          فتّت جبنة الفيتا اليونانية فوق بياض البيض المتماسك مع إبقاء الصفار طرياً.
+          زيّنها بأوراق الريحان الطازج وقدّم المقلاة مباشرة على المائدة.
+    ingredients:
+      Heirloom Tomatoes: 6
+      Free-Range Eggs: 6
+      Greek Feta Cheese: 2
+      Garlic Cloves: 4
+      Extra Virgin Olive Oil: 2
+
+  - name: "Sicilian Pistachio & Basil Pesto Paccheri"
+    cuisine: "Italian"
+    difficulty: "Easy"
+    servings: 4
+    preparation_time: 12
+    cooking_time: 14
+    public: false
+    image_key: "pesto"
+    description: "Bronze-die paccheri tossed in coarse Bronte pistachio and sweet basil pesto (Chef Reserve)."
+    steps: |
+      Pulse roasted Sicilian pistachios, fresh basil, garlic, and sea salt until coarsely ground.
+      Stream in extra virgin olive oil to form a vibrant, textured pesto.
+      Boil paccheri in salted water until al dente, reserving a cup of pasta water.
+      Toss pasta off the heat with pesto and splashes of pasta water until glossy.
+      Serve immediately with crushed pistachios on top.
+    translations:
+      fr:
+        name: "Paccheri au Pesto de Pistaches de Sicile et Basilic"
+        description: "Pâtes paccheri enrobées d'un pesto rustique aux pistaches de Bronte et basilic frais (Réserve du Chef)."
+        steps: |
+          Mixez brièvement les pistaches de Sicile grillées, le basilic frais, l'ail et la fleur de sel.
+          Versez l'huile d'olive vierge extra en filet pour obtenir un pesto vert et texturé.
+          Faites cuire les paccheri al dente dans l'eau salée en réservant une tasse d'eau de cuisson.
+          Mélangez les pâtes hors du feu avec le pesto et un peu d'eau de cuisson jusqu'à obtenir une sauce brillante.
+          Servez aussitôt avec des éclats de pistaches grillées.
+      ar:
+        name: "معكرونة باكري بصلصة بيستو الفستق الصقلي والريحان"
+        description: "معكرونة باكري حرفية مغلّفة ببيستو الفستق الصقلي المحمّص وأوراق الريحان الطازج (وصفة الشيف الخاصة)."
+        steps: |
+          اطحن الفستق الصقلي المحمّص مع الريحان الطازج والثوم وملح البحر طحناً خشناً.
+          أضف زيت الزيتون البكر الممتاز تدريجياً للحصول على صلصة بيستو زاهية ومتماسكة.
+          اسلق معكرونة الباكري في ماء مملّح حتى تنضج مع الاحتفاظ بكوب من ماء السلق.
+          قلّب المعكرونة بعيداً عن النار مع البيستو ورشّات من ماء السلق حتى تكتسب لمعاناً شهياً.
+          قدّمها فوراً مع رشة من الفستق المجروش على الوجه.
+    ingredients:
+      Artisanal Paccheri Pasta: 4
+      Sicilian Pistachios: 2
+      Fresh Basil Leaves: 2
+      Extra Virgin Olive Oil: 3
+      Garlic Cloves: 2
+
+  - name: "Dark Chocolate & Olive Oil Bistro Tart"
+    cuisine: "French"
+    difficulty: "Chef"
+    servings: 8
+    preparation_time: 25
+    cooking_time: 20
+    public: false
+    image_key: "tart"
+    description: "Silky Valrhona ganache infused with fruity olive oil and finished with flaky sea salt."
+    steps: |
+      Blind-bake a crisp flour and olive oil pastry shell until lightly golden.
+      Melt dark Valrhona chocolate gently over a bain-marie until glossy and smooth.
+      Whisk in extra virgin olive oil and egg yolks until emulsified into a satin ganache.
+      Pour into the warm tart shell and chill for 2 hours until sliceable.
+      Finish each slice with a pinch of flaky sea salt right before serving.
+    translations:
+      fr:
+        name: "Tarte Bistrot au Chocolat Noir et Huile d'Olive"
+        description: "Ganache soyeuse au chocolat noir Valrhona infusée à l'huile d'olive fruitée et fleur de sel."
+        steps: |
+          Faites cuire à blanc un fond de tarte croustillant à la farine et à l'huile d'olive jusqu'à légère coloration.
+          Faites fondre doucement le chocolat noir Valrhona au bain-marie jusqu'à ce qu'il soit lisse et brillant.
+          Incorporez au fouet l'huile d'olive vierge extra et les jaunes d'œufs pour obtenir une ganache satinée.
+          Versez dans le fond de tarte tiède et réfrigérez 2 heures jusqu'à ce que la ganache prenne.
+          Ajoutez une pincée de fleur de sel sur chaque part juste avant de servir.
+      ar:
+        name: "تارت الشوكولاتة الداكنة وزيت الزيتون على طريقة البيسترو"
+        description: "غاناش شوكولاتة داكنة حريري ممزوج بزيت الزيتون البكر الفاكهي ومختوم برشة ملح بحري."
+        steps: |
+          اخبز قاعدة التارت المقرمشة المحضّرة بالدقيق وزيت الزيتون حتى تأخذ لوناً ذهبياً خفيفاً.
+          أذب الشوكولاتة الداكنة برفق على حمام مائي ساخن حتى تصبح ناعمة ولامعة.
+          اخفق زيت الزيتون البكر الممتاز وصفار البيض مع الشوكولاتة حتى تتكوّن غاناش حريرية متجانسة.
+          اسكب الخليط في قالب التارت الدافئ وبرّده في الثلاجة لمدة ساعتين حتى يتماسك.
+          رشّ القليل من رقائق الملح البحري على كل قطعة قبل التقديم مباشرة.
+    ingredients:
+      Dark Valrhona Chocolate: 3
+      Type 00 Bread Flour: 2
+      Extra Virgin Olive Oil: 4
+      Free-Range Eggs: 3
+      Flaky Sea Salt: 1
+
+community_recipes:
+  - chef_email: "elena@recipeatelier.app"
+    chef_name: "Chef Elena Moretti"
+    name: "Roasted Ratatouille Provençale"
+    cuisine: "French"
+    difficulty: "Medium"
+    servings: 4
+    preparation_time: 25
+    cooking_time: 45
+    image_key: "ratatouille"
+    description: "Paper-thin ribbons of heirloom tomato and aubergine baked over a garlicky herb confit."
+    steps: |
+      Simmer a quick tomato-garlic base and spread across a ceramic gratin dish.
+      Slice aubergine and heirloom tomatoes into uniform rounds.
+      Arrange vegetables in tight concentric spirals brushed with rosemary olive oil.
+      Roast at 190C for 35 minutes covered, then uncover for 10 minutes to caramelize.
+      Garnish with fresh basil leaves before serving.
+    translations:
+      fr:
+        name: "Ratatouille Provençale Rôtie au Four"
+        description: "Fines rondelles de tomates anciennes et d'aubergines rôties sur un confit d'ail et d'herbes."
+        steps: |
+          Préparez rapidement une base de tomates à l'ail et étalez-la au fond d'un plat à gratin en céramique.
+          Tranchez l'aubergine et les tomates anciennes en rondelles régulières.
+          Disposez les légumes en spirale serrée et badigeonnez d'huile d'olive au romarin.
+          Enfournez à 190°C pendant 35 minutes à couvert, puis découvrez 10 minutes pour caraméliser.
+          Décorez de feuilles de basilic frais avant de servir.
+      ar:
+        name: "راتاتوي بروفنسال مشوي في الفرن"
+        description: "شرائح رقيقة متناغمة من الطماطم البلدية والباذنجان مخبوزة فوق صلصة الثوم والأعشاب العطرية."
+        steps: |
+          حضّر صلصة سريعة من الطماطم والثوم وافردها بالتساوي في صينية فرن خزفية.
+          قطّع الباذنجان والطماطم البلدية إلى شرائح دائرية متساوية السماكة.
+          رصّ شرائح الخضار بشكل حلزوني متقارب وادهنها بزيت الزيتون المنكّه بإكليل الجبل.
+          اشوها في فرن حرارته 190 درجة مئوية لمدة 35 دقيقة مغطّاة، ثم اكشفها 10 دقائق لتتكرمل.
+          زيّن الطبق بأوراق الريحان الطازج قبل التقديم.
+    foods:
+      - food: "Purple Aubergine"
+        measurement_unit: "pcs"
+        price: 3
+        quantity: 4
+        recipe_qty: 2
+        translations:
+          fr: { name: "Aubergine violette", measurement_unit: "pcs" }
+          ar: { name: "باذنجان بنفسجي طازج", measurement_unit: "حبة" }
+      - food: "Heirloom Tomatoes"
+        measurement_unit: "pcs"
+        price: 2
+        quantity: 6
+        recipe_qty: 4
+        translations:
+          fr: { name: "Tomates anciennes", measurement_unit: "pcs" }
+          ar: { name: "طماطم بلدية ناضجة", measurement_unit: "حبة" }
+      - food: "Extra Virgin Olive Oil"
+        measurement_unit: "tbsp"
+        price: 2
+        quantity: 8
+        recipe_qty: 3
+        translations:
+          fr: { name: "Huile d'olive vierge extra", measurement_unit: "c. à soupe" }
+          ar: { name: "زيت زيتون بكر ممتاز", measurement_unit: "ملعقة كبيرة" }
+      - food: "Fresh Rosemary"
+        measurement_unit: "bunch"
+        price: 2
+        quantity: 2
+        recipe_qty: 1
+        translations:
+          fr: { name: "Romarin frais", measurement_unit: "botte" }
+          ar: { name: "إكليل الجبل الطازج", measurement_unit: "حزمة" }
+
+  - chef_email: "karim@recipeatelier.app"
+    chef_name: "Chef Karim Benali"
+    name: "Caramelized White Miso Glazed Aubergine"
+    cuisine: "Japanese"
+    difficulty: "Easy"
+    servings: 2
+    preparation_time: 10
+    cooking_time: 25
+    image_key: "aubergine"
+    description: "Cross-hatched aubergine halves roasted until meltingly soft and lacquered with white miso."
+    steps: |
+      Halve aubergines lengthwise and score the flesh in a deep diamond pattern.
+      Brush with oil and roast cut-side down at 210C for 18 minutes until tender.
+      Whisk white miso with warm water and grated garlic into a glossy glaze.
+      Flip aubergines, spoon miso glaze generously over the flesh, and broil 4 minutes.
+      Finish with flaky sea salt and serve with steamed rice.
+    translations:
+      fr:
+        name: "Aubergines Caramélisées Laquées au Miso Blanc"
+        description: "Demi-aubergines quadrillées rôties jusqu'à devenir fondantes et glacées au miso blanc japonais."
+        steps: |
+          Coupez les aubergines en deux dans la longueur et quadrillez profondément la chair en losanges.
+          Badigeonnez d'huile et rôtissez face coupée vers le bas à 210°C pendant 18 minutes jusqu'à ce qu'elles soient tendres.
+          Mélangez le miso blanc avec de l'eau tiède et l'ail râpé jusqu'à obtenir un glaçage brillant.
+          Retournez les aubergines, nappez généreusement de glaçage au miso et passez 4 minutes sous le gril.
+          Parsemez de fleur de sel et servez avec du riz vapeur.
+      ar:
+        name: "باذنجان مكرمل مطلي بصلصة الميسو الأبيض"
+        description: "أنصاف باذنجان مشوية حتى تذوب طراوة ومطلية بطبقة لامعة من صلصة الميسو الأبيض الياباني."
+        steps: |
+          اقسم حبات الباذنجان طولياً واصنع شقوقاً عميقة على شكل معيّنات في اللب.
+          ادهنها بالزيت واشوها ووجهها للأسفل على حرارة 210 درجة مئوية لمدة 18 دقيقة حتى تطرى.
+          اخفق الميسو الأبيض مع الماء الدافئ والثوم المبشور حتى تحصل على طلاء لامع.
+          اقلب أنصاف الباذنجان وادهنها بسخاء بطلاء الميسو ثم حمّرها تحت الشواية لمدة 4 دقائق.
+          رشّ عليها رقائق الملح البحري وقدّمها مع الأرز المطهو على البخار.
+    foods:
+      - food: "Purple Aubergine"
+        measurement_unit: "pcs"
+        price: 3
+        quantity: 4
+        recipe_qty: 2
+        translations:
+          fr: { name: "Aubergine violette", measurement_unit: "pcs" }
+          ar: { name: "باذنجان بنفسجي طازج", measurement_unit: "حبة" }
+      - food: "Japanese White Miso"
+        measurement_unit: "tbsp"
+        price: 2
+        quantity: 5
+        recipe_qty: 3
+        translations:
+          fr: { name: "Miso blanc japonais", measurement_unit: "c. à soupe" }
+          ar: { name: "معجون ميسو أبيض ياباني", measurement_unit: "ملعقة كبيرة" }
+      - food: "Garlic Cloves"
+        measurement_unit: "cloves"
+        price: 1
+        quantity: 6
+        recipe_qty: 2
+        translations:
+          fr: { name: "Gousses d'ail", measurement_unit: "gousses" }
+          ar: { name: "فصوص ثوم", measurement_unit: "فص" }
+      - food: "Flaky Sea Salt"
+        measurement_unit: "tsp"
+        price: 1
+        quantity: 5
+        recipe_qty: 1
+        translations:
+          fr: { name: "Fleur de sel", measurement_unit: "c. à café" }
+          ar: { name: "رقائق ملح بحري", measurement_unit: "ملعقة صغيرة" }

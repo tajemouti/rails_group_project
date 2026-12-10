@@ -1,26 +1,8 @@
-<section class="auth-forms">
-  <div class="form-box">
-    <div class="left-recipe"></div>
-    <div class="right">
-      <h2>Create new recipe</h2>
-      <%= form_with model: @recipe, method: :post, local: true do |f| %>
-        <div class="field">
-          <%= f.text_field :name, placeholder: "Recipe name", required: true %>
-        </div>
-        <div class="field">
-          <%= f.text_field :cooking_time, placeholder: "Coooking time", required: true %>
-        </div>
-        <div class="field">
-          <%= f.text_field :preparation_time, placeholder: "Preparation time", required: true %>
-        </div>
-        <div class="field">
-          <%= f.text_area :description, placeholder: "Add description", required: true %>
-        </div>
-        <div class="actions">
-          <%= f.submit "Add Recipe" %>
-        </div>
-      <% end %>
-    </div>
-  </div>
-</section>
+<% content_for(:title, t('recipes.new_recipe')) %>
 
+<div class="max-w-3xl mx-auto rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm">
+  <h1 class="font-editorial text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mb-6">
+    <%= t('recipes.new_recipe') %>
+  </h1>
+  <%= render 'form', recipe: @recipe %>
+</div>

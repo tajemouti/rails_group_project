@@ -1,0 +1,31 @@
+databases:
+  - name: recipe-atelier-db
+    databaseName: recipe_atelier_production
+    user: recipe_atelier
+    plan: free
+
+services:
+  - type: web
+    name: recipe-atelier
+    runtime: ruby
+    plan: free
+    buildCommand: "./bin/render-build.sh"
+    startCommand: "bundle exec puma -C config/puma.rb"
+    healthCheckPath: "/up"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: recipe-atelier-db
+          property: connectionString
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "true"
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash

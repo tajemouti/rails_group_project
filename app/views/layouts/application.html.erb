@@ -1,77 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>" dir="<%= I18n.locale == :ar ? 'rtl' : 'ltr' %>" class="scroll-smooth">
   <head>
-    <title>RailsGroupProject</title>
+    <meta charset="utf-8">
+    <title><%= content_for(:title) ? "#{content_for(:title)} · #{t('app.name')}" : "#{t('app.name')} — #{t('app.tagline')}" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= t('app.description') %>">
+    <meta name="theme-color" content="#C2410C">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+      (function() {
+        try {
+          if (localStorage.getItem("recipe-atelier-theme") === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= render partial: "layouts/navbar" %>
+  <body
+    class="min-h-screen flex flex-col bg-[#FBF8F3] text-[#1F1916] dark:bg-[#161210] dark:text-[#F7F3EC] transition-colors duration-200"
+    data-controller="loader theme pwa-install"
+  >
+    <%= render 'shared/loader' %>
+    <%= render 'shared/navbar' %>
 
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <%= render 'shared/flash' %>
+      <%= yield %>
+    </main>
 
-    <%= yield %>
-<script>
-    document.addEventListener('click', function(event) {
-      if (event.target.id === 'openRecipeModal') {
-        let recipeModal = document.getElementById('recipeModal');
-        if (recipeModal) {
-          recipeModal.style.display = 'block';
-        }
-      }
-
-      if (event.target.id === 'close-button') {
-        let recipeModal = document.getElementById('recipeModal');
-        if (recipeModal) {
-          recipeModal.style.display = 'none';
-        }
-      }
-
-      if (event.target.id === 'openInventoryModal') {
-        let inventoryModal = document.getElementById('inventoryModal');
-        if (inventoryModal) {
-          inventoryModal.style.display = 'block';
-        }
-      }
-
-      if (event.target.id === 'close-button-inventory') {
-        let inventoryModal = document.getElementById('inventoryModal');
-        if (inventoryModal) {
-          inventoryModal.style.display = 'none';
-        }
-      }
-    });
-
-    document.addEventListener("turbo:load", function() {
-      var addFoodLink = document.getElementById("add-food-link");
-      var popupModal = document.getElementById("popup-modal");
-
-      if (!addFoodLink || !popupModal) {
-        console.error("Missing required elements");
-        return;
-      }
-
-      addFoodLink.addEventListener("click", function() {
-        console.log("Add Food link clicked");
-        popupModal.style.display = "block";
-      });
-
-      var closeButton = popupModal.querySelector("span");
-      if (closeButton) {
-        closeButton.addEventListener("click", function() {
-          console.log("Close button clicked");
-          popupModal.style.display = "none";
-        });
-      } else {
-        console.error("Close button not found");
-      }
-    });
-  </script>
+    <%= render 'shared/footer' %>
   </body>
 </html>

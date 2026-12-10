@@ -1,26 +1,39 @@
-<section class="hero">
-  <h1>Recipe List</h1>
-  <%= link_to 'Add Recipe', new_recipe_path %>
+<% content_for(:title, t('recipes.my_title')) %>
 
-  <% if @recipes.empty? %>
-    <p>No recipes yet. Please add a recipe.</p>
-  <% else %>
-  <div> 
-    <ul class="recipe-list">
-      <% @recipes.each do |rcp| %>
-        <%= link_to recipe_path(rcp.id) do %>
-          <li>
-            <div class="recipe-item">
-              <h3><%= rcp.name %></h3>
-              <% if can? :destroy, rcp %>
-                <%= link_to 'Remove', rcp, data: { turbo_method: :delete, turbo_confirm: 'You are about to delete this recipe! Do you want to continue?' }, type:"button" %>
-              <% end %>
-            </div>
-            <p><%= rcp.description %></p>
-          </li>
-        <% end %>
-      <% end %> 
-    </ul>
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+  <div>
+    <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+      <%= t('recipes.my_title') %>
+    </h1>
+    <p class="mt-1 text-sm text-[#5C4F46] dark:text-[#B8ACA0]">
+      <%= t('recipes.my_subtitle') %>
+    </p>
   </div>
-  <% end %>
-</section>
+
+  <div class="flex items-center gap-3">
+    <%= link_to general_shopping_list_path,
+        class: "px-4 py-2.5 rounded-full text-sm font-semibold bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#4D7C0F]/20 transition-colors" do %>
+      <%= t('nav.shopping_list') %>
+    <% end %>
+    <%= link_to new_recipe_path,
+        class: "px-5 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm transition-colors" do %>
+      + <%= t('recipes.new_recipe') %>
+    <% end %>
+  </div>
+</div>
+
+<% if @recipes.any? %>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @recipes.each do |recipe| %>
+      <%= render 'recipes/card', recipe: recipe, show_owner_actions: true %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="rounded-3xl border border-dashed border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-12 text-center">
+    <h2 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC]"><%= t('recipes.empty_title') %></h2>
+    <p class="mt-2 text-sm text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('recipes.empty_body') %></p>
+    <%= link_to new_recipe_path, class: "inline-block mt-5 px-6 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] text-white hover:bg-[#EA580C]" do %>
+      + <%= t('recipes.new_recipe') %>
+    <% end %>
+  </div>
+<% end %>

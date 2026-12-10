@@ -1,0 +1,117 @@
+<%= form_with model: recipe, class: "space-y-6" do |f| %>
+  <% if recipe.errors.any? %>
+    <div class="rounded-2xl border border-[#C2410C]/30 bg-[#C2410C]/10 p-4 text-sm text-[#9A3412] dark:text-[#FDBA74]">
+      <ul class="list-disc pl-5 space-y-1">
+        <% recipe.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div class="sm:col-span-2">
+      <%= f.label :name, t('recipes.form.name'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.text_field :name, required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
+    </div>
+
+    <div>
+      <%= f.label :cuisine, t('recipes.form.cuisine'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.select :cuisine, Recipe::CUISINES.map { |c| [t("cuisines.#{c}", default: c), c] }, {},
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC]" %>
+    </div>
+
+    <div>
+      <%= f.label :difficulty, t('recipes.form.difficulty'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.select :difficulty, Recipe::DIFFICULTIES.map { |d| [t("difficulties.#{d}", default: d), d] }, {},
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC]" %>
+    </div>
+
+    <div>
+      <%= f.label :preparation_time, t('recipes.form.preparation_time'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.number_field :preparation_time, min: 0, required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm font-mono tabular-nums" %>
+    </div>
+
+    <div>
+      <%= f.label :cooking_time, t('recipes.form.cooking_time'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.number_field :cooking_time, min: 0, required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm font-mono tabular-nums" %>
+    </div>
+
+    <div>
+      <%= f.label :servings, t('recipes.form.servings'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.number_field :servings, min: 1, max: 24, required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm font-mono tabular-nums" %>
+    </div>
+
+    <div class="sm:col-span-2" data-controller="image-picker">
+      <%= f.label :image_key, t('recipes.form.image_key'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-2" %>
+      <%= f.hidden_field :image_key, data: { image_picker_target: 'input' } %>
+
+      <div class="flex flex-col sm:flex-row gap-4 items-start">
+        <div class="w-full sm:w-48 shrink-0 aspect-[16/10] rounded-2xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210]">
+          <img
+            src="<%= recipe_image_path(recipe) %>"
+            alt=""
+            data-image-picker-target="preview"
+            class="w-full h-full object-cover"
+          >
+        </div>
+
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 flex-1">
+          <button
+            type="button"
+            data-image-picker-target="option"
+            data-image-key=""
+            data-image-path="<%= RecipesHelper::DEFAULT_RECIPE_IMAGE %>"
+            data-action="click->image-picker#select"
+            class="group relative aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all <%= recipe.image_key.blank? ? 'border-[#C2410C] ring-2 ring-[#C2410C]' : 'border-[#E8DFD1] dark:border-[#362C26]' %>"
+            title="<%= t('recipes.form.image_default') %>"
+          >
+            <img src="<%= RecipesHelper::DEFAULT_RECIPE_IMAGE %>" alt="<%= t('recipes.form.image_default') %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+          </button>
+
+          <% recipe_gallery_options.each do |opt| %>
+            <button
+              type="button"
+              data-image-picker-target="option"
+              data-image-key="<%= opt[:key] %>"
+              data-image-path="<%= opt[:path] %>"
+              data-action="click->image-picker#select"
+              class="group relative aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all <%= recipe.image_key == opt[:key] ? 'border-[#C2410C] ring-2 ring-[#C2410C]' : 'border-[#E8DFD1] dark:border-[#362C26]' %>"
+              title="<%= opt[:label] %>"
+            >
+              <img src="<%= opt[:path] %>" alt="<%= opt[:label] %>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+            </button>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= f.label :description, t('recipes.form.description'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.text_area :description, rows: 3, required: true,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+    </div>
+
+    <div class="sm:col-span-2">
+      <%= f.label :steps, t('recipes.form.steps'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
+      <%= f.text_area :steps, rows: 5,
+          class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+    </div>
+
+    <div class="sm:col-span-2 flex items-center gap-3">
+      <%= f.check_box :public, class: "w-4 h-4 rounded accent-[#4D7C0F]" %>
+      <%= f.label :public, t('recipes.form.public'), class: "text-sm font-medium text-[#1F1916] dark:text-[#F7F3EC]" %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3 pt-2">
+    <%= f.submit t('recipes.form.save'),
+        class: "px-6 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer" %>
+    <%= link_to t('recipes.form.cancel'), recipes_path,
+        class: "px-5 py-2.5 rounded-full text-sm font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#5C4F46] dark:text-[#D6CCC2]" %>
+  </div>
+<% end %>

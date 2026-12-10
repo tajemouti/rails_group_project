@@ -1,0 +1,104 @@
+<% content_for(:title, t('shopping.title')) %>
+
+<div data-controller="shopping-checklist" class="space-y-8">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+        <%= t('shopping.title') %>
+      </h1>
+      <p class="mt-1 text-sm text-[#5C4F46] dark:text-[#B8ACA0]">
+        <%= t('shopping.subtitle') %>
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5" data-no-print>
+      <%= link_to general_shopping_list_path(format: :csv),
+          class: "px-4 py-2 rounded-full text-xs font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm transition-colors" do %>
+        ↓ <%= t('shopping.export_csv') %>
+      <% end %>
+      <%= link_to general_shopping_list_path(format: :txt),
+          class: "px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C] transition-colors" do %>
+        ↓ <%= t('shopping.export_txt') %>
+      <% end %>
+      <button type="button" onclick="window.print()"
+              class="px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C] cursor-pointer transition-colors">
+        🖨 <%= t('shopping.print') %>
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Metric Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5">
+      <p class="text-xs uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]"><%= t('shopping.missing_items') %></p>
+      <p class="mt-2 font-mono tabular-nums text-3xl font-bold text-[#C2410C] dark:text-[#FB923C]"><%= @total_items_count %></p>
+    </div>
+
+    <div class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5">
+      <p class="text-xs uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]"><%= t('shopping.estimated_total') %></p>
+      <p class="mt-2 font-mono tabular-nums text-3xl font-bold text-[#4D7C0F] dark:text-[#84CC16]">$<%= @total_cost %></p>
+    </div>
+
+    <div class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5">
+      <div class="flex items-center justify-between text-xs uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]">
+        <span><%= t('shopping.checked_progress') %></span>
+        <span data-shopping-checklist-target="progressText" class="font-mono tabular-nums font-semibold text-[#1F1916] dark:text-[#F7F3EC]">0/0</span>
+      </div>
+      <div class="mt-4 h-2.5 w-full rounded-full bg-[#E8DFD1] dark:bg-[#161210] overflow-hidden">
+        <div data-shopping-checklist-target="progressBar" class="h-full rounded-full bg-[#4D7C0F] dark:bg-[#84CC16] transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Missing Ingredients Table -->
+  <% if @items.any? %>
+    <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-start border-collapse">
+          <thead>
+            <tr class="border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]">
+              <th class="px-5 py-3.5 w-12"></th>
+              <th class="px-5 py-3.5 font-semibold text-start"><%= t('shopping.ingredient') %></th>
+              <th class="px-5 py-3.5 font-semibold text-start"><%= t('shopping.needed') %></th>
+              <th class="px-5 py-3.5 font-semibold text-start"><%= t('shopping.in_pantry') %></th>
+              <th class="px-5 py-3.5 font-semibold text-start"><%= t('shopping.to_buy') %></th>
+              <th class="px-5 py-3.5 font-semibold text-end"><%= t('shopping.est_price') %></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E8DFD1] dark:divide-[#362C26]">
+            <% @items.each do |item| %>
+              <tr data-shopping-row class="hover:bg-[#FBF8F3]/70 dark:hover:bg-[#161210]/50 transition-all">
+                <td class="px-5 py-3.5">
+                  <input type="checkbox"
+                         data-shopping-checklist-target="checkbox"
+                         data-action="change->shopping-checklist#toggle"
+                         class="w-4 h-4 rounded accent-[#4D7C0F] cursor-pointer">
+                </td>
+                <td class="px-5 py-3.5 text-sm font-semibold text-[#1F1916] dark:text-[#F7F3EC]">
+                  <%= item.name %>
+                </td>
+                <td class="px-5 py-3.5 text-sm font-mono tabular-nums text-[#5C4F46] dark:text-[#B8ACA0]">
+                  <%= item.required_quantity %> <%= item.measurement_unit %>
+                </td>
+                <td class="px-5 py-3.5 text-sm font-mono tabular-nums text-[#5C4F46] dark:text-[#B8ACA0]">
+                  <%= item.in_pantry %> <%= item.measurement_unit %>
+                </td>
+                <td class="px-5 py-3.5 text-sm font-mono tabular-nums font-bold text-[#C2410C] dark:text-[#FB923C]">
+                  <%= item.missing_quantity %> <%= item.measurement_unit %>
+                </td>
+                <td class="px-5 py-3.5 text-sm font-mono tabular-nums font-bold text-end text-[#4D7C0F] dark:text-[#84CC16]">
+                  $<%= item.total_price %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <% else %>
+    <div class="rounded-3xl border border-dashed border-[#4D7C0F]/40 bg-[#4D7C0F]/5 p-12 text-center">
+      <h2 class="font-editorial text-2xl font-bold text-[#365314] dark:text-[#BEF264]"><%= t('shopping.empty_title') %></h2>
+      <p class="mt-2 text-sm text-[#5C4F46] dark:text-[#C4B7AA]"><%= t('shopping.empty_body') %></p>
+    </div>
+  <% end %>
+</div>

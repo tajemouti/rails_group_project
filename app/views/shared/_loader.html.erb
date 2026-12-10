@@ -1,0 +1,27 @@
+<div
+  data-loader-target="overlay"
+  hidden
+  aria-hidden="true"
+  role="status"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-[#FBF8F3]/80 dark:bg-[#161210]/85 backdrop-blur-md p-4"
+>
+  <div class="w-full max-w-sm rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-7 text-center shadow-2xl">
+    <div class="mx-auto w-14 h-14 rounded-2xl bg-[#C2410C]/10 dark:bg-[#FB923C]/15 flex items-center justify-center mb-4">
+      <img src="/favicon.svg" alt="" class="w-10 h-10 animate-pulse">
+    </div>
+    <p class="font-editorial text-lg font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+      <%= t('loader.loading') %>
+    </p>
+    <p data-loader-target="coldStart" class="hidden mt-3 text-xs leading-relaxed text-[#5C4F46] dark:text-[#C4B7AA] bg-[#FBF8F3] dark:bg-[#161210] rounded-xl p-3 border border-[#E8DFD1] dark:border-[#362C26]">
+      <%= t('loader.cold_start') %>
+    </p>
+    <button
+      type="button"
+      data-loader-target="dismissBtn"
+      data-action="click->loader#hide"
+      class="hidden mt-4 px-4 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#5C4F46] dark:text-[#D6CCC2] hover:border-[#C2410C] cursor-pointer"
+    >
+      <%= t('loader.dismiss') %>
+    </button>
+  </div>
+</div>

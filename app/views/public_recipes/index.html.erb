@@ -1,25 +1,168 @@
-<section class="hero">
-  <h1>Public recipes list</h1>
-  <% if @recipes.empty? %>
-    <p>No public recipes for the moment!</p>
-  <% else %>
-  <ul>
-    <% @recipes.includes(:user, :recipe_foods).each do |recipe| %>
-      <li class="public-recipe-link">
-        <%= link_to recipe_path(recipe.id) do %>
-          <div class="public-recipe">
-            <div class="recipe-owner">
-              <p><%= recipe.name %></p>
-              <p>by <%= recipe.user.name %></p>
+<% content_for(:title, t('nav.discover')) %>
+
+<!-- Editorial Hero Section -->
+<section class="relative overflow-hidden rounded-[2rem] border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-10 mb-10 shadow-sm">
+  <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-7 space-y-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C2410C]/10 dark:bg-[#FB923C]/15 text-[#C2410C] dark:text-[#FB923C] text-xs font-semibold uppercase tracking-[0.12em]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#C2410C] dark:bg-[#FB923C]"></span>
+        <%= t('hero.eyebrow') %>
+      </div>
+
+      <h1 class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-[#1F1916] dark:text-[#F7F3EC]">
+        <%= t('hero.title') %>
+      </h1>
+
+      <p class="text-base sm:text-lg leading-relaxed text-[#5C4F46] dark:text-[#C4B7AA] max-w-2xl">
+        <%= t('hero.subtitle') %>
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <% unless user_signed_in? %>
+          <%= button_to demo_session_path, method: :post,
+              form: { class: 'inline', data: { action: 'submit->loader#triggerImmediate' } },
+              class: "inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-md shadow-[#C2410C]/20 cursor-pointer transition-all" do %>
+            <span><%= t('hero.demo_cta') %></span>
+            <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+          <% end %>
+        <% else %>
+          <%= link_to recipes_path,
+              class: "inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-md shadow-[#C2410C]/20 transition-all" do %>
+            <span><%= t('nav.my_recipes') %></span>
+            <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+          <% end %>
+          <%= link_to general_shopping_list_path,
+              class: "inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#4D7C0F]/20 transition-colors" do %>
+            <%= t('nav.shopping_list') %>
+          <% end %>
+        <% end %>
+
+        <a href="#recipe-catalog"
+           class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] transition-colors">
+          <%= t('hero.explore_cta') %>
+        </a>
+      </div>
+
+      <% unless user_signed_in? %>
+        <p class="text-xs text-[#5C4F46] dark:text-[#9A8E82]">
+          ✦ <%= t('hero.demo_hint') %>
+        </p>
+      <% end %>
+
+      <!-- Live Community Stats -->
+      <div class="grid grid-cols-3 gap-4 pt-4 border-t border-[#E8DFD1] dark:border-[#362C26]">
+        <div>
+          <p class="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#1F1916] dark:text-[#F7F3EC]">
+            <%= @total_public_recipes %>
+          </p>
+          <p class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('hero.stats.recipes') %></p>
+        </div>
+        <div>
+          <p class="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#C2410C] dark:text-[#FB923C]">
+            <%= @average_prep_time %><span class="text-sm font-normal ms-0.5"><%= t('hero.stats.minutes') %></span>
+          </p>
+          <p class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('hero.stats.avg_prep') %></p>
+        </div>
+        <div>
+          <p class="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-[#4D7C0F] dark:text-[#84CC16]">
+            <%= @cuisines_count %>
+          </p>
+          <p class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('hero.stats.cuisines') %></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Creation Card -->
+    <% if @featured_recipe.present? %>
+      <div class="lg:col-span-5">
+        <%= link_to recipe_path(@featured_recipe), class: "block group rounded-3xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] shadow-md hover:shadow-xl transition-all" do %>
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img src="<%= recipe_image_path(@featured_recipe) %>" alt="<%= @featured_recipe.localized_name %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/55 via-transparent to-transparent"></div>
+            <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#161210]/75 text-[#FBF8F3] backdrop-blur-sm">
+              <%= t('hero.featured_label') %>
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0] mb-1.5">
+              <span class="font-semibold text-[#C2410C] dark:text-[#FB923C]"><%= t("cuisines.#{@featured_recipe.cuisine}", default: @featured_recipe.cuisine) %></span>
+              <span class="font-mono tabular-nums"><%= @featured_recipe.total_time %> <%= t('hero.stats.minutes') %></span>
             </div>
-            <div class="recipe-details">
-              <p>Total food items: <%= recipe.recipe_foods.length %> </p>
-              <p>Total price: $<%= Recipe.calculate_total_amount(recipe) %></p>
-            </div>
+            <h2 class="font-editorial text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC] group-hover:text-[#C2410C] dark:group-hover:text-[#FB923C] transition-colors">
+              <%= @featured_recipe.localized_name %>
+            </h2>
+            <p class="mt-1.5 text-xs text-[#5C4F46] dark:text-[#B8ACA0] line-clamp-2">
+              <%= @featured_recipe.localized_description %>
+            </p>
           </div>
         <% end %>
-      </li>
+      </div>
     <% end %>
-  </ul>
+  </div>
+</section>
+
+<!-- Search & Filter Bar -->
+<section id="recipe-catalog" class="mb-8">
+  <%= form_with url: public_recipes_path, method: :get, local: true,
+      class: "rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-4 shadow-sm" do |f| %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+      <div class="lg:col-span-4">
+        <%= f.text_field :q, value: params[:q], placeholder: t('filters.search_placeholder'),
+            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] placeholder:text-[#5C4F46]/70 focus:outline-none focus:border-[#C2410C]" %>
+      </div>
+
+      <div class="lg:col-span-2">
+        <%= f.select :cuisine,
+            options_for_select([[t('filters.all_cuisines'), '']] + Recipe::CUISINES.map { |c| [t("cuisines.#{c}", default: c), c] }, params[:cuisine]),
+            {},
+            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
+      </div>
+
+      <div class="lg:col-span-2">
+        <%= f.select :difficulty,
+            options_for_select([[t('filters.all_difficulties'), '']] + Recipe::DIFFICULTIES.map { |d| [t("difficulties.#{d}", default: d), d] }, params[:difficulty]),
+            {},
+            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
+      </div>
+
+      <div class="lg:col-span-2">
+        <%= f.select :max_time,
+            options_for_select([
+              [t('filters.any_time'), ''],
+              [t('filters.under_30'), 30],
+              [t('filters.under_45'), 45],
+              [t('filters.under_60'), 60]
+            ], params[:max_time]),
+            {},
+            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
+      </div>
+
+      <div class="lg:col-span-2 flex items-center gap-2">
+        <%= f.submit t('filters.apply'),
+            class: "flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors" %>
+        <% if params[:q].present? || params[:cuisine].present? || params[:difficulty].present? || params[:max_time].present? %>
+          <%= link_to t('filters.reset'), public_recipes_path,
+              class: "px-3 py-2.5 rounded-xl text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#5C4F46] dark:text-[#C4B7AA] hover:border-[#C2410C]" %>
+        <% end %>
+      </div>
+    </div>
   <% end %>
 </section>
+
+<!-- Public Recipes Grid -->
+<% if @recipes.any? %>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+    <% @recipes.each do |recipe| %>
+      <%= render 'recipes/card', recipe: recipe, show_owner_actions: false %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="rounded-3xl border border-dashed border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-12 text-center mb-12">
+    <h2 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC]"><%= t('filters.empty_title') %></h2>
+    <p class="mt-2 text-sm text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('filters.empty_body') %></p>
+    <%= link_to t('filters.reset'), public_recipes_path, class: "inline-block mt-5 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] text-white hover:bg-[#EA580C]" %>
+  </div>
+<% end %>
+
+<!-- AI Sous-Chef Discovery Companion -->
+<%= render 'ai_sous_chef/panel', recipe: nil %>
