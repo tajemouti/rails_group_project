@@ -33,11 +33,7 @@ class DemoAccountSeeder
 
   def self.seed_demo_foods!(user)
     DemoSeedCatalog.demo_foods.each_with_object({}) do |attrs, map|
-      food = user.foods.find_or_create_by!(food: attrs[:food]) do |f|
-        f.measurement_unit = attrs[:measurement_unit]
-        f.price = attrs[:price]
-        f.quantity = attrs[:quantity]
-      end
+      food = upsert_food!(user, attrs)
       map[food.food] = food
     end
   end
@@ -56,6 +52,18 @@ class DemoAccountSeeder
     end
   end
 
+  def self.upsert_food!(user, attrs)
+    food = user.foods.find_or_initialize_by(food: attrs[:food])
+    if food.new_record?
+      food.measurement_unit = attrs[:measurement_unit]
+      food.price = attrs[:price]
+      food.quantity = attrs[:quantity]
+    end
+    food.translations = normalize_translations(attrs[:translations])
+    food.save!
+    food
+  end
+
   def self.upsert_recipe!(user, attrs)
     recipe = user.recipes.find_or_initialize_by(name: attrs[:name])
     recipe.assign_attributes(
@@ -67,7 +75,8 @@ class DemoAccountSeeder
       public: attrs[:public],
       image_key: attrs[:image_key],
       description: attrs[:description],
-      steps: attrs[:steps]
+      steps: attrs[:steps],
+      translations: normalize_translations(attrs[:translations])
     )
     recipe.save!
     recipe
@@ -75,14 +84,16 @@ class DemoAccountSeeder
 
   def self.attach_community_foods!(chef, recipe, foods)
     foods.each do |food_attrs|
-      food = chef.foods.find_or_create_by!(food: food_attrs[:food]) do |f|
-        f.measurement_unit = food_attrs[:measurement_unit]
-        f.price = food_attrs[:price]
-        f.quantity = food_attrs[:quantity]
-      end
+      food = upsert_food!(chef, food_attrs)
       rf = recipe.recipe_foods.find_or_initialize_by(food: food)
       rf.quantity = food_attrs[:recipe_qty]
       rf.save!
     end
+  end
+
+  def self.normalize_translations(raw)
+    return {} if raw.blank?
+
+    raw.deep_stringify_keys
   end
 end

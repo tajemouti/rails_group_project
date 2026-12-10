@@ -2,11 +2,11 @@
   <td class="px-5 py-3.5">
     <div class="flex items-center gap-2.5">
       <span class="w-2 h-2 rounded-full <%= food.in_stock? ? 'bg-[#65A30D]' : 'bg-[#EA580C]' %>"></span>
-      <span class="text-sm font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= food.food %></span>
+      <span class="text-sm font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= food.localized_name %></span>
     </div>
   </td>
   <td class="px-5 py-3.5 text-sm text-[#5C4F46] dark:text-[#B8ACA0] font-mono">
-    <%= food.measurement_unit %>
+    <%= food.localized_measurement_unit %>
   </td>
   <td class="px-5 py-3.5 text-sm font-mono tabular-nums font-medium text-[#1F1916] dark:text-[#F7F3EC]">
     $<%= food.price %>

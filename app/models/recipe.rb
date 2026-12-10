@@ -32,7 +32,11 @@ class Recipe < ApplicationRecord
     return all if query.blank?
 
     pattern = "%#{sanitize_sql_like(query.strip)}%"
-    where('recipes.name ILIKE :q OR recipes.description ILIKE :q OR recipes.cuisine ILIKE :q', q: pattern)
+    where(
+      'recipes.name ILIKE :q OR recipes.description ILIKE :q OR recipes.cuisine ILIKE :q ' \
+      'OR CAST(recipes.translations AS TEXT) ILIKE :q',
+      q: pattern
+    )
   }
   scope :filter_by_cuisine, ->(cuisine) { cuisine.present? ? where(cuisine: cuisine) : all }
   scope :filter_by_difficulty, ->(difficulty) { difficulty.present? ? where(difficulty: difficulty) : all }
@@ -44,6 +48,18 @@ class Recipe < ApplicationRecord
 
   def self.calculate_total_amount(recipe)
     recipe.total_price
+  end
+
+  def localized_name(locale = I18n.locale)
+    translated_field('name', locale).presence || name
+  end
+
+  def localized_description(locale = I18n.locale)
+    translated_field('description', locale).presence || description
+  end
+
+  def localized_steps(locale = I18n.locale)
+    translated_field('steps', locale).presence || steps
   end
 
   def total_time
@@ -66,15 +82,24 @@ class Recipe < ApplicationRecord
     end
   end
 
-  def step_list
-    return [] if steps.blank?
+  def step_list(locale = I18n.locale)
+    raw = localized_steps(locale)
+    return [] if raw.blank?
 
-    steps.split(/\r?\n+/).map(&:strip).reject(&:blank?)
+    raw.split(/\r?\n+/).map(&:strip).reject(&:blank?)
   end
 
   def image_path
     return '/images/recipes/default-dish.jpg' unless IMAGE_KEYS.include?(image_key)
 
     "/images/recipes/#{image_key}.jpg"
+  end
+
+  private
+
+  def translated_field(field, locale)
+    return nil if translations.blank?
+
+    translations.dig(locale.to_s, field)
   end
 end

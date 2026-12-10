@@ -32,7 +32,7 @@ class CulinaryFallbackEngine
     if @recipe.present?
       tpl = pack[:recipe_pairing]
       return {
-        name: format(tpl[:name], recipe: @recipe.name),
+        name: format(tpl[:name], recipe: @recipe.localized_name(@locale)),
         prepTime: tpl[:prepTime],
         description: format(tpl[:description], cuisine: @recipe.cuisine)
       }

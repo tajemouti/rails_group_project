@@ -1,11 +1,11 @@
-<% content_for(:title, @recipe.name) %>
+<% content_for(:title, @recipe.localized_name) %>
 
 <div data-controller="recipe-scaler" data-recipe-scaler-base-servings-value="<%= @recipe.servings %>" class="space-y-8">
   <!-- Recipe Editorial Header -->
   <section class="rounded-[2rem] overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] shadow-sm">
     <div class="grid lg:grid-cols-12">
       <div class="lg:col-span-5 relative min-h-[260px] bg-[#E8DFD1]/30 dark:bg-[#161210]" data-cook-hide>
-        <img src="<%= recipe_image_path(@recipe) %>" alt="<%= @recipe.name %>" class="w-full h-full object-cover">
+        <img src="<%= recipe_image_path(@recipe) %>" alt="<%= @recipe.localized_name %>" class="w-full h-full object-cover">
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/35 via-transparent to-transparent"></div>
       </div>
 
@@ -30,11 +30,11 @@
           </div>
 
           <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1916] dark:text-[#F7F3EC] leading-tight">
-            <%= @recipe.name %>
+            <%= @recipe.localized_name %>
           </h1>
 
           <p class="mt-3 text-base leading-relaxed text-[#5C4F46] dark:text-[#C4B7AA]">
-            <%= @recipe.description %>
+            <%= @recipe.localized_description %>
           </p>
         </div>
 
@@ -120,7 +120,7 @@
           <% if @available_foods.any? %>
             <%= form_with model: [@recipe, @recipe_food], class: "flex flex-col sm:flex-row gap-2.5" do |f| %>
               <%= f.collection_select :food_id, @available_foods, :id,
-                  ->(food) { "#{food.food} (#{food.measurement_unit})" },
+                  ->(food) { "#{food.localized_name} (#{food.localized_measurement_unit})" },
                   { prompt: t('recipes.select_food') },
                   { required: true, class: "flex-1 rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm text-[#1F1916] dark:text-[#F7F3EC]" } %>
               <%= f.number_field :quantity, min: 1, value: 1, required: true, placeholder: t('recipes.quantity'),

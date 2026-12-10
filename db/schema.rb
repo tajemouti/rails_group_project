@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_10_130000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_10_135000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -22,6 +22,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_10_130000) do
     t.datetime "updated_at", null: false
     t.bigint "user_id"
     t.integer "quantity", default: 1, null: false
+    t.jsonb "translations", default: {}, null: false
     t.index ["user_id", "food"], name: "index_foods_on_user_id_and_food"
     t.index ["user_id"], name: "index_foods_on_user_id"
   end
@@ -71,6 +72,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_10_130000) do
     t.integer "servings", default: 4, null: false
     t.string "image_key"
     t.text "steps"
+    t.jsonb "translations", default: {}, null: false
     t.index ["cuisine"], name: "index_recipes_on_cuisine"
     t.index ["difficulty"], name: "index_recipes_on_difficulty"
     t.index ["public", "updated_at"], name: "index_recipes_on_public_and_updated_at"

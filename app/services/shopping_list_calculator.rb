@@ -7,10 +7,11 @@ class ShoppingListCalculator
     keyword_init: true
   )
 
-  attr_reader :user
+  attr_reader :user, :locale
 
-  def initialize(user)
+  def initialize(user, locale: I18n.locale)
     @user = user
+    @locale = locale.to_s
   end
 
   def items
@@ -21,10 +22,11 @@ class ShoppingListCalculator
       next unless missing.positive?
 
       unit_price = row.unit_price.to_i
+      translations = row.food_translations.is_a?(Hash) ? row.food_translations : {}
       Item.new(
         food_id: row.food_id,
-        name: row.food_name,
-        measurement_unit: row.measurement_unit,
+        name: translations.dig(locale, 'name').presence || row.food_name,
+        measurement_unit: translations.dig(locale, 'measurement_unit').presence || row.measurement_unit,
         unit_price: unit_price,
         required_quantity: required,
         in_pantry: pantry,
@@ -64,9 +66,9 @@ class ShoppingListCalculator
   end
 
   def to_txt
-    lines = ['Recipe Atelier - General Shopping List', '=' * 42, '']
+    lines = ["#{I18n.t('app.name')} - #{I18n.t('shopping.title')}", '=' * 42, '']
     if items.empty?
-      lines << 'Your pantry is fully stocked for all your recipes!'
+      lines << I18n.t('shopping.empty_title')
     else
       items.each do |item|
         lines << format(
@@ -78,8 +80,8 @@ class ShoppingListCalculator
         )
       end
       lines << ''
-      lines << "Total Missing Items: #{total_items_count}"
-      lines << "Estimated Total Cost: $#{total_cost}"
+      lines << "#{I18n.t('shopping.missing_items')}: #{total_items_count}"
+      lines << "#{I18n.t('shopping.estimated_total')}: $#{total_cost}"
     end
     lines.join("\n")
   end
@@ -90,7 +92,7 @@ class ShoppingListCalculator
     RecipeFood
       .joins(:recipe, :food)
       .where(recipes: { user_id: user.id })
-      .group('foods.id', 'foods.food', 'foods.measurement_unit', 'foods.price', 'foods.quantity')
+      .group('foods.id', 'foods.food', 'foods.measurement_unit', 'foods.price', 'foods.quantity', 'foods.translations')
       .order(Arel.sql('LOWER(foods.food) ASC'))
       .select(
         'foods.id AS food_id',
@@ -98,6 +100,7 @@ class ShoppingListCalculator
         'foods.measurement_unit AS measurement_unit',
         'foods.price AS unit_price',
         'foods.quantity AS pantry_quantity',
+        'foods.translations AS food_translations',
         'SUM(recipe_foods.quantity) AS required_quantity'
       )
   end

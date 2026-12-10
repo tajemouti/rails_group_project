@@ -77,7 +77,7 @@
       <div class="lg:col-span-5">
         <%= link_to recipe_path(@featured_recipe), class: "block group rounded-3xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] shadow-md hover:shadow-xl transition-all" do %>
           <div class="relative aspect-[16/10] overflow-hidden">
-            <img src="<%= recipe_image_path(@featured_recipe) %>" alt="<%= @featured_recipe.name %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <img src="<%= recipe_image_path(@featured_recipe) %>" alt="<%= @featured_recipe.localized_name %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/55 via-transparent to-transparent"></div>
             <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#161210]/75 text-[#FBF8F3] backdrop-blur-sm">
               <%= t('hero.featured_label') %>
@@ -89,10 +89,10 @@
               <span class="font-mono tabular-nums"><%= @featured_recipe.total_time %> <%= t('hero.stats.minutes') %></span>
             </div>
             <h2 class="font-editorial text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC] group-hover:text-[#C2410C] dark:group-hover:text-[#FB923C] transition-colors">
-              <%= @featured_recipe.name %>
+              <%= @featured_recipe.localized_name %>
             </h2>
             <p class="mt-1.5 text-xs text-[#5C4F46] dark:text-[#B8ACA0] line-clamp-2">
-              <%= @featured_recipe.description %>
+              <%= @featured_recipe.localized_description %>
             </p>
           </div>
         <% end %>

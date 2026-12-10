@@ -13,14 +13,31 @@ class Food < ApplicationRecord
   scope :search_by_name, lambda { |query|
     return all if query.blank?
 
-    where('foods.food ILIKE ?', "%#{sanitize_sql_like(query.strip)}%")
+    pattern = "%#{sanitize_sql_like(query.strip)}%"
+    where('foods.food ILIKE :q OR CAST(foods.translations AS TEXT) ILIKE :q', q: pattern)
   }
 
   def name
     food
   end
 
+  def localized_name(locale = I18n.locale)
+    translated_field('name', locale).presence || food
+  end
+
+  def localized_measurement_unit(locale = I18n.locale)
+    translated_field('measurement_unit', locale).presence || measurement_unit
+  end
+
   def in_stock?
     quantity.to_i.positive?
+  end
+
+  private
+
+  def translated_field(field, locale)
+    return nil if translations.blank?
+
+    translations.dig(locale.to_s, field)
   end
 end

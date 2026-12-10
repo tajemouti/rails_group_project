@@ -11,14 +11,14 @@
               class="w-4 h-4 rounded accent-[#4D7C0F] cursor-pointer shrink-0"
             >
             <span class="text-sm font-medium text-[#1F1916] dark:text-[#F7F3EC]">
-              <%= rf.food.food %>
+              <%= rf.food.localized_name %>
             </span>
           </label>
 
           <div class="flex items-center gap-3">
             <span class="font-mono tabular-nums text-sm font-semibold text-[#C2410C] dark:text-[#FB923C]">
               <span data-recipe-scaler-target="quantity" data-base-quantity="<%= rf.quantity %>"><%= rf.quantity %></span>
-              <span class="text-xs font-normal text-[#5C4F46] dark:text-[#B8ACA0]"><%= rf.food.measurement_unit %></span>
+              <span class="text-xs font-normal text-[#5C4F46] dark:text-[#B8ACA0]"><%= rf.food.localized_measurement_unit %></span>
             </span>
 
             <span class="font-mono tabular-nums text-xs text-[#4D7C0F] dark:text-[#84CC16]">

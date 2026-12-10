@@ -1,6 +1,6 @@
 <article class="group flex flex-col rounded-3xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
   <%= link_to recipe_path(recipe), class: "block relative aspect-[16/10] overflow-hidden bg-[#E8DFD1]/40 dark:bg-[#161210]" do %>
-    <img src="<%= recipe_image_path(recipe) %>" alt="<%= recipe.name %>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+    <img src="<%= recipe_image_path(recipe) %>" alt="<%= recipe.localized_name %>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/45 via-transparent to-transparent"></div>
     <div class="absolute top-3 start-3 flex items-center gap-1.5">
       <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FFFDF9]/90 dark:bg-[#161210]/85 text-[#1F1916] dark:text-[#F7F3EC] backdrop-blur-sm">
@@ -26,11 +26,11 @@
     </div>
 
     <h3 class="font-editorial text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC] group-hover:text-[#C2410C] dark:group-hover:text-[#FB923C] transition-colors">
-      <%= link_to recipe.name, recipe_path(recipe) %>
+      <%= link_to recipe.localized_name, recipe_path(recipe) %>
     </h3>
 
     <p class="mt-2 text-sm text-[#5C4F46] dark:text-[#C4B7AA] line-clamp-2 flex-1">
-      <%= recipe.description %>
+      <%= recipe.localized_description %>
     </p>
 
     <div class="mt-4 pt-4 border-t border-[#E8DFD1] dark:border-[#362C26] flex items-center justify-between gap-2 text-xs">
