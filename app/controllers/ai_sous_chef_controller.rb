@@ -11,8 +11,15 @@ class AiSousChefController < ApplicationController
     ).call
 
     respond_to do |format|
-      format.html { render partial: 'ai_sous_chef/result', locals: { guidance: @guidance } }
-      format.turbo_stream { render partial: 'ai_sous_chef/result', locals: { guidance: @guidance } }
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(
+          'ai_sous_chef_result',
+          partial: 'ai_sous_chef/result',
+          formats: [:html],
+          locals: { guidance: @guidance }
+        )
+      end
+      format.html { render partial: 'ai_sous_chef/result', locals: { guidance: @guidance }, layout: false }
       format.json { render json: @guidance }
     end
   end
