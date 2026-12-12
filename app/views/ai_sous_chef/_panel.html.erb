@@ -29,9 +29,11 @@
         class: "flex-1 min-w-0 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-3 text-sm text-[#1F1916] dark:text-[#F7F3EC] placeholder:text-[#5C4F46]/70 focus:outline-none focus:border-[#C2410C]" %>
     <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
       <%= f.submit t('ai_sous_chef.ask_btn'),
+          data: { ai_requires_online: true },
           class: "px-5 py-3 rounded-2xl text-sm font-semibold border border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] dark:border-[#FB923C] hover:bg-[#C2410C]/10 cursor-pointer transition-colors whitespace-nowrap" %>
       <button
         type="submit"
+        data-ai-requires-online="true"
         formaction="<%= generate_recipe_ai_sous_chef_path %>"
         class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors whitespace-nowrap"
       >
@@ -40,6 +42,10 @@
       </button>
     </div>
   <% end %>
+
+  <p data-ai-offline-note class="hidden mb-4 text-xs font-medium text-[#C2410C] dark:text-[#FB923C]">
+    ⚡ <%= t('pwa.ai_offline_note') %>
+  </p>
 
   <!-- Inline Spiral Loading State -->
   <div

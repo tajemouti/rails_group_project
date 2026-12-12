@@ -1,0 +1,113 @@
+<div
+  data-cook-mode-target="overlay"
+  hidden
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  class="fixed inset-0 z-[110] h-[100dvh] w-full flex flex-col bg-[#FBF8F3] dark:bg-[#161210] text-[#1F1916] dark:text-[#F7F3EC]"
+>
+  <!-- Top Bar -->
+  <div class="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-8 py-4 border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512]">
+    <div class="min-w-0">
+      <p class="font-editorial text-lg sm:text-xl font-bold truncate"><%= recipe.localized_name %></p>
+      <div class="flex items-center gap-2 mt-0.5">
+        <span data-cook-mode-target="stepCounter" class="font-mono text-xs font-semibold text-[#C2410C] dark:text-[#FB923C]"></span>
+        <span data-cook-mode-target="wakeBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:text-[#84CC16]">
+          ☀ <%= t('cook_mode.screen_awake') %>
+        </span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        type="button"
+        data-action="click->cook-mode#toggleIngredients"
+        class="px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#221C18] hover:border-[#C2410C] cursor-pointer"
+      >
+        <%= t('recipes.ingredients_heading') %>
+      </button>
+      <button
+        type="button"
+        data-action="click->cook-mode#close"
+        aria-label="<%= t('recipes.cook_mode_active') %>"
+        class="w-9 h-9 rounded-full inline-flex items-center justify-center border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#221C18] hover:border-[#C2410C] hover:text-[#C2410C] cursor-pointer text-lg"
+      >
+        ×
+      </button>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="shrink-0 h-1.5 w-full bg-[#E8DFD1] dark:bg-[#221C18]">
+    <div data-cook-mode-target="progressBar" class="h-full bg-[#C2410C] dark:bg-[#FB923C] transition-all duration-300" style="width: 0%"></div>
+  </div>
+
+  <!-- Floating Active Timers Bar -->
+  <div data-cook-mode-target="timersBar" class="hidden shrink-0 px-4 sm:px-8 py-3 flex flex-wrap items-center gap-2 border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9]/80 dark:bg-[#1A1512]/80"></div>
+
+  <!-- Main Stage + Slide-Out Ingredients Drawer -->
+  <div class="relative flex-1 overflow-y-auto flex items-center justify-center p-6 sm:p-12">
+    <div class="max-w-3xl w-full space-y-6 text-center">
+      <p data-cook-mode-target="stepText" class="font-editorial text-2xl sm:text-4xl font-semibold leading-relaxed text-[#1F1916] dark:text-[#F7F3EC]"></p>
+      <div data-cook-mode-target="timerChips" class="flex flex-wrap items-center justify-center gap-2.5"></div>
+
+      <% if user_signed_in? %>
+        <div data-cook-mode-target="finishBar" class="hidden pt-4">
+          <%= form_with url: cook_recipe_path(recipe), method: :post, data: { turbo_frame: '_top' }, class: 'inline' do %>
+            <%= hidden_field_tag :servings_multiplier, '1.0', data: { multiplier_input: true } %>
+            <button
+              type="submit"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-lg cursor-pointer transition-colors"
+            >
+              <span>✓</span>
+              <span><%= t('cook_mode.mark_cooked') %></span>
+            </button>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Quick Slide-Out Scaled Ingredients Drawer -->
+    <aside
+      data-cook-mode-target="ingredientsDrawer"
+      class="hidden absolute inset-y-0 end-0 w-[84vw] max-w-xs border-s border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512] p-5 overflow-y-auto shadow-2xl"
+    >
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-editorial text-lg font-bold"><%= t('recipes.ingredients_heading') %></h3>
+        <button type="button" data-action="click->cook-mode#toggleIngredients" class="text-lg px-2 cursor-pointer">×</button>
+      </div>
+      <ul class="divide-y divide-[#E8DFD1] dark:divide-[#362C26] text-sm">
+        <% recipe_foods.each do |rf| %>
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <span class="font-medium"><%= rf.food.localized_name %></span>
+            <span class="font-mono tabular-nums font-semibold text-[#C2410C] dark:text-[#FB923C] shrink-0">
+              <span data-recipe-scaler-target="quantity" data-base-quantity="<%= rf.quantity %>"><%= rf.quantity %></span>
+              <%= rf.food.localized_measurement_unit %>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Bottom Step Controls -->
+  <div class="shrink-0 flex items-center justify-between gap-4 px-4 sm:px-8 py-4 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512]">
+    <button
+      type="button"
+      data-cook-mode-target="prevBtn"
+      data-action="click->cook-mode#prev"
+      class="px-5 py-3 rounded-full text-sm font-semibold border border-[#E8DFD1] dark:border-[#362C26] disabled:opacity-40 cursor-pointer"
+    >
+      <span class="inline-block rtl:rotate-180">←</span> <%= t('cook_mode.prev') %>
+    </button>
+
+    <button
+      type="button"
+      data-cook-mode-target="nextBtn"
+      data-action="click->cook-mode#next"
+      class="px-6 py-3 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white disabled:opacity-40 cursor-pointer"
+    >
+      <%= t('cook_mode.next') %> <span class="inline-block rtl:rotate-180">→</span>
+    </button>
+  </div>
+</div>

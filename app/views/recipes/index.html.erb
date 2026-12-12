@@ -10,13 +10,31 @@
     </p>
   </div>
 
-  <div class="flex items-center gap-3">
+  <div class="flex flex-wrap items-center gap-2.5">
+    <% ready_active = params[:ready] == '1' %>
+    <%= link_to recipes_path(ready: ready_active ? nil : '1'),
+        class: "inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-colors #{ready_active ? 'bg-emerald-600 text-white shadow-sm' : 'border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-emerald-600'}" do %>
+      <span>🍳</span>
+      <span><%= t('pantry_match.filter_btn') %></span>
+    <% end %>
+    <button
+      type="button"
+      data-action="click->pwa-install#saveOffline"
+      data-pwa-install-target="offlineBtn"
+      data-urls="<%= @recipes.map { |r| recipe_path(r) }.to_json %>"
+      data-images="<%= @recipes.map { |r| recipe_image_path(r) }.uniq.to_json %>"
+      data-saved-label="<%= t('pwa.saved_offline') %>"
+      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#5C4F46] dark:text-[#D6CCC2] hover:border-[#C2410C] cursor-pointer transition-colors"
+    >
+      <span>⬇</span>
+      <span><%= t('pwa.save_offline') %></span>
+    </button>
     <%= link_to general_shopping_list_path,
-        class: "px-4 py-2.5 rounded-full text-sm font-semibold bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#4D7C0F]/20 transition-colors" do %>
+        class: "px-4 py-2 rounded-full text-xs font-semibold bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#4D7C0F]/20 transition-colors" do %>
       <%= t('nav.shopping_list') %>
     <% end %>
     <%= link_to new_recipe_path,
-        class: "px-5 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm transition-colors" do %>
+        class: "px-5 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm transition-colors" do %>
       + <%= t('recipes.new_recipe') %>
     <% end %>
   </div>
@@ -25,7 +43,7 @@
 <% if @recipes.any? %>
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     <% @recipes.each do |recipe| %>
-      <%= render 'recipes/card', recipe: recipe, show_owner_actions: true %>
+      <%= render 'recipes/card', recipe: recipe, show_owner_actions: true, pantry_match: @pantry_matches[recipe.id] %>
     <% end %>
   </div>
 <% else %>

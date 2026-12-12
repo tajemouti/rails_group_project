@@ -1,6 +1,14 @@
 <% content_for(:title, @recipe.localized_name) %>
 
-<div data-controller="recipe-scaler" data-recipe-scaler-base-servings-value="<%= @recipe.servings %>" class="space-y-8">
+<div
+  data-controller="recipe-scaler cook-mode"
+  data-recipe-scaler-base-servings-value="<%= @recipe.servings %>"
+  data-cook-mode-steps-value="<%= @recipe.step_list.to_json %>"
+  data-cook-mode-step-template-value="<%= t('cook_mode.step_progress') %>"
+  data-cook-mode-start-timer-label-value="<%= t('cook_mode.start_timer') %>"
+  class="space-y-8"
+>
+  <%= render 'recipes/cook_mode_overlay', recipe: @recipe, recipe_foods: @recipe_foods %>
   <!-- Recipe Editorial Header -->
   <section class="rounded-[2rem] overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] shadow-sm">
     <div class="grid lg:grid-cols-12">
@@ -71,20 +79,31 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <!-- Distraction-Free Cook Mode Toggle -->
-              <button
-                type="button"
-                data-recipe-scaler-target="cookModeBtn"
-                data-action="click->recipe-scaler#toggleCookMode"
-                aria-pressed="false"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm cursor-pointer transition-colors"
-              >
-                <span data-recipe-scaler-target="cookModeLabel"
-                      data-idle-label="<%= t('recipes.cook_mode') %>"
-                      data-active-label="<%= t('recipes.cook_mode_active') %>">
-                  <%= t('recipes.cook_mode') %>
-                </span>
-              </button>
+              <!-- Full-Screen Cook Mode with Wake Lock & Auto-Timers -->
+              <% if @recipe.step_list.any? %>
+                <button
+                  type="button"
+                  data-action="click->cook-mode#open"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors"
+                >
+                  <span>⏱</span>
+                  <span><%= t('cook_mode.start_btn') %></span>
+                </button>
+              <% end %>
+
+              <!-- 1-Click Auto-Deduct Pantry ("I Cooked This!") -->
+              <% if user_signed_in? %>
+                <%= form_with url: cook_recipe_path(@recipe), method: :post, class: 'inline' do %>
+                  <%= hidden_field_tag :servings_multiplier, '1.0', data: { multiplier_input: true } %>
+                  <button
+                    type="submit"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm cursor-pointer transition-colors"
+                  >
+                    <span>✓</span>
+                    <span><%= t('cook_mode.mark_cooked') %></span>
+                  </button>
+                <% end %>
+              <% end %>
 
               <span data-recipe-scaler-target="progressDisplay"
                     data-template="<%= t('recipes.cook_progress') %>"

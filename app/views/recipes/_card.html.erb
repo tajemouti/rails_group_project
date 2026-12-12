@@ -15,6 +15,22 @@
         <%= recipe.public? ? t('recipes.public_badge') : t('recipes.private_badge') %>
       </span>
     <% end %>
+    <% pantry_match = local_assigns[:pantry_match] %>
+    <% if pantry_match && pantry_match.total_count.positive? %>
+      <% if pantry_match.ready? %>
+        <span class="absolute bottom-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-600/95 text-white shadow-sm backdrop-blur-sm">
+          ✓ <%= t('pantry_match.ready') %>
+        </span>
+      <% elsif pantry_match.missing_count <= 2 %>
+        <span class="absolute bottom-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/95 text-[#1F1916] shadow-sm backdrop-blur-sm">
+          <%= t('pantry_match.missing', count: pantry_match.missing_count) %>
+        </span>
+      <% else %>
+        <span class="absolute bottom-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#161210]/75 text-[#FBF8F3] backdrop-blur-sm">
+          <%= pantry_match.matched_count %>/<%= pantry_match.total_count %>
+        </span>
+      <% end %>
+    <% end %>
   <% end %>
 
   <div class="flex-1 flex flex-col p-5">

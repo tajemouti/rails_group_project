@@ -36,6 +36,26 @@
     data-controller="loader theme pwa-install mobile-drawer"
   >
     <%= render 'shared/loader' %>
+
+    <!-- Slim Offline & Pending Sync Status Banner -->
+    <div
+      data-pwa-install-target="offlineBanner"
+      class="hidden bg-[#1F1916] dark:bg-[#2A221D] text-[#FBF8F3] text-xs font-medium px-4 py-2 text-center border-b border-[#362C26]"
+    >
+      <span>⚡ <%= t('pwa.offline_banner') %></span>
+      <span
+        data-pwa-install-target="pendingBadge"
+        data-template="<%= t('pwa.pending_sync') %>"
+        class="hidden ms-2 px-2 py-0.5 rounded-full bg-[#C2410C] text-white font-mono text-[11px]"
+      ></span>
+    </div>
+    <div
+      data-pwa-install-target="syncToast"
+      class="hidden bg-[#4D7C0F] text-white text-xs font-semibold px-4 py-2 text-center"
+    >
+      ✓ <%= t('pwa.synced_toast') %>
+    </div>
+
     <%= render 'shared/navbar' %>
     <%= render 'shared/mobile_drawer' %>
 

@@ -1,0 +1,98 @@
+<% content_for(:title, t('meal_plan.title')) %>
+
+<div class="space-y-8">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+        <%= t('meal_plan.title') %>
+      </h1>
+      <p class="mt-1 text-sm text-[#5C4F46] dark:text-[#B8ACA0]">
+        <%= t('meal_plan.subtitle') %>
+      </p>
+    </div>
+
+    <%= link_to shopping_list_meal_plan_path,
+        class: "inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm transition-colors" do %>
+      <span>🛒</span>
+      <span><%= t('meal_plan.generate_list') %></span>
+      <% if @planned_count.positive? %>
+        <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-white/20"><%= @planned_count %></span>
+      <% end %>
+    <% end %>
+  </div>
+
+  <!-- Quick Add Meal Form -->
+  <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5 sm:p-6 shadow-sm">
+    <h2 class="text-xs font-semibold uppercase tracking-wider text-[#C2410C] dark:text-[#FB923C] mb-4">
+      + <%= t('meal_plan.add_meal') %>
+    </h2>
+    <%= form_with scope: :meal_plan_entry, url: entries_meal_plan_path, method: :post,
+        class: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end" do |f| %>
+      <div class="lg:col-span-4 min-w-0">
+        <%= f.label :recipe_id, t('meal_plan.recipe_label'), class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.collection_select :recipe_id, @available_recipes, :id, :localized_name, {},
+            class: "w-full min-w-0 max-w-full truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm" %>
+      </div>
+      <div class="lg:col-span-3 min-w-0">
+        <%= f.label :day_of_week, t('meal_plan.day_label'), class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.select :day_of_week,
+            MealPlanEntry::DAYS.map { |d| [t("meal_plan.days.d#{d}"), d] }, {},
+            class: "w-full min-w-0 rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm" %>
+      </div>
+      <div class="lg:col-span-2 min-w-0">
+        <%= f.label :meal_slot, t('meal_plan.slot_label'), class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.select :meal_slot,
+            MealPlanEntry::MEAL_SLOTS.map { |s| [t("meal_plan.slots.#{s}"), s] }, { selected: 'dinner' },
+            class: "w-full min-w-0 rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm" %>
+      </div>
+      <div class="lg:col-span-1 min-w-0">
+        <%= f.label :servings_multiplier, '×', class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+        <%= f.number_field :servings_multiplier, value: 1.0, step: 0.5, min: 0.5, max: 6.0,
+            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-2.5 py-2 text-sm font-mono tabular-nums" %>
+      </div>
+      <div class="lg:col-span-2">
+        <%= f.submit t('meal_plan.add_btn'),
+            class: "w-full px-4 py-2 rounded-xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors" %>
+      </div>
+    <% end %>
+  </section>
+
+  <!-- 7-Day Responsive Board (Mon–Sun) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4">
+    <% MealPlanEntry::DAYS.each do |day| %>
+      <% day_entries = @entries_by_day[day] || [] %>
+      <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-4 flex flex-col gap-3 min-h-[210px]">
+        <header class="pb-2 border-b border-[#E8DFD1] dark:border-[#362C26] flex items-center justify-between">
+          <h3 class="font-editorial text-base font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+            <%= t("meal_plan.days.d#{day}") %>
+          </h3>
+          <span class="font-mono text-[11px] text-[#5C4F46] dark:text-[#9A8E82]"><%= day_entries.size %></span>
+        </header>
+
+        <% if day_entries.any? %>
+          <div class="space-y-2.5">
+            <% day_entries.each do |entry| %>
+              <div id="meal_entry_<%= entry.id %>" class="rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-[#C2410C] dark:text-[#FB923C]">
+                    <%= t("meal_plan.slots.#{entry.meal_slot}") %> · ×<%= entry.servings_multiplier.to_f.to_s.sub(/\.0\z/, '') %>
+                  </span>
+                  <%= button_to '×', entry_meal_plan_path(entry), method: :delete,
+                      form: { class: 'inline' },
+                      aria: { label: t('recipes.remove_btn') },
+                      class: "w-5 h-5 rounded-full text-xs text-[#5C4F46] hover:bg-[#C2410C]/15 hover:text-[#C2410C] cursor-pointer" %>
+                </div>
+                <%= link_to entry.recipe.localized_name, recipe_path(entry.recipe),
+                    class: "block text-xs font-semibold leading-snug text-[#1F1916] dark:text-[#F7F3EC] hover:text-[#C2410C] line-clamp-2" %>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-xs text-[#5C4F46]/70 dark:text-[#9A8E82] my-auto text-center py-4">
+            <%= t('meal_plan.empty_day') %>
+          </p>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+</div>

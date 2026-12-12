@@ -140,11 +140,37 @@
       <div class="lg:col-span-2 flex items-center gap-2">
         <%= f.submit t('filters.apply'),
             class: "flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors" %>
-        <% if params[:q].present? || params[:cuisine].present? || params[:difficulty].present? || params[:max_time].present? %>
+        <% if params[:q].present? || params[:cuisine].present? || params[:difficulty].present? || params[:max_time].present? || params[:ready].present? %>
           <%= link_to t('filters.reset'), public_recipes_path,
               class: "px-3 py-2.5 rounded-xl text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#5C4F46] dark:text-[#C4B7AA] hover:border-[#C2410C]" %>
         <% end %>
       </div>
+    </div>
+
+    <div class="mt-3 pt-3 border-t border-[#E8DFD1]/70 dark:border-[#362C26] flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <% if user_signed_in? %>
+          <% ready_active = params[:ready] == '1' %>
+          <%= link_to public_recipes_path(request.query_parameters.merge(ready: ready_active ? nil : '1')),
+              class: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors #{ready_active ? 'bg-emerald-600 text-white shadow-sm' : 'border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#1F1916] dark:text-[#F7F3EC] hover:border-emerald-600'}" do %>
+            <span>🍳</span>
+            <span><%= t('pantry_match.filter_btn') %></span>
+          <% end %>
+        <% end %>
+      </div>
+
+      <button
+        type="button"
+        data-action="click->pwa-install#saveOffline"
+        data-pwa-install-target="offlineBtn"
+        data-urls="<%= @recipes.map { |r| recipe_path(r) }.to_json %>"
+        data-images="<%= @recipes.map { |r| recipe_image_path(r) }.uniq.to_json %>"
+        data-saved-label="<%= t('pwa.saved_offline') %>"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#5C4F46] dark:text-[#D6CCC2] hover:border-[#C2410C] cursor-pointer transition-colors"
+      >
+        <span>⬇</span>
+        <span><%= t('pwa.save_offline') %></span>
+      </button>
     </div>
   <% end %>
 </section>
@@ -153,7 +179,7 @@
 <% if @recipes.any? %>
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
     <% @recipes.each do |recipe| %>
-      <%= render 'recipes/card', recipe: recipe, show_owner_actions: false %>
+      <%= render 'recipes/card', recipe: recipe, show_owner_actions: false, pantry_match: @pantry_matches[recipe.id] %>
     <% end %>
   </div>
 <% else %>

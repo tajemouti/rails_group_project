@@ -58,6 +58,12 @@
         <span><%= t('nav.pantry') %></span>
       <% end %>
 
+      <%= link_to meal_plan_path,
+          class: "flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-colors #{controller_name == 'meal_plans' ? 'bg-[#C2410C]/12 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C]' : 'text-[#1F1916] dark:text-[#F7F3EC] hover:bg-[#FBF8F3] dark:hover:bg-[#221C18]'}" do %>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span><%= t('nav.meal_plan') %></span>
+      <% end %>
+
       <%= link_to general_shopping_list_path,
           class: "flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-colors #{controller_name == 'general_shopping_lists' ? 'bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16]' : 'text-[#1F1916] dark:text-[#F7F3EC] hover:bg-[#FBF8F3] dark:hover:bg-[#221C18]'}" do %>
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
@@ -68,6 +74,16 @@
 
   <!-- Zone 3: Bottom Utility Footer -->
   <div class="shrink-0 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-5 space-y-4">
+    <button
+      type="button"
+      data-pwa-install-target="installBtn"
+      data-action="click->pwa-install#install"
+      data-installed-label="<%= t('footer.installed') %>"
+      class="hidden w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#4D7C0F]/25 cursor-pointer transition-colors"
+    >
+      <span>⬇</span>
+      <span><%= t('footer.install_app') %></span>
+    </button>
     <div class="flex items-center justify-between gap-2">
       <div class="inline-flex items-center rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-0.5 text-xs font-semibold">
         <%= button_to 'EN', locale_path(locale: 'en'), method: :post,

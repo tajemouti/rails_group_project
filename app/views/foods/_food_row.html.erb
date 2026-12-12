@@ -11,7 +11,7 @@
   </td>
   <td class="px-5 py-3.5">
     <div class="flex items-center gap-2.5">
-      <span class="w-2.5 h-2.5 rounded-full transition-colors <%= food.in_stock? ? 'bg-[#65A30D] shadow-[0_0_8px_rgba(101,163,13,0.45)]' : 'bg-[#EA580C] shadow-[0_0_8px_rgba(234,88,12,0.45)]' %>"></span>
+      <span data-stock-dot class="w-2.5 h-2.5 rounded-full transition-colors <%= food.in_stock? ? 'bg-[#65A30D] shadow-[0_0_8px_rgba(101,163,13,0.45)]' : 'bg-[#EA580C] shadow-[0_0_8px_rgba(234,88,12,0.45)]' %>"></span>
       <span class="text-sm font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= food.localized_name %></span>
     </div>
   </td>
@@ -22,7 +22,7 @@
     $<%= food.price %>
   </td>
   <td class="px-5 py-3.5">
-    <%= form_with model: food, method: :patch, class: "inline-flex items-center gap-2" do |f| %>
+    <%= form_with model: food, method: :patch, data: { action: 'submit->pwa-install#handlePantrySubmit' }, class: "inline-flex items-center gap-2" do |f| %>
       <%= f.number_field :quantity, min: 0, value: food.quantity,
           class: "w-20 rounded-lg border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-2.5 py-1 text-sm font-mono tabular-nums" %>
       <%= f.submit t('foods.update_qty'),

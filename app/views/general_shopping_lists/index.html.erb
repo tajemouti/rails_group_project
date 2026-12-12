@@ -1,6 +1,15 @@
 <% content_for(:title, t('shopping.title')) %>
 
-<div data-controller="shopping-checklist" class="space-y-8">
+<div
+  data-controller="shopping-checklist"
+  data-shopping-checklist-storage-key-value="recipe_atelier_general_shopping"
+  data-shopping-checklist-title-value="<%= t('shopping.title') %>"
+  data-shopping-checklist-total-label-value="<%= t('shopping.estimated_total') %>"
+  data-shopping-checklist-total-cost-value="$<%= @total_cost %>"
+  data-shopping-checklist-purchased-template-value="<%= t('shopping.purchased_progress') %>"
+  data-shopping-checklist-copied-message-value="<%= t('shopping.copied_toast') %>"
+  class="space-y-8"
+>
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
     <div>
       <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1916] dark:text-[#F7F3EC]">
@@ -11,21 +20,31 @@
       </p>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2.5" data-no-print>
+    <div class="flex flex-wrap items-center gap-2" data-no-print>
+      <button type="button" data-action="click->shopping-checklist#copyList"
+              class="px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors">
+        📋 <%= t('shopping.copy_list') %>
+      </button>
+      <button type="button" data-action="click->shopping-checklist#shareWhatsApp"
+              class="px-4 py-2 rounded-full text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer transition-colors">
+        💬 <%= t('shopping.share_whatsapp') %>
+      </button>
+      <button type="button" data-action="click->shopping-checklist#clearChecked"
+              class="px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C] cursor-pointer transition-colors">
+        ↺ <%= t('shopping.clear_checked') %>
+      </button>
       <%= link_to general_shopping_list_path(format: :csv),
-          class: "px-4 py-2 rounded-full text-xs font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm transition-colors" do %>
+          class: "px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#4D7C0F] transition-colors" do %>
         ↓ <%= t('shopping.export_csv') %>
       <% end %>
-      <%= link_to general_shopping_list_path(format: :txt),
-          class: "px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C] transition-colors" do %>
-        ↓ <%= t('shopping.export_txt') %>
-      <% end %>
       <button type="button" onclick="window.print()"
-              class="px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C] cursor-pointer transition-colors">
+              class="px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C] cursor-pointer transition-colors">
         🖨 <%= t('shopping.print') %>
       </button>
     </div>
   </div>
+
+  <div data-shopping-checklist-target="toast" class="hidden rounded-2xl border border-[#4D7C0F]/30 bg-[#4D7C0F]/12 px-4 py-2.5 text-xs font-semibold text-[#365314] dark:text-[#BEF264]"></div>
 
   <!-- Summary Metric Cards -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -42,7 +61,7 @@
     <div class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5">
       <div class="flex items-center justify-between text-xs uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]">
         <span><%= t('shopping.checked_progress') %></span>
-        <span data-shopping-checklist-target="progressText" class="font-mono tabular-nums font-semibold text-[#1F1916] dark:text-[#F7F3EC]">0/0</span>
+        <span data-shopping-checklist-target="progressText" class="font-mono tabular-nums font-semibold text-[#1F1916] dark:text-[#F7F3EC]">0 / 0</span>
       </div>
       <div class="mt-4 h-2.5 w-full rounded-full bg-[#E8DFD1] dark:bg-[#161210] overflow-hidden">
         <div data-shopping-checklist-target="progressBar" class="h-full rounded-full bg-[#4D7C0F] dark:bg-[#84CC16] transition-all duration-300" style="width: 0%"></div>
@@ -72,6 +91,10 @@
                   <input type="checkbox"
                          data-shopping-checklist-target="checkbox"
                          data-action="change->shopping-checklist#toggle"
+                         data-item-key="food-<%= item.food_id %>"
+                         data-item-name="<%= item.name %>"
+                         data-item-qty="<%= item.missing_quantity %> <%= item.measurement_unit %>"
+                         data-item-cost="$<%= item.total_price %>"
                          class="w-4 h-4 rounded accent-[#4D7C0F] cursor-pointer">
                 </td>
                 <td class="px-5 py-3.5 text-sm font-semibold text-[#1F1916] dark:text-[#F7F3EC]">

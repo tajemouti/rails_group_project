@@ -1,9 +1,13 @@
 class RecipesController < ApplicationController
   skip_before_action :authenticate_user!, only: [:show]
-  before_action :set_recipe, only: %i[show edit update destroy toggle_public]
+  before_action :set_recipe, only: %i[show edit update destroy toggle_public cook]
 
   def index
-    @recipes = current_user.recipes.with_summary_stats.recent
+    @recipes = current_user.recipes.with_summary_stats.recent.to_a
+    @pantry_matches = PantryMatcherService.new(current_user).match_all(@recipes)
+    return unless params[:ready] == '1'
+
+    @recipes.sort_by! { |r| -(@pantry_matches[r.id]&.readiness_percent || 0) }
   end
 
   def show
@@ -46,6 +50,24 @@ class RecipesController < ApplicationController
     respond_to do |format|
       format.turbo_stream
       format.html { redirect_to recipe_path(@recipe), notice: t('flash.visibility_updated') }
+    end
+  end
+
+  def cook
+    authorize! :read, @recipe
+    updated_count = RecipeCookService.new(
+      user: current_user,
+      recipe: @recipe,
+      servings_multiplier: params[:servings_multiplier]
+    ).call
+
+    respond_to do |format|
+      format.json { render json: { updated_count: updated_count }, status: :ok }
+      format.html do
+        redirect_to recipe_path(@recipe),
+                    notice: t('flash.pantry_deducted', count: updated_count),
+                    status: :see_other
+      end
     end
   end
 

@@ -74,6 +74,10 @@ export default class extends Controller {
       const scaled = baseQty * ratio
       el.textContent = this.formatNumber(scaled)
     })
+
+    this.element.querySelectorAll("[data-multiplier-input]").forEach((input) => {
+      input.value = ratio.toFixed(2)
+    })
   }
 
   updateProgress() {

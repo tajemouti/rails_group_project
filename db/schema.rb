@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_12_134500) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_12_151000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -45,6 +45,19 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_12_134500) do
     t.datetime "updated_at", null: false
     t.index ["food_id"], name: "index_inventory_foods_on_food_id"
     t.index ["inventory_id"], name: "index_inventory_foods_on_inventory_id"
+  end
+
+  create_table "meal_plan_entries", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "recipe_id", null: false
+    t.integer "day_of_week", null: false
+    t.string "meal_slot", default: "dinner", null: false
+    t.decimal "servings_multiplier", precision: 4, scale: 2, default: "1.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipe_id"], name: "index_meal_plan_entries_on_recipe_id"
+    t.index ["user_id", "day_of_week", "meal_slot"], name: "idx_on_user_id_day_of_week_meal_slot_d165372845"
+    t.index ["user_id"], name: "index_meal_plan_entries_on_user_id"
   end
 
   create_table "recipe_foods", force: :cascade do |t|
@@ -98,6 +111,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_12_134500) do
   add_foreign_key "inventories", "users"
   add_foreign_key "inventory_foods", "foods"
   add_foreign_key "inventory_foods", "inventories"
+  add_foreign_key "meal_plan_entries", "recipes"
+  add_foreign_key "meal_plan_entries", "users"
   add_foreign_key "recipe_foods", "foods"
   add_foreign_key "recipe_foods", "recipes"
   add_foreign_key "recipes", "users"

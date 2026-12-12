@@ -20,8 +20,16 @@ Rails.application.routes.draw do
   resources :recipes do
     member do
       patch :toggle_public
+      post :cook
     end
     resources :recipe_foods, only: %i[create update destroy]
+  end
+
+  resource :meal_plan, only: [:show] do
+    post 'entries', to: 'meal_plans#create_entry', as: :entries
+    patch 'entries/:id', to: 'meal_plans#update_entry', as: :entry
+    delete 'entries/:id', to: 'meal_plans#destroy_entry'
+    get 'shopping_list', to: 'meal_plans#shopping_list', as: :shopping_list
   end
 
   get 'general_shopping_list', to: 'general_shopping_lists#index', as: :general_shopping_list
