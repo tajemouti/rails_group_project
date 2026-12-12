@@ -111,21 +111,21 @@
             class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] placeholder:text-[#5C4F46]/70 focus:outline-none focus:border-[#C2410C]" %>
       </div>
 
-      <div class="lg:col-span-2">
+      <div class="lg:col-span-2 min-w-0">
         <%= f.select :cuisine,
             options_for_select([[t('filters.all_cuisines'), '']] + Recipe::CUISINES.map { |c| [t("cuisines.#{c}", default: c), c] }, params[:cuisine]),
             {},
-            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
+            class: "w-full min-w-0 max-w-full truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
       </div>
 
-      <div class="lg:col-span-2">
+      <div class="lg:col-span-2 min-w-0">
         <%= f.select :difficulty,
             options_for_select([[t('filters.all_difficulties'), '']] + Recipe::DIFFICULTIES.map { |d| [t("difficulties.#{d}", default: d), d] }, params[:difficulty]),
             {},
-            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
+            class: "w-full min-w-0 max-w-full truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
       </div>
 
-      <div class="lg:col-span-2">
+      <div class="lg:col-span-2 min-w-0">
         <%= f.select :max_time,
             options_for_select([
               [t('filters.any_time'), ''],
@@ -134,7 +134,7 @@
               [t('filters.under_60'), 60]
             ], params[:max_time]),
             {},
-            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
+            class: "w-full min-w-0 max-w-full truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
       </div>
 
       <div class="lg:col-span-2 flex items-center gap-2">

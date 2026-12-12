@@ -37,10 +37,10 @@
         <%= f.text_field :food, required: true, placeholder: "e.g., Smoked Paprika",
             class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3.5 py-2 text-sm" %>
       </div>
-      <div class="lg:col-span-2">
+      <div class="lg:col-span-2 min-w-0">
         <%= f.label :measurement_unit, t('foods.unit'), class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
         <%= f.select :measurement_unit, Food::MEASUREMENT_UNITS, {},
-            class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm" %>
+            class: "w-full min-w-0 max-w-full truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm" %>
       </div>
       <div class="lg:col-span-2">
         <%= f.label :price, t('foods.price'), class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
@@ -61,11 +61,11 @@
 
   <!-- Search Pantry -->
   <div class="flex items-center justify-between gap-3">
-    <%= form_with url: foods_path, method: :get, local: true, class: "flex-1 max-w-md flex gap-2" do |f| %>
+    <%= form_with url: foods_path, method: :get, local: true, class: "flex-1 min-w-0 max-w-md flex gap-2" do |f| %>
       <%= f.text_field :q, value: params[:q], placeholder: t('foods.search_placeholder'),
-          class: "flex-1 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-4 py-2 text-sm focus:outline-none focus:border-[#C2410C]" %>
+          class: "flex-1 min-w-0 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-4 py-2 text-sm focus:outline-none focus:border-[#C2410C]" %>
       <%= f.submit t('filters.apply'),
-          class: "px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] text-white cursor-pointer" %>
+          class: "shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] text-white cursor-pointer" %>
     <% end %>
   </div>
 
