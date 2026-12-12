@@ -1,0 +1,123 @@
+<%
+  tour_steps = [
+    { icon: 'discover', selector: '[data-tour-target="hero"]', title: t('tour.steps.discover_title'), body: t('tour.steps.discover_body') },
+    { icon: 'ai', selector: '#ai_sous_chef_panel', title: t('tour.steps.ai_title'), body: t('tour.steps.ai_body') },
+    { icon: 'pantry', selector: '[data-tour-target="pantry-filter"]', title: t('tour.steps.pantry_title'), body: t('tour.steps.pantry_body') },
+    { icon: 'cook', selector: nil, title: t('tour.steps.cook_title'), body: t('tour.steps.cook_body') },
+    { icon: 'planner', selector: nil, title: t('tour.steps.planner_title'), body: t('tour.steps.planner_body') }
+  ]
+%>
+
+<!-- First-Visit Floating Welcome Pill -->
+<div
+  data-guided-tour-target="welcomePill"
+  hidden
+  style="display: none;"
+  class="hidden fixed bottom-5 end-5 z-[70] max-w-[calc(100vw-2.5rem)] flex items-center gap-2 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9]/95 dark:bg-[#221C18]/95 backdrop-blur-md shadow-xl px-4 py-2.5 text-xs font-semibold text-[#1F1916] dark:text-[#F7F3EC]"
+>
+  <button
+    type="button"
+    data-action="click->guided-tour#start"
+    class="inline-flex items-center gap-2 hover:text-[#C2410C] dark:hover:text-[#FB923C] cursor-pointer transition-colors"
+  >
+    <span class="w-5 h-5 rounded-full bg-[#C2410C] text-white inline-flex items-center justify-center text-[11px] font-bold shrink-0">?</span>
+    <span><%= t('tour.welcome_pill') %></span>
+  </button>
+  <button
+    type="button"
+    data-action="click->guided-tour#dismissPill"
+    aria-label="<%= t('tour.skip') %>"
+    class="ms-1 w-5 h-5 rounded-full inline-flex items-center justify-center text-[#5C4F46] dark:text-[#B8ACA0] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#362C26] cursor-pointer"
+  >
+    ×
+  </button>
+</div>
+
+<!-- Interactive Spotlight Tour Overlay -->
+<div
+  data-guided-tour-target="overlay"
+  hidden
+  style="display: none;"
+  class="hidden fixed inset-0 z-[120] flex items-center justify-center p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-label="<%= t('tour.dialog_label') %>"
+>
+  <div class="fixed inset-0 bg-[#161210]/65 backdrop-blur-[2px]" data-action="click->guided-tour#close"></div>
+
+  <!-- Dynamic Spotlight Ring -->
+  <div
+    data-guided-tour-target="spotlight"
+    style="display: none;"
+    class="pointer-events-none fixed z-[121] rounded-3xl ring-2 ring-[#FB923C] shadow-[0_0_0_9999px_rgba(22,18,16,0.45)] transition-all duration-300"
+  ></div>
+
+  <!-- Editorial Tour Card -->
+  <div
+    data-guided-tour-target="card"
+    class="relative z-[122] w-full max-w-md rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 shadow-2xl space-y-4"
+  >
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#C2410C]/12 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C]"
+              data-guided-tour-target="stepCounter">1 / 5</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#B8ACA0]">
+          <%= t('tour.badge') %>
+        </span>
+      </div>
+      <button
+        type="button"
+        data-action="click->guided-tour#close"
+        aria-label="<%= t('tour.skip') %>"
+        class="w-7 h-7 rounded-full inline-flex items-center justify-center border border-[#E8DFD1] dark:border-[#362C26] text-[#5C4F46] dark:text-[#B8ACA0] hover:border-[#C2410C] hover:text-[#C2410C] cursor-pointer"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div
+        data-guided-tour-target="illustration"
+        class="w-16 h-16 shrink-0 rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] border border-[#E8DFD1] dark:border-[#362C26] flex items-center justify-center"
+      ></div>
+      <div class="min-w-0">
+        <h3 data-guided-tour-target="title" class="font-editorial text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC] leading-snug"></h3>
+      </div>
+    </div>
+
+    <p data-guided-tour-target="body" class="text-sm leading-relaxed text-[#5C4F46] dark:text-[#C4B7AA]"></p>
+
+    <div class="pt-3 border-t border-[#E8DFD1] dark:border-[#362C26] flex items-center justify-between gap-3">
+      <div data-guided-tour-target="dots" class="flex items-center gap-1.5"></div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-guided-tour-target="prevBtn"
+          data-action="click->guided-tour#prev"
+          class="hidden px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] cursor-pointer"
+        >
+          <%= t('tour.prev') %>
+        </button>
+        <button
+          type="button"
+          data-guided-tour-target="nextBtn"
+          data-action="click->guided-tour#next"
+          class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors"
+        >
+          <%= t('tour.next') %>
+        </button>
+        <button
+          type="button"
+          data-guided-tour-target="finishBtn"
+          data-action="click->guided-tour#close"
+          class="hidden px-4 py-1.5 rounded-full text-xs font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white cursor-pointer transition-colors"
+        >
+          <%= t('tour.finish') %>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="ra-tour-steps-json"><%= raw tour_steps.to_json %></script>

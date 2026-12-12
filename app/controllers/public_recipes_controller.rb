@@ -4,7 +4,7 @@ class PublicRecipesController < ApplicationController
   PER_PAGE = 12
 
   def index
-    base_scope = Recipe.public_only
+    base_scope = Recipe.visible_public_for(current_user)
     @total_public_recipes = base_scope.count
     @average_prep_time = base_scope.average(:preparation_time)&.round || 0
     @cuisines_count = base_scope.distinct.count(:cuisine)
@@ -22,7 +22,11 @@ class PublicRecipesController < ApplicationController
   private
 
   def sort_by_pantry_readiness!(list)
-    list.sort_by! { |r| -(@pantry_matches[r.id]&.readiness_percent || 0) }
+    list.sort_by! do |recipe|
+      match = @pantry_matches[recipe.id]
+      has_items = match&.total_count.to_i.positive? ? 0 : 1
+      [has_items, -(match&.readiness_percent || 0), match&.missing_count || 999, -(match&.matched_count || 0)]
+    end
   end
 
   def curated_featured_recipes(base_scope)

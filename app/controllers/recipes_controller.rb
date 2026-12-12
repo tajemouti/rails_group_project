@@ -7,7 +7,11 @@ class RecipesController < ApplicationController
     @pantry_matches = PantryMatcherService.new(current_user).match_all(@recipes)
     return unless params[:ready] == '1'
 
-    @recipes.sort_by! { |r| -(@pantry_matches[r.id]&.readiness_percent || 0) }
+    @recipes.sort_by! do |recipe|
+      match = @pantry_matches[recipe.id]
+      has_items = match&.total_count.to_i.positive? ? 0 : 1
+      [has_items, -(match&.readiness_percent || 0), match&.missing_count || 999, -(match&.matched_count || 0)]
+    end
   end
 
   def show

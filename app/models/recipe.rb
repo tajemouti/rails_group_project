@@ -30,6 +30,11 @@ class Recipe < ApplicationRecord
   end
 
   scope :public_only, -> { where(public: true) }
+  scope :visible_public_for, lambda { |viewer = nil|
+    sandbox_ids = User.where(demo_sandbox: true)
+    sandbox_ids = sandbox_ids.where.not(id: viewer.id) if viewer.present?
+    where(public: true).where.not(user_id: sandbox_ids)
+  }
   scope :recent, -> { order(updated_at: :desc) }
   scope :with_summary_stats, lambda {
     left_joins(recipe_foods: :food)

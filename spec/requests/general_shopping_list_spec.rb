@@ -19,7 +19,7 @@ RSpec.describe 'General Shopping List', type: :request do
     get general_shopping_list_path
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('Arborio Rice')
-    expect(response.body).to include('$12')
+    expect(response.body).to include('12 DH')
   end
 
   it 'exports accurate CSV at /general_shopping_list.csv' do

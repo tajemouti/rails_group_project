@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["slide", "dot"]
+  static targets = ["slide", "caption", "dot"]
   static values = { interval: { type: Number, default: 5500 } }
 
   connect() {
@@ -94,6 +94,17 @@ export default class extends Controller {
 
   render() {
     this.slideTargets.forEach((el, i) => {
+      const active = i === this.index
+      el.classList.toggle("opacity-100", active)
+      el.classList.toggle("z-10", active)
+      el.classList.toggle("pointer-events-auto", active)
+      el.classList.toggle("opacity-0", !active)
+      el.classList.toggle("z-0", !active)
+      el.classList.toggle("pointer-events-none", !active)
+      el.setAttribute("aria-hidden", String(!active))
+    })
+
+    this.captionTargets.forEach((el, i) => {
       const active = i === this.index
       el.classList.toggle("hidden", !active)
       el.setAttribute("aria-hidden", String(!active))

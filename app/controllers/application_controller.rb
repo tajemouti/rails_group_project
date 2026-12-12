@@ -1,10 +1,10 @@
 class ApplicationController < ActionController::Base
   CURRENCIES = {
-    'USD' => { code: 'USD', symbol: '$', rate: 1.0, suffix: false },
-    'MAD' => { code: 'MAD', symbol: 'DH', rate: 10.0, suffix: true },
-    'EUR' => { code: 'EUR', symbol: '€', rate: 0.92, suffix: false },
-    'GBP' => { code: 'GBP', symbol: '£', rate: 0.79, suffix: false },
-    'CAD' => { code: 'CAD', symbol: 'CA$', rate: 1.38, suffix: false }
+    'MAD' => { code: 'MAD', symbol: 'DH', rate: 1.0, suffix: true },
+    'USD' => { code: 'USD', symbol: '$', rate: 0.10, suffix: false },
+    'EUR' => { code: 'EUR', symbol: '€', rate: 0.0926, suffix: false },
+    'GBP' => { code: 'GBP', symbol: '£', rate: 0.0794, suffix: false },
+    'CAD' => { code: 'CAD', symbol: 'CA$', rate: 0.1389, suffix: false }
   }.freeze
 
   before_action :set_locale
@@ -19,11 +19,11 @@ class ApplicationController < ActionController::Base
   end
 
   def current_currency
-    @current_currency || 'USD'
+    @current_currency || 'MAD'
   end
 
   def current_currency_config
-    CURRENCIES.fetch(current_currency, CURRENCIES['USD'])
+    CURRENCIES.fetch(current_currency, CURRENCIES['MAD'])
   end
 
   def supported_currencies
@@ -44,7 +44,7 @@ class ApplicationController < ActionController::Base
       session[:currency].presence ||
       cookies[:recipe_atelier_currency].presence
     ).to_s.upcase
-    @current_currency = CURRENCIES.key?(candidate) ? candidate : 'USD'
+    @current_currency = CURRENCIES.key?(candidate) ? candidate : 'MAD'
     session[:currency] = @current_currency
     cookies[:recipe_atelier_currency] = { value: @current_currency, expires: 1.year.from_now }
   end

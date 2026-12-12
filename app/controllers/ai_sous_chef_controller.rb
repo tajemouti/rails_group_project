@@ -78,7 +78,7 @@ class AiSousChefController < ApplicationController
   def resolve_recipe_owner!
     return current_user if user_signed_in?
 
-    demo_user = DemoAccountSeeder.ensure_demo_chef!
+    demo_user = DemoAccountSeeder.create_ephemeral_sandbox!
     sign_in(:user, demo_user)
     demo_user
   end

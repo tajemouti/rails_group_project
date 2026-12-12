@@ -1,0 +1,67 @@
+# Realistic Moroccan market / supermarket reference prices in MAD (DH)
+categories:
+  saffron:
+    keywords: ["saffron", "zafran"]
+    prices: { tsp: 12, tbsp: 25, g: 18, pcs: 12, default: 12 }
+  spices:
+    keywords: ["cumin", "paprika", "cinnamon", "turmeric", "ginger", "ras el hanout", "coriander", "cardamom", "garam", "oregano", "thyme", "chili", "cayenne", "pepper", "salt", "sugar", "nutmeg", "clove", "sumac", "za'atar", "curry", "vanilla", "yeast", "baking", "cocoa", "matcha", "sesame"]
+    prices: { tsp: 2, tbsp: 3, g: 2, cups: 8, pcs: 3, default: 3 }
+  herbs:
+    keywords: ["cilantro", "parsley", "mint", "basil", "dill", "rosemary", "chive", "scallion", "green onion", "bay leaf", "sage", "tarragon", "thyme"]
+    prices: { bunch: 3, tbsp: 2, tsp: 1, cups: 3, pcs: 2, g: 2, default: 3 }
+  garlic:
+    keywords: ["garlic"]
+    prices: { cloves: 1, pcs: 4, tbsp: 2, tsp: 1, g: 2, default: 2 }
+  olive_oil:
+    keywords: ["olive oil", "argan"]
+    prices: { tbsp: 4, tsp: 2, cups: 18, ml: 10, l: 85, default: 5 }
+  oils_sauces:
+    keywords: ["oil", "vinegar", "soy sauce", "tamari", "mirin", "worcestershire", "hot sauce", "harissa", "pesto", "tahini", "miso", "mustard", "ketchup", "mayo", "honey", "maple", "molasses", "broth", "stock", "tomato paste", "passata", "salsa"]
+    prices: { tbsp: 3, tsp: 2, cups: 8, ml: 6, l: 24, can: 10, pcs: 8, default: 5 }
+  produce_staple:
+    keywords: ["tomato", "onion", "shallot", "potato", "carrot", "zucchini", "courgette", "eggplant", "aubergine", "bell pepper", "pepper", "cucumber", "lemon", "lime", "orange", "apple", "banana", "cabbage", "lettuce", "spinach", "kale", "celery", "radish", "beet", "pumpkin", "squash", "corn", "peas", "green bean", "broccoli", "cauliflower", "leek", "fennel", "turnip", "jalapeno"]
+    prices: { kg: 8, pcs: 2, cups: 4, g: 4, bunch: 4, can: 9, tbsp: 2, default: 4 }
+  produce_premium:
+    keywords: ["avocado", "mushroom", "artichoke", "asparagus", "berry", "berries", "strawberry", "blueberry", "raspberry", "mango", "fig", "pomegranate", "cherry", "peach", "pear"]
+    prices: { kg: 32, pcs: 7, cups: 12, g: 10, default: 10 }
+  legumes:
+    keywords: ["chickpea", "lentil", "bean", "fava", "edamame"]
+    prices: { kg: 18, cups: 6, can: 10, g: 5, default: 8 }
+  meat_red:
+    keywords: ["beef", "lamb", "veal", "steak", "brisket", "kefta", "minced meat", "ground beef", "mutton", "sausage", "merguez", "chorizo", "bacon", "duck"]
+    prices: { kg: 100, g: 28, pcs: 25, cups: 28, default: 35 }
+  poultry:
+    keywords: ["chicken", "turkey", "poultry"]
+    prices: { kg: 45, g: 18, pcs: 14, cups: 18, default: 22 }
+  seafood:
+    keywords: ["salmon", "shrimp", "prawn", "fish", "tuna", "cod", "sea bass", "sardine", "calamari", "squid", "mussel", "clam", "crab", "anchovy"]
+    prices: { kg: 85, g: 24, pcs: 20, can: 14, default: 25 }
+  eggs:
+    keywords: ["egg"]
+    prices: { pcs: 2, default: 2 }
+  dairy:
+    keywords: ["milk", "butter", "cream", "yogurt", "cheese", "mozzarella", "parmesan", "feta", "ricotta", "mascarpone", "cheddar", "halloumi", "ghee", "smen", "buttermilk", "sour cream"]
+    prices: { l: 11, kg: 75, cups: 10, tbsp: 4, tsp: 2, g: 12, pcs: 12, can: 16, default: 12 }
+  grains_pasta:
+    keywords: ["flour", "semolina", "couscous", "rice", "pasta", "spaghetti", "penne", "fettuccine", "lasagna", "noodle", "ramen", "udon", "bread", "baguette", "pita", "tortilla", "taco", "phyllo", "warqa", "pastry", "dough", "oats", "quinoa", "bulgur", "polenta", "breadcrumb"]
+    prices: { kg: 14, cups: 5, pcs: 6, g: 6, pack: 14, default: 10 }
+  nuts_dried:
+    keywords: ["almond", "walnut", "pistachio", "pine nut", "cashew", "peanut", "hazelnut", "date", "prune", "raisin", "apricot", "olive", "caper", "coconut"]
+    prices: { kg: 90, cups: 14, tbsp: 4, tsp: 2, g: 10, can: 16, pcs: 6, default: 12 }
+  chocolate_sweets:
+    keywords: ["chocolate", "caramel", "jam", "marmalade", "orange blossom"]
+    prices: { g: 12, cups: 14, tbsp: 4, tsp: 2, pcs: 12, default: 12 }
+default_by_unit:
+  kg: 20
+  l: 14
+  g: 6
+  ml: 5
+  cups: 8
+  tbsp: 3
+  tsp: 2
+  cloves: 1
+  bunch: 3
+  pcs: 4
+  can: 12
+  pack: 14
+  default: 6

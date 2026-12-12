@@ -3,11 +3,12 @@ Rails.application.routes.draw do
   get '/health', to: 'health#show'
   match '/health', to: 'health#preflight', via: :options
 
-  devise_for :users
+  devise_for :users, controllers: { sessions: 'users/sessions' }
 
   root 'public_recipes#index'
 
   post 'demo_session', to: 'demo_sessions#create', as: :demo_session
+  post 'demo_session/reset', to: 'demo_sessions#reset', as: :reset_demo_session
   post 'locale', to: 'locales#update', as: :locale
   match 'currency', to: 'currencies#update', via: %i[post patch], as: :currency
 

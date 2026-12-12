@@ -91,7 +91,8 @@ class AiRecipeGeneratorService
       '"ingredients":[{"name":"English name","measurement_unit":"g|kg|ml|l|pcs|tbsp|tsp|cups|cloves|bunch",' \
       '"price":3,"quantity":2,"translations":{"en":{"name":"...","measurement_unit":"..."},' \
       '"fr":{"name":"...","measurement_unit":"..."},"ar":{"name":"...","measurement_unit":"..."}}}]}',
-      'Provide 5-7 realistic ingredients with positive integer price (1-15) and quantity (1-10).',
+      'Provide 5-7 realistic ingredients with positive integer price in Moroccan Dirhams ' \
+      '(MAD/DH: herbs 2-3, garlic 1/clove, produce 2-8, chicken 18-45, beef/lamb 28-100) and quantity (1-10).',
       "User request: #{@prompt.presence || 'Seasonal Mediterranean dinner'}",
       avoid_line,
       pantry_line
@@ -155,9 +156,11 @@ class AiRecipeGeneratorService
       display_name = trans.dig(@locale.to_s, 'name').presence || base_name
       display_unit = trans.dig(@locale.to_s, 'measurement_unit').presence || unit
 
+      calibrated_price = MoroccanPriceCalibrator.calibrate(name: base_name, unit: unit, raw_price: item['price'])
+
       {
         name: base_name, display_name: display_name, measurement_unit: unit, display_unit: display_unit,
-        price: [item['price'].to_i, 1].max, quantity: [item['quantity'].to_i, 1].max, translations: trans
+        price: calibrated_price, quantity: [item['quantity'].to_i, 1].max, translations: trans
       }
     end
   end

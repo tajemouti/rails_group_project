@@ -16,6 +16,23 @@ class DemoAccountSeeder
     user
   end
 
+  def self.create_ephemeral_sandbox!
+    DemoSandboxCleaner.purge_expired!
+    token = SecureRandom.hex(6)
+    password = SecureRandom.hex(16)
+    user = User.create!(
+      email: "demo_#{token}@sandbox.recipe-atelier.local",
+      name: 'Chef Demo',
+      password: password,
+      password_confirmation: password,
+      demo_sandbox: true,
+      demo_expires_at: 2.hours.from_now
+    )
+    foods_by_name = seed_demo_foods!(user)
+    seed_demo_recipes!(user, foods_by_name)
+    user
+  end
+
   def self.seed_community_chefs!
     DemoSeedCatalog.community_recipes.each do |entry|
       chef = find_or_create_user!(email: entry[:chef_email], name: entry[:chef_name])
@@ -69,11 +86,16 @@ class DemoAccountSeeder
 
   def self.upsert_food!(user, attrs)
     food = user.foods.find_or_initialize_by(food: attrs[:food])
+    calibrated_price = MoroccanPriceCalibrator.calibrate(
+      name: attrs[:food],
+      unit: attrs[:measurement_unit],
+      raw_price: attrs[:price]
+    )
     if food.new_record?
       food.measurement_unit = attrs[:measurement_unit]
-      food.price = attrs[:price]
       food.quantity = attrs[:quantity]
     end
+    food.price = calibrated_price
     food.translations = normalize_translations(attrs[:translations])
     food.save!
     food

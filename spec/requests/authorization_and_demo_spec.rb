@@ -64,9 +64,9 @@ RSpec.describe 'Authorization and Demo Session', type: :request do
     expect(public_recipe.reload.public).to be(true)
   end
 
-  it 'signs visitors into the seeded demo chef account via POST /demo_session' do
+  it 'signs visitors into an isolated ephemeral demo sandbox via POST /demo_session' do
     post demo_session_path
     expect(response).to redirect_to(recipes_path)
-    expect(User.find_by(email: DemoAccountSeeder::DEMO_EMAIL)).to be_present
+    expect(User.where(demo_sandbox: true).count).to eq(1)
   end
 end

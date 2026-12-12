@@ -55,6 +55,16 @@
 
         <button
           type="button"
+          data-action="click->guided-tour#start"
+          aria-label="<%= t('tour.trigger_label') %>"
+          title="<%= t('tour.trigger_label') %>"
+          class="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#221C18] text-xs font-bold text-[#5C4F46] dark:text-[#D6CCC2] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] cursor-pointer transition-colors"
+        >
+          ?
+        </button>
+
+        <button
+          type="button"
           data-action="click->theme#toggle"
           aria-label="<%= t('nav.theme_toggle') %>"
           title="<%= t('nav.theme_toggle') %>"

@@ -5,7 +5,10 @@
     <title><%= content_for(:title) ? "#{content_for(:title)} · #{t('app.name')}" : "#{t('app.name')} — #{t('app.tagline')}" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<%= t('app.description') %>">
-    <meta name="theme-color" content="#C2410C">
+    <meta name="theme-color" content="#C84B1F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Recipe Atelier">
     <meta name="app-currency" content="<%= current_currency_config.to_json %>">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -46,11 +49,84 @@
     <%= javascript_importmap_tags %>
   </head>
 
+  <%
+    tour_steps_data = [
+      { icon: 'discover', selector: '[data-tour-target="hero"]', title: t('tour.steps.discover_title'), body: t('tour.steps.discover_body') },
+      { icon: 'ai', selector: '#ai_sous_chef_panel', title: t('tour.steps.ai_title'), body: t('tour.steps.ai_body') },
+      { icon: 'pantry', selector: '[data-tour-target="pantry-filter"]', title: t('tour.steps.pantry_title'), body: t('tour.steps.pantry_body') },
+      { icon: 'cook', selector: nil, title: t('tour.steps.cook_title'), body: t('tour.steps.cook_body') },
+      { icon: 'planner', selector: nil, title: t('tour.steps.planner_title'), body: t('tour.steps.planner_body') }
+    ]
+  %>
   <body
-    class="min-h-screen flex flex-col bg-[#FBF8F3] text-[#1F1916] dark:bg-[#161210] dark:text-[#F7F3EC] transition-colors duration-200"
-    data-controller="loader theme pwa-install mobile-drawer"
+    class="min-h-screen flex flex-col bg-[#FBF8F3] text-[#1F1916] dark:bg-[#161210] dark:text-[#F7F3EC] transition-colors duration-200 overflow-x-hidden"
+    data-controller="loader theme pwa-install mobile-drawer guided-tour"
+    data-guided-tour-steps-value="<%= tour_steps_data.to_json %>"
   >
+    <!-- Branded PWA Launch Splash Screen (Standalone Installed Mode Only) -->
+    <div
+      id="ra-pwa-splash"
+      hidden
+      style="display: none;"
+      aria-hidden="true"
+      class="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#FBF8F3] dark:bg-[#161210] transition-opacity duration-500"
+    >
+      <div class="flex flex-col items-center gap-4 px-6 text-center">
+        <img src="/favicon.svg" alt="" class="w-20 h-20 rounded-3xl shadow-xl animate-pulse">
+        <div>
+          <p dir="ltr" class="font-editorial text-3xl font-bold tracking-tight text-[#1F1916] dark:text-[#F7F3EC]">
+            <%= t('app.name') %>
+          </p>
+          <p class="mt-1 text-[11px] uppercase tracking-[0.22em] font-semibold text-[#C84B1F] dark:text-[#FB923C]">
+            ATELIER CULINAIRE
+          </p>
+        </div>
+        <div class="w-40 h-1 rounded-full overflow-hidden bg-[#E8DFD1] dark:bg-[#2A221D]">
+          <div class="h-full w-1/2 rounded-full bg-gradient-to-r from-[#C84B1F] via-[#EA580C] to-[#FB923C] animate-pulse"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function() {
+        try {
+          var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+          if (!isStandalone || sessionStorage.getItem("ra_pwa_splash_shown") === "1") return;
+          sessionStorage.setItem("ra_pwa_splash_shown", "1");
+          var splash = document.getElementById("ra-pwa-splash");
+          if (!splash) return;
+          splash.hidden = false;
+          splash.style.display = "flex";
+          var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.setTimeout(function() {
+            splash.style.opacity = "0";
+            window.setTimeout(function() {
+              splash.style.display = "none";
+              splash.hidden = true;
+            }, reduced ? 50 : 450);
+          }, reduced ? 200 : 950);
+        } catch (e) {}
+      })();
+    </script>
+
     <%= render 'shared/loader' %>
+
+    <% if current_user&.demo_sandbox? %>
+      <div class="bg-[#C2410C]/10 dark:bg-[#FB923C]/15 border-b border-[#C2410C]/25 text-[#1F1916] dark:text-[#F7F3EC] text-xs px-4 py-2">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <span class="font-medium">
+            🧪 <strong><%= t('demo_sandbox.badge') %></strong> — <%= t('demo_sandbox.notice') %>
+          </span>
+          <div class="flex items-center gap-2 shrink-0">
+            <%= button_to t('demo_sandbox.reset_btn'), reset_demo_session_path, method: :post,
+                form: { class: 'inline' },
+                class: "px-3 py-1 rounded-full text-[11px] font-semibold bg-[#FFFDF9] dark:bg-[#221C18] border border-[#C2410C]/40 text-[#C2410C] dark:text-[#FB923C] hover:bg-[#C2410C] hover:text-white cursor-pointer transition-colors" %>
+            <%= button_to t('demo_sandbox.end_btn'), destroy_user_session_path, method: :delete,
+                form: { class: 'inline' },
+                class: "px-3 py-1 rounded-full text-[11px] font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
 
     <!-- Slim Offline & Pending Sync Status Banner -->
     <div
@@ -87,8 +163,9 @@
 
     <%= render 'shared/navbar' %>
     <%= render 'shared/mobile_drawer' %>
+    <%= render 'shared/guided_tour' %>
 
-    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-w-0">
       <%= render 'shared/flash' %>
       <%= yield %>
     </main>

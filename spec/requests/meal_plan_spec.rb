@@ -29,7 +29,7 @@ RSpec.describe 'Weekly Meal Planner & Unified Shopping List', type: :request do
     get shopping_list_meal_plan_path
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('Arborio Rice')
-    expect(response.body).to include('$6')
+    expect(response.body).to include('6 DH')
 
     delete entry_meal_plan_path(entry)
     expect(response).to redirect_to(meal_plan_path)

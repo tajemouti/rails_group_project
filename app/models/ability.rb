@@ -2,7 +2,7 @@ class Ability
   include CanCan::Ability
 
   def initialize(user)
-    can :read, Recipe, public: true
+    can :read, Recipe, public: true, user: { demo_sandbox: false }
 
     return unless user.present?
 
