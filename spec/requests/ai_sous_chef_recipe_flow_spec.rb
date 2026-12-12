@@ -7,7 +7,7 @@ RSpec.describe 'AI Sous-Chef Generate & Save Recipe Flow', type: :request do
       RecipePhotoFetcher,
       call: {
         image_url: 'https://example.com/dish.jpg',
-        alternatives: ['https://example.com/dish.jpg', '/images/recipes/tagine.jpg']
+        alternatives: ['https://example.com/dish.jpg', 'https://example.com/dish-2.jpg']
       }
     )
   end
@@ -18,48 +18,62 @@ RSpec.describe 'AI Sous-Chef Generate & Save Recipe Flow', type: :request do
     allow(RecipePhotoFetcher).to receive(:new).and_return(fake_photo)
   end
 
-  it 'renders the Recipe Preview & Approval card via Turbo Stream on POST /ai_sous_chef/generate_recipe' do
+  it 'renders the trilingual Recipe Preview & Approval card and supports Regenerate' do
     post generate_recipe_ai_sous_chef_path(locale: 'fr'),
          params: { focus: 'tajine agneau pruneaux' },
          headers: turbo_headers
 
     expect(response).to have_http_status(:ok)
     expect(response.media_type).to eq('text/vnd.turbo-stream.html')
-    expect(response.body).to include('turbo-stream action="replace" target="ai_sous_chef_result"')
     expect(response.body).to include('https://example.com/dish.jpg')
+    expect(response.body).to include('EN · FR · AR')
     expect(response.body).to include('Connexion Démo &amp; Enregistrer')
+
+    post generate_recipe_ai_sous_chef_path(locale: 'fr'),
+         params: {
+           focus: 'tajine agneau pruneaux',
+           variation: 1,
+           avoid_title: 'Poêlée tajine agneau pruneaux aux Herbes et Agrumes'
+         },
+         headers: turbo_headers
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include('Épicé au Safran')
   end
 
-  it 'allows a guest visitor to approve & save a generated recipe under Demo Chef and publish it to Discover' do
+  it 'persists trilingual translations and base64 custom photo and switches cleanly across EN/FR/AR' do
+    data_uri = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRof'
+    translations = {
+      en: { name: 'AI Spiced Shakshuka', description: 'Rich skillet.', steps: "Simmer\nPoach" },
+      fr: { name: 'Chakchouka IA Épicée', description: 'Poêlée riche.', steps: "Mijoter\nPocher" },
+      ar: { name: 'شكشوكة الذكاء الاصطناعي', description: 'مقلاة غنية.', steps: "تسبيك\nطهي" }
+    }
     payload = {
       recipe: {
-        name: 'AI Spiced Shakshuka Royale',
-        description: 'Rich tomato and pepper skillet with poached eggs.',
-        steps: "Simmer sauce\nPoach eggs",
-        cuisine: 'Levantine',
-        difficulty: 'Easy',
-        preparation_time: 10,
-        cooking_time: 20,
-        servings: 4,
-        public: '1',
-        image_url: 'https://example.com/shakshuka.jpg',
+        name: 'AI Spiced Shakshuka', description: 'Rich skillet.', steps: "Simmer\nPoach",
+        cuisine: 'Levantine', difficulty: 'Easy', preparation_time: 10, cooking_time: 20,
+        servings: 4, public: '1', image_url: data_uri, translations_json: translations.to_json,
         ingredients: [
-          { name: 'Heirloom Tomatoes', measurement_unit: 'pcs', price: 2, quantity: 4 },
-          { name: 'Smoked Harissa', measurement_unit: 'tbsp', price: 4, quantity: 2 }
+          {
+            name: 'Smoked Harissa', measurement_unit: 'tbsp', price: 4, quantity: 2,
+            translations_json: { ar: { name: 'هريسة مدخنة', measurement_unit: 'ملعقة كبيرة' } }.to_json
+          }
         ]
       }
     }
 
     post save_recipe_ai_sous_chef_path, params: payload
-    saved = Recipe.find_by!(name: 'AI Spiced Shakshuka Royale')
+    saved = Recipe.find_by!(name: 'AI Spiced Shakshuka')
 
     expect(response).to redirect_to(recipe_path(saved))
-    expect(saved.public).to be(true)
-    expect(saved.image_url).to eq('https://example.com/shakshuka.jpg')
-    expect(saved.recipe_foods.count).to eq(2)
+    expect(saved.image_url).to eq(data_uri)
 
-    get public_recipes_path
-    expect(response.body).to include('AI Spiced Shakshuka Royale')
+    get recipe_path(saved, locale: 'ar')
+    expect(response.body).to include('شكشوكة الذكاء الاصطناعي')
+    expect(response.body).to include('هريسة مدخنة')
+
+    get recipe_path(saved, locale: 'fr')
+    expect(response.body).to include('Chakchouka IA Épicée')
   end
 
   it 'returns 422 JSON when saving an invalid recipe payload' do

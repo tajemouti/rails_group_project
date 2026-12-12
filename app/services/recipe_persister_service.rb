@@ -1,3 +1,5 @@
+require 'json'
+
 class RecipePersisterService
   def initialize(user:, params:)
     @user = user
@@ -25,7 +27,8 @@ class RecipePersisterService
       cooking_time: @params[:cooking_time].to_i,
       servings: (@params[:servings].presence || 4).to_i,
       public: ActiveModel::Type::Boolean.new.cast(@params.fetch(:public, true)),
-      image_url: sanitize_image_url(@params[:image_url])
+      image_url: sanitize_image_url(@params[:image_url]),
+      translations: parse_translations(@params[:translations_json] || @params[:translations])
     }
   end
 
@@ -44,18 +47,31 @@ class RecipePersisterService
 
   def find_or_create_food!(entry)
     name = entry[:name].to_s.strip
+    trans = parse_translations(entry[:translations_json] || entry[:translations])
     existing = @user.foods.where('LOWER(food) = ?', name.downcase).first
-    return existing if existing.present?
+    if existing.present?
+      if trans.present? && existing.translations.blank?
+        existing.update!(translations: existing.translations.merge(trans))
+      end
+      return existing
+    end
 
     unit = entry[:measurement_unit].to_s.strip
     unit = 'pcs' unless Food::MEASUREMENT_UNITS.include?(unit)
 
     @user.foods.create!(
-      food: name,
-      measurement_unit: unit,
-      price: entry[:price].to_i,
-      quantity: 0
+      food: name, measurement_unit: unit, price: entry[:price].to_i, quantity: 0, translations: trans
     )
+  end
+
+  def parse_translations(raw)
+    return raw.deep_stringify_keys if raw.is_a?(Hash)
+    return {} if raw.blank?
+
+    parsed = JSON.parse(raw.to_s)
+    parsed.is_a?(Hash) ? parsed : {}
+  rescue JSON::ParserError
+    {}
   end
 
   def valid_cuisine(value)
@@ -69,7 +85,7 @@ class RecipePersisterService
   def sanitize_image_url(url)
     cleaned = url.to_s.strip
     return nil if cleaned.blank?
-    return cleaned if cleaned.start_with?('https://', 'http://', '/images/recipes/')
+    return cleaned if cleaned.start_with?('https://', 'http://', '/images/recipes/', 'data:image/')
 
     nil
   end

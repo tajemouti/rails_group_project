@@ -1,0 +1,144 @@
+variations:
+  - cuisine: "Mediterranean"
+    difficulty: "Medium"
+    prep: 15
+    cook: 30
+    servings: 4
+    query: "mediterranean roasted chicken herbs plate"
+    en:
+      name: "Roasted Herb & Citrus %s Skillet"
+      description: "A vibrant, kitchen-tested %s layered with warm olive oil, roasted garlic, and garden herbs."
+      steps:
+        - "Prep and chop all aromatics and seasonal produce evenly before heating the skillet."
+        - "Warm extra virgin olive oil over medium heat and bloom crushed garlic until fragrant."
+        - "Sear the main ingredients until deeply golden to build rich caramelized flavor."
+        - "Simmer gently with fresh rosemary and citrus zest for 20 minutes until tender."
+        - "Finish with flaky sea salt and fresh herbs right before serving."
+    fr:
+      name: "Poêlée %s aux Herbes et Agrumes"
+      description: "Une recette gourmande de %s sublimée par l'huile d'olive vierge, l'ail rôti et les herbes."
+      steps:
+        - "Préparez et taillez régulièrement les ingrédients et aromates avant de chauffer la poêle."
+        - "Faites chauffer l'huile d'olive vierge extra à feu moyen et infusez l'ail écrasé."
+        - "Saisissez les ingrédients principaux jusqu'à obtenir une belle coloration dorée."
+        - "Laissez mijoter doucement 20 minutes avec le romarin frais et le zeste de citron."
+        - "Terminez avec une pincée de fleur de sel et servez bien chaud."
+    ar:
+      name: "مقلاة %s بالأعشاب والحمضيات"
+      description: "وصفة منزلية غنية لتحضير %s بزيت الزيتون البكر الممتاز والثوم المشوي والأعشاب العطرية."
+      steps:
+        - "جهّز وقطّع جميع المكونات والخضار والأعشاب الطازجة بشكل متساوٍ قبل التسخين."
+        - "سخّن زيت الزيتون البكر الممتاز على نار متوسطة وأضف الثوم المهروس حتى تفوح رائحته."
+        - "شوّح المكونات الأساسية حتى تكتسب لوناً ذهبياً شهياً ونكهة غنية."
+        - "اترك الطبق ينضج على نار هادئة لمدة 20 دقيقة مع إكليل الجبل وبشر الليمون."
+        - "زيّن الطبق بملح البحر والأعشاب الطازجة وقدّمه ساخناً."
+
+  - cuisine: "Moroccan"
+    difficulty: "Medium"
+    prep: 20
+    cook: 40
+    servings: 4
+    query: "spiced moroccan stew bowl cooked dish"
+    en:
+      name: "Spiced Saffron & Olive %s"
+      description: "Slow-simmered %s infused with toasted spices, preserved citrus, and aromatic olive oil."
+      steps:
+        - "Toast warm spices lightly in olive oil until deeply aromatic."
+        - "Fold in sliced garlic and heirloom tomatoes to build a rich, glossy base."
+        - "Add the main ingredients and coat evenly in the spiced tomato reduction."
+        - "Cover and braise gently for 30 minutes until meltingly tender."
+        - "Garnish with fresh basil and flaky sea salt before bringing to the table."
+    fr:
+      name: "%s Épicé au Safran et Huile d'Olive"
+      description: "Un %s mijoté doucement aux épices chaudes, tomates anciennes et huile d'olive parfumée."
+      steps:
+        - "Faites torréfier doucement les épices dans l'huile d'olive chaude."
+        - "Ajoutez l'ail émincé et les tomates anciennes pour créer une base savoureuse."
+        - "Incorporez les ingrédients principaux et enrobez-les de sauce parfumée."
+        - "Couvrez et laissez braiser 30 minutes à feu doux jusqu'à obtenir une texture fondante."
+        - "Parsemez de basilic frais et de fleur de sel avant de servir."
+    ar:
+      name: "%s متبّل بالزعفران وزيت الزيتون"
+      description: "طبق %s مطهو ببطء مع التوابل الدافئة والطماطم البلدية وزيت الزيتون العطري."
+      steps:
+        - "حمّص التوابل الدافئة برفق في زيت الزيتون الساخن حتى تفوح رائحتها."
+        - "أضف شرائح الثوم والطماطم البلدية لتكوين صلصة غنية ومتجانسة."
+        - "أضف المكونات الأساسية وقلّبها جيداً حتى تتغلف بالصلصة المتبّلة."
+        - "غطِّ القدر واتركه ينضج على نار هادئة لمدة 30 دقيقة حتى يطرى تماماً."
+        - "زيّنه بالريحان الطازج ورقائق ملح البحر قبل التقديم."
+
+  - cuisine: "Italian"
+    difficulty: "Easy"
+    prep: 12
+    cook: 22
+    servings: 4
+    query: "italian rustic baked pasta dish plate"
+    en:
+      name: "Tuscan Garlic & Basil %s"
+      description: "Rustic Italian-inspired %s finished with sweet basil, roasted garlic, and golden olive oil."
+      steps:
+        - "Infuse golden olive oil with smashed garlic cloves over gentle heat."
+        - "Blister ripe heirloom tomatoes until sweet, jammy, and fragrant."
+        - "Toss the main ingredients directly into the pan so every bite absorbs the sauce."
+        - "Simmer uncovered for 12 minutes until glossy and perfectly seasoned."
+        - "Tear fresh basil leaves over the top and serve immediately."
+    fr:
+      name: "%s Toscan à l'Ail et Basilic Frais"
+      description: "Un %s rustique à l'italienne parfumé au basilic doux, à l'ail confit et à l'huile d'olive."
+      steps:
+        - "Faites infuser l'ail écrasé dans l'huile d'olive dorée à feu doux."
+        - "Faites compoter les tomates anciennes jusqu'à ce qu'elles deviennent fondantes."
+        - "Ajoutez les ingrédients principaux dans la poêle pour bien les enrober."
+        - "Laissez réduire 12 minutes à découvert jusqu'à obtenir une sauce nappante."
+        - "Ciselez le basilic frais au dernier moment et servez aussitôt."
+    ar:
+      name: "%s على الطريقة التوسكانية بالثوم والريحان"
+      description: "وصفة %s مستوحاة من المطبخ الإيطالي الريفي بالريحان الطازج والثوم وزيت الزيتون الذهبي."
+      steps:
+        - "سخّن زيت الزيتون الذهبي مع فصوص الثوم المهروسة على نار هادئة."
+        - "اطهُ الطماطم البلدية حتى تطرى وتصبح صلصة غنية وذات نكهة حلوة."
+        - "قلّب المكونات الأساسية داخل المقلاة حتى تتشرب الصلصة بالكامل."
+        - "اتركها تتسبّك مكشوفة لمدة 12 دقيقة حتى تكتسب لمعاناً شهياً."
+        - "انثر أوراق الريحان الطازج فوق الطبق وقدّمه فوراً."
+
+ingredients:
+  - name: "Extra Virgin Olive Oil"
+    measurement_unit: "tbsp"
+    price: 2
+    quantity: 3
+    translations:
+      en: { name: "Extra Virgin Olive Oil", measurement_unit: "tbsp" }
+      fr: { name: "Huile d'olive vierge extra", measurement_unit: "c. à soupe" }
+      ar: { name: "زيت زيتون بكر ممتاز", measurement_unit: "ملعقة كبيرة" }
+  - name: "Garlic Cloves"
+    measurement_unit: "cloves"
+    price: 1
+    quantity: 4
+    translations:
+      en: { name: "Garlic Cloves", measurement_unit: "cloves" }
+      fr: { name: "Gousses d'ail", measurement_unit: "gousses" }
+      ar: { name: "فصوص ثوم", measurement_unit: "فص" }
+  - name: "Heirloom Tomatoes"
+    measurement_unit: "pcs"
+    price: 2
+    quantity: 4
+    translations:
+      en: { name: "Heirloom Tomatoes", measurement_unit: "pcs" }
+      fr: { name: "Tomates anciennes", measurement_unit: "pcs" }
+      ar: { name: "طماطم بلدية ناضجة", measurement_unit: "حبة" }
+  - name: "Fresh Rosemary"
+    measurement_unit: "bunch"
+    price: 2
+    quantity: 1
+    translations:
+      en: { name: "Fresh Rosemary", measurement_unit: "bunch" }
+      fr: { name: "Romarin frais", measurement_unit: "botte" }
+      ar: { name: "إكليل الجبل الطازج", measurement_unit: "حزمة" }
+  - name: "Flaky Sea Salt"
+    measurement_unit: "tsp"
+    price: 1
+    quantity: 1
+    translations:
+      en: { name: "Flaky Sea Salt", measurement_unit: "tsp" }
+      fr: { name: "Fleur de sel", measurement_unit: "c. à café" }
+      ar: { name: "رقائق ملح بحري", measurement_unit: "ملعقة صغيرة" }

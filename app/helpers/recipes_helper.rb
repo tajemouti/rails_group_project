@@ -27,7 +27,7 @@ module RecipesHelper
   def valid_recipe_image_url?(url)
     return false if url.blank?
 
-    url.start_with?('https://', 'http://', '/images/recipes/')
+    url.start_with?('https://', 'http://', '/images/recipes/', 'data:image/')
   end
 
   def recipe_gallery_options

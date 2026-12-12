@@ -19,15 +19,19 @@ class AiSousChefController < ApplicationController
 
   def generate_recipe
     prompt = params[:focus].presence || params[:prompt].to_s
+    variation = params[:variation].to_i
     @recipe_draft = AiRecipeGeneratorService.new(
       prompt: prompt,
       user: current_user,
-      locale: I18n.locale
+      locale: I18n.locale,
+      avoid_title: params[:avoid_title],
+      variation: variation,
+      exclude_photo: params[:exclude_photo]
     ).call
 
     render_sous_chef_frame(
       'ai_sous_chef/recipe_preview',
-      { recipe_draft: @recipe_draft, original_prompt: prompt },
+      { recipe_draft: @recipe_draft, original_prompt: prompt, variation: variation },
       @recipe_draft
     )
   end
@@ -91,8 +95,8 @@ class AiSousChefController < ApplicationController
   def save_recipe_params
     params.require(:recipe).permit(
       :name, :description, :steps, :cuisine, :difficulty,
-      :preparation_time, :cooking_time, :servings, :public, :image_url,
-      ingredients: %i[name measurement_unit price quantity]
+      :preparation_time, :cooking_time, :servings, :public, :image_url, :translations_json,
+      ingredients: %i[name measurement_unit price quantity translations_json]
     )
   end
 end

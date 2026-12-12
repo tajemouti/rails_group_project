@@ -69,12 +69,44 @@
     <% end %>
   </div>
 
-  <!-- Pantry Inventory Table -->
-  <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] overflow-hidden shadow-sm">
+  <!-- Pantry Inventory Table with Select All & Bulk Delete -->
+  <section data-controller="pantry-select" class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] overflow-hidden shadow-sm">
+    <div class="px-5 py-3.5 border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3]/80 dark:bg-[#161210]/80 flex flex-wrap items-center justify-between gap-3">
+      <label class="inline-flex items-center gap-2.5 text-xs font-semibold text-[#1F1916] dark:text-[#F7F3EC] cursor-pointer">
+        <input
+          type="checkbox"
+          data-pantry-select-target="selectAll"
+          data-action="change->pantry-select#toggleAll"
+          class="w-4 h-4 rounded accent-[#C2410C] cursor-pointer"
+        >
+        <span><%= t('foods.select_all') %></span>
+        <span
+          data-pantry-select-target="counter"
+          data-template="<%= t('foods.selected_count') %>"
+          class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#C2410C]/15 text-[#C2410C] dark:bg-[#FB923C]/20 dark:text-[#FB923C]"
+        ></span>
+      </label>
+
+      <%= form_with url: bulk_destroy_foods_path, method: :delete,
+          data: { turbo_confirm: t('foods.bulk_delete_confirm') },
+          class: 'inline' do %>
+        <div data-pantry-select-target="idsContainer"></div>
+        <button
+          type="submit"
+          disabled
+          data-pantry-select-target="deleteBtn"
+          class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all"
+        >
+          <%= t('foods.delete_selected') %>
+        </button>
+      <% end %>
+    </div>
+
     <div class="overflow-x-auto">
       <table class="w-full text-start border-collapse">
         <thead>
           <tr class="border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]">
+            <th class="px-5 py-3.5 w-10"></th>
             <th class="px-5 py-3.5 font-semibold text-start"><%= t('foods.name') %></th>
             <th class="px-5 py-3.5 font-semibold text-start"><%= t('foods.unit') %></th>
             <th class="px-5 py-3.5 font-semibold text-start"><%= t('foods.price') %></th>
@@ -89,7 +121,7 @@
             <% end %>
           <% else %>
             <tr id="foods_empty_row">
-              <td colspan="5" class="px-5 py-10 text-center text-sm text-[#5C4F46] dark:text-[#B8ACA0]">
+              <td colspan="6" class="px-5 py-10 text-center text-sm text-[#5C4F46] dark:text-[#B8ACA0]">
                 <%= t('foods.empty_body') %>
               </td>
             </tr>

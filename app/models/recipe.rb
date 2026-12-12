@@ -90,7 +90,9 @@ class Recipe < ApplicationRecord
   end
 
   def image_path
-    return image_url if image_url.present? && image_url.start_with?('https://', 'http://', '/images/recipes/')
+    if image_url.present? && image_url.start_with?('https://', 'http://', '/images/recipes/', 'data:image/')
+      return image_url
+    end
     return '/images/recipes/default-dish.jpg' unless IMAGE_KEYS.include?(image_key)
 
     "/images/recipes/#{image_key}.jpg"

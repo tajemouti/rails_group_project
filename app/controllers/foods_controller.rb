@@ -48,6 +48,19 @@ class FoodsController < ApplicationController
     end
   end
 
+  def bulk_destroy
+    ids = Array(params[:food_ids]).map(&:to_i).uniq.reject(&:zero?)
+    foods = current_user.foods.where(id: ids)
+    deleted_count = 0
+
+    ActiveRecord::Base.transaction do
+      deleted_count = foods.size
+      foods.destroy_all
+    end
+
+    redirect_to foods_path, notice: t('flash.foods_bulk_deleted', count: deleted_count), status: :see_other
+  end
+
   private
 
   def set_food

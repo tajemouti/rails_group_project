@@ -11,7 +11,11 @@ Rails.application.routes.draw do
   post 'locale', to: 'locales#update', as: :locale
 
   resources :public_recipes, only: [:index]
-  resources :foods, only: %i[index new create update destroy]
+  resources :foods, only: %i[index new create update destroy] do
+    collection do
+      delete :bulk_destroy
+    end
+  end
 
   resources :recipes do
     member do

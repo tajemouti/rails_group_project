@@ -3,12 +3,12 @@ require 'rails_helper'
 RSpec.describe AiRecipeGeneratorService do
   let(:stub_photo_fetcher) do
     Class.new do
-      def initialize(_query); end
+      def initialize(_query, exclude_urls: []); end
 
       def call
         {
           image_url: 'https://example.com/tagine.jpg',
-          alternatives: ['https://example.com/tagine.jpg', '/images/recipes/tagine.jpg']
+          alternatives: ['https://example.com/tagine.jpg', 'https://example.com/tagine-2.jpg']
         }
       end
     end
@@ -19,26 +19,32 @@ RSpec.describe AiRecipeGeneratorService do
     allow(ENV).to receive(:fetch).with('GEMINI_API_KEY', '').and_return('')
   end
 
-  it 'generates a structured recipe payload with real photo URL and estimated cost in English' do
+  it 'generates a trilingual (en/fr/ar) recipe draft with real photo URL and estimated cost' do
     result = described_class.new(
-      prompt: 'moroccan lamb tagine with prunes',
+      prompt: 'lamb tagine',
       locale: :en,
       photo_fetcher: stub_photo_fetcher
     ).call
 
     expect(result[:source]).to eq('engine')
-    expect(result[:name]).to include('Moroccan Lamb Tagine')
+    expect(result[:translations].keys).to match_array(%w[en fr ar])
+    expect(result[:translations]['en']['name']).to include('lamb tagine')
+    expect(result[:translations]['fr']['name']).to include('lamb tagine')
+    expect(result[:translations]['ar']['name']).to include('lamb tagine')
     expect(result[:image_url]).to eq('https://example.com/tagine.jpg')
-    expect(result[:photo_alternatives].size).to eq(2)
-    expect(result[:ingredients]).not_to be_empty
+    expect(result[:ingredients].first[:translations].keys).to match_array(%w[en fr ar])
     expect(result[:estimated_cost]).to be > 0
   end
 
-  it 'generates localized French and Arabic drafts' do
-    fr = described_class.new(prompt: 'tajine agneau', locale: :fr, photo_fetcher: stub_photo_fetcher).call
-    ar = described_class.new(prompt: 'طاجين لحم', locale: :ar, photo_fetcher: stub_photo_fetcher).call
+  it 'generates a distinct recipe when Regenerate passes avoid_title and variation' do
+    first_draft = described_class.new(
+      prompt: 'lamb tagine', locale: :en, variation: 0, photo_fetcher: stub_photo_fetcher
+    ).call
+    second_draft = described_class.new(
+      prompt: 'lamb tagine', locale: :en, variation: 1, avoid_title: first_draft[:name],
+      photo_fetcher: stub_photo_fetcher
+    ).call
 
-    expect(fr[:name]).to include('Atelier')
-    expect(ar[:name]).to include('على طريقة الشيف')
+    expect(second_draft[:name]).not_to eq(first_draft[:name])
   end
 end

@@ -5,33 +5,54 @@
     data-sous-chef-preview-photos-value="<%= recipe_draft[:photo_alternatives].to_json %>"
     class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] overflow-hidden shadow-md"
   >
-    <!-- Header Banner with Real Dish Photo -->
+    <!-- Header Banner with Real Dish Photo & Custom Photo Picker -->
     <div class="grid lg:grid-cols-12">
-      <div class="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[260px] bg-[#E8DFD1]/40 dark:bg-[#221C18] overflow-hidden">
-        <img
-          src="<%= recipe_draft[:image_url] %>"
-          alt="<%= recipe_draft[:name] %>"
-          data-sous-chef-preview-target="photo"
-          onerror="this.onerror=null;this.src='/images/recipes/default-dish.jpg';"
-          class="w-full h-full object-cover"
-        >
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/60 via-transparent to-transparent"></div>
-
-        <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#161210]/75 text-[#FBF8F3] backdrop-blur-sm">
-          <%= t('ai_sous_chef.preview_label') %>
-        </span>
-
-        <% if recipe_draft[:photo_alternatives].size > 1 %>
-          <button
-            type="button"
-            data-action="click->sous-chef-preview#swapPhoto"
-            class="absolute bottom-3 end-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFFDF9]/90 dark:bg-[#161210]/85 text-[#1F1916] dark:text-[#F7F3EC] hover:bg-[#C2410C] hover:text-white backdrop-blur-sm shadow-sm cursor-pointer transition-colors"
+      <div class="lg:col-span-5 flex flex-col bg-[#E8DFD1]/30 dark:bg-[#221C18]">
+        <div class="relative aspect-[16/10] lg:flex-1 lg:min-h-[240px] overflow-hidden">
+          <img
+            src="<%= recipe_draft[:image_url] %>"
+            alt="<%= recipe_draft[:name] %>"
+            data-sous-chef-preview-target="photo"
+            onerror="this.onerror=null;this.src='/images/recipes/default-dish.jpg';"
+            class="w-full h-full object-cover"
           >
-            <span>↻</span>
-            <span><%= t('ai_sous_chef.swap_photo') %></span>
-            <span data-sous-chef-preview-target="photoCounter" class="font-mono text-[11px] opacity-80">1/<%= recipe_draft[:photo_alternatives].size %></span>
-          </button>
-        <% end %>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/60 via-transparent to-transparent"></div>
+
+          <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#161210]/75 text-[#FBF8F3] backdrop-blur-sm">
+            <%= t('ai_sous_chef.preview_label') %>
+          </span>
+
+          <% if recipe_draft[:photo_alternatives].size > 1 %>
+            <button
+              type="button"
+              data-action="click->sous-chef-preview#swapPhoto"
+              class="absolute bottom-3 end-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFFDF9]/90 dark:bg-[#161210]/85 text-[#1F1916] dark:text-[#F7F3EC] hover:bg-[#C2410C] hover:text-white backdrop-blur-sm shadow-sm cursor-pointer transition-colors"
+            >
+              <span>↻</span>
+              <span><%= t('ai_sous_chef.swap_photo') %></span>
+              <span data-sous-chef-preview-target="photoCounter" class="font-mono text-[11px] opacity-80">1/<%= recipe_draft[:photo_alternatives].size %></span>
+            </button>
+          <% end %>
+        </div>
+
+        <!-- Custom Upload or Image URL Override before saving -->
+        <div class="p-3 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] flex flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] cursor-pointer shrink-0 transition-colors">
+              <span>⬆</span>
+              <span><%= t('recipes.form.upload_photo') %></span>
+              <input type="file" accept="image/*" class="sr-only" data-action="change->sous-chef-preview#uploadFile">
+            </label>
+            <input
+              type="url"
+              placeholder="<%= t('recipes.form.paste_url_placeholder') %>"
+              data-sous-chef-preview-target="urlInput"
+              data-action="change->sous-chef-preview#applyCustomUrl input->sous-chef-preview#applyCustomUrl"
+              class="flex-1 min-w-0 rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-1.5 text-xs text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]"
+            >
+          </div>
+          <span data-sous-chef-preview-target="uploadStatus" class="text-[11px] text-[#4D7C0F] dark:text-[#84CC16] empty:hidden"></span>
+        </div>
       </div>
 
       <div class="lg:col-span-7 p-6 flex flex-col justify-between gap-4">
@@ -43,15 +64,12 @@
             <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E8DFD1]/80 dark:bg-[#221C18] text-[#5C4F46] dark:text-[#D6CCC2]">
               <%= t("difficulties.#{recipe_draft[:difficulty]}", default: recipe_draft[:difficulty]) %>
             </span>
-            <% if recipe_draft[:source] == 'ai' %>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/20 dark:text-[#84CC16]">
-                ✦ <%= t('ai_sous_chef.badge_ai') %>
-              </span>
-            <% else %>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/20 dark:text-[#84CC16]">
-                ⚙ <%= t('ai_sous_chef.badge_engine') %>
-              </span>
-            <% end %>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/20 dark:text-[#84CC16]">
+              <%= recipe_draft[:source] == 'ai' ? "✦ #{t('ai_sous_chef.badge_ai')}" : "⚙ #{t('ai_sous_chef.badge_engine')}" %>
+            </span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#E8DFD1]/60 dark:bg-[#221C18] text-[#5C4F46] dark:text-[#C4B7AA]">
+              EN · FR · AR
+            </span>
           </div>
 
           <h3 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC] leading-tight">
@@ -92,9 +110,9 @@
         <ul class="divide-y divide-[#E8DFD1] dark:divide-[#362C26] text-xs">
           <% recipe_draft[:ingredients].each do |ing| %>
             <li class="py-2 flex items-center justify-between gap-2">
-              <span class="font-medium text-[#1F1916] dark:text-[#F7F3EC]"><%= ing[:name] %></span>
+              <span class="font-medium text-[#1F1916] dark:text-[#F7F3EC]"><%= ing[:display_name] || ing[:name] %></span>
               <span class="font-mono tabular-nums text-[#5C4F46] dark:text-[#C4B7AA] shrink-0">
-                <%= ing[:quantity] %> <%= ing[:measurement_unit] %> · <strong class="text-[#4D7C0F] dark:text-[#84CC16]">$<%= ing[:price] * ing[:quantity] %></strong>
+                <%= ing[:quantity] %> <%= ing[:display_unit] || ing[:measurement_unit] %> · <strong class="text-[#4D7C0F] dark:text-[#84CC16]">$<%= ing[:price] * ing[:quantity] %></strong>
               </span>
             </li>
           <% end %>
@@ -118,21 +136,23 @@
       <%= form_with url: save_recipe_ai_sous_chef_path, method: :post,
           data: { turbo_frame: '_top' },
           class: "flex flex-col sm:flex-row sm:items-center gap-4 flex-1" do %>
-        <%= hidden_field_tag 'recipe[name]', recipe_draft[:name] %>
-        <%= hidden_field_tag 'recipe[description]', recipe_draft[:description] %>
-        <%= hidden_field_tag 'recipe[steps]', recipe_draft[:steps] %>
+        <%= hidden_field_tag 'recipe[name]', recipe_draft[:base_name] || recipe_draft[:name] %>
+        <%= hidden_field_tag 'recipe[description]', recipe_draft[:base_description] || recipe_draft[:description] %>
+        <%= hidden_field_tag 'recipe[steps]', recipe_draft[:base_steps] || recipe_draft[:steps] %>
         <%= hidden_field_tag 'recipe[cuisine]', recipe_draft[:cuisine] %>
         <%= hidden_field_tag 'recipe[difficulty]', recipe_draft[:difficulty] %>
         <%= hidden_field_tag 'recipe[preparation_time]', recipe_draft[:preparation_time] %>
         <%= hidden_field_tag 'recipe[cooking_time]', recipe_draft[:cooking_time] %>
         <%= hidden_field_tag 'recipe[servings]', recipe_draft[:servings] %>
         <%= hidden_field_tag 'recipe[image_url]', recipe_draft[:image_url], data: { sous_chef_preview_target: 'photoInput' } %>
+        <%= hidden_field_tag 'recipe[translations_json]', recipe_draft[:translations].to_json %>
 
         <% recipe_draft[:ingredients].each do |ing| %>
           <%= hidden_field_tag 'recipe[ingredients][][name]', ing[:name] %>
           <%= hidden_field_tag 'recipe[ingredients][][measurement_unit]', ing[:measurement_unit] %>
           <%= hidden_field_tag 'recipe[ingredients][][price]', ing[:price] %>
           <%= hidden_field_tag 'recipe[ingredients][][quantity]', ing[:quantity] %>
+          <%= hidden_field_tag 'recipe[ingredients][][translations_json]', (ing[:translations] || {}).to_json %>
         <% end %>
 
         <label class="inline-flex items-center gap-2 text-xs font-medium text-[#1F1916] dark:text-[#F7F3EC] cursor-pointer">
@@ -151,12 +171,20 @@
       <% end %>
 
       <div class="flex items-center gap-2 shrink-0">
-        <%= button_to t('ai_sous_chef.regenerate_btn'),
-            generate_recipe_ai_sous_chef_path,
-            method: :post,
-            params: { focus: original_prompt },
-            form: { class: 'inline', data: { turbo_frame: 'ai_sous_chef_result' } },
-            class: "px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] cursor-pointer transition-colors" %>
+        <%= form_with url: generate_recipe_ai_sous_chef_path, method: :post,
+            data: { turbo_frame: 'ai_sous_chef_result', action: 'submit->sous-chef-preview#showLoading' },
+            class: 'inline' do %>
+          <%= hidden_field_tag :focus, original_prompt %>
+          <%= hidden_field_tag :avoid_title, recipe_draft[:name] %>
+          <%= hidden_field_tag :variation, (local_assigns[:variation].to_i + 1) %>
+          <%= hidden_field_tag :exclude_photo, recipe_draft[:image_url] %>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] cursor-pointer transition-colors"
+          >
+            ↻ <%= t('ai_sous_chef.regenerate_btn') %>
+          </button>
+        <% end %>
 
         <button
           type="button"

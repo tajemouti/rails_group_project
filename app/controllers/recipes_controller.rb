@@ -64,7 +64,7 @@ class RecipesController < ApplicationController
   def recipe_params
     params.require(:recipe).permit(
       :name, :preparation_time, :cooking_time, :description,
-      :public, :cuisine, :difficulty, :servings, :image_key, :steps
+      :public, :cuisine, :difficulty, :servings, :image_key, :image_url, :steps
     )
   end
 end

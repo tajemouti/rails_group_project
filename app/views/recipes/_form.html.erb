@@ -48,44 +48,89 @@
 
     <div class="sm:col-span-2" data-controller="image-picker">
       <%= f.label :image_key, t('recipes.form.image_key'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-2" %>
-      <%= f.hidden_field :image_key, data: { image_picker_target: 'input' } %>
+      <%= f.hidden_field :image_key, data: { image_picker_target: 'keyInput' } %>
+      <%= f.hidden_field :image_url, data: { image_picker_target: 'urlInput' } %>
+
+      <!-- 3 Photo Mode Tabs: Upload / Paste URL / Preset Gallery -->
+      <div class="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-1 mb-4 text-xs font-semibold">
+        <button type="button" data-image-picker-target="tabBtn" data-tab="upload" data-action="click->image-picker#switchTab"
+                class="px-3.5 py-1.5 rounded-xl cursor-pointer transition-colors">
+          ⬆ <%= t('recipes.form.tab_upload') %>
+        </button>
+        <button type="button" data-image-picker-target="tabBtn" data-tab="url" data-action="click->image-picker#switchTab"
+                class="px-3.5 py-1.5 rounded-xl cursor-pointer transition-colors">
+          🔗 <%= t('recipes.form.tab_url') %>
+        </button>
+        <button type="button" data-image-picker-target="tabBtn" data-tab="gallery" data-action="click->image-picker#switchTab"
+                class="px-3.5 py-1.5 rounded-xl cursor-pointer transition-colors">
+          🖼 <%= t('recipes.form.tab_gallery') %>
+        </button>
+      </div>
 
       <div class="flex flex-col sm:flex-row gap-4 items-start">
-        <div class="w-full sm:w-48 shrink-0 aspect-[16/10] rounded-2xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210]">
+        <div class="w-full sm:w-52 shrink-0 aspect-[16/10] rounded-2xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210]">
           <img
             src="<%= recipe_image_path(recipe) %>"
             alt=""
+            onerror="this.onerror=null;this.src='/images/recipes/default-dish.jpg';"
             data-image-picker-target="preview"
             class="w-full h-full object-cover"
           >
         </div>
 
-        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 flex-1">
-          <button
-            type="button"
-            data-image-picker-target="option"
-            data-image-key=""
-            data-image-path="<%= RecipesHelper::DEFAULT_RECIPE_IMAGE %>"
-            data-action="click->image-picker#select"
-            class="group relative aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all <%= recipe.image_key.blank? ? 'border-[#C2410C] ring-2 ring-[#C2410C]' : 'border-[#E8DFD1] dark:border-[#362C26]' %>"
-            title="<%= t('recipes.form.image_default') %>"
-          >
-            <img src="<%= RecipesHelper::DEFAULT_RECIPE_IMAGE %>" alt="<%= t('recipes.form.image_default') %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
-          </button>
+        <div class="flex-1 min-w-0 w-full">
+          <!-- Tab 1: Upload from Device -->
+          <div data-image-picker-target="tabPanel" data-tab="upload" class="hidden rounded-2xl border border-dashed border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-4">
+            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors">
+              <span>⬆</span>
+              <span><%= t('recipes.form.upload_photo') %></span>
+              <input type="file" accept="image/*" class="sr-only" data-action="change->image-picker#uploadFile">
+            </label>
+            <p class="mt-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('recipes.form.upload_hint') %></p>
+            <p data-image-picker-target="fileName" class="mt-1 text-xs font-medium text-[#4D7C0F] dark:text-[#84CC16]"></p>
+          </div>
 
-          <% recipe_gallery_options.each do |opt| %>
+          <!-- Tab 2: Paste Image URL -->
+          <div data-image-picker-target="tabPanel" data-tab="url" class="hidden space-y-2">
+            <input
+              type="url"
+              value="<%= recipe.image_url.to_s.start_with?('http') ? recipe.image_url : '' %>"
+              placeholder="<%= t('recipes.form.paste_url_placeholder') %>"
+              data-image-picker-target="externalUrlInput"
+              data-action="input->image-picker#applyUrl change->image-picker#applyUrl"
+              class="w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]"
+            >
+            <p class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('recipes.form.url_hint') %></p>
+          </div>
+
+          <!-- Tab 3: Preset Gallery -->
+          <div data-image-picker-target="tabPanel" data-tab="gallery" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
             <button
               type="button"
               data-image-picker-target="option"
-              data-image-key="<%= opt[:key] %>"
-              data-image-path="<%= opt[:path] %>"
+              data-image-key=""
+              data-image-path="<%= RecipesHelper::DEFAULT_RECIPE_IMAGE %>"
               data-action="click->image-picker#select"
-              class="group relative aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all <%= recipe.image_key == opt[:key] ? 'border-[#C2410C] ring-2 ring-[#C2410C]' : 'border-[#E8DFD1] dark:border-[#362C26]' %>"
-              title="<%= opt[:label] %>"
+              class="group relative aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all <%= recipe.image_key.blank? && recipe.image_url.blank? ? 'border-[#C2410C] ring-2 ring-[#C2410C]' : 'border-[#E8DFD1] dark:border-[#362C26]' %>"
+              title="<%= t('recipes.form.image_default') %>"
             >
-              <img src="<%= opt[:path] %>" alt="<%= opt[:label] %>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+              <img src="<%= RecipesHelper::DEFAULT_RECIPE_IMAGE %>" alt="<%= t('recipes.form.image_default') %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
             </button>
-          <% end %>
+
+            <% recipe_gallery_options.each do |opt| %>
+              <button
+                type="button"
+                data-image-picker-target="option"
+                data-image-key="<%= opt[:key] %>"
+                data-image-path="<%= opt[:path] %>"
+                data-action="click->image-picker#select"
+                class="group relative aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all <%= recipe.image_key == opt[:key] && recipe.image_url.blank? ? 'border-[#C2410C] ring-2 ring-[#C2410C]' : 'border-[#E8DFD1] dark:border-[#362C26]' %>"
+                title="<%= opt[:label] %>"
+              >
+                <img src="<%= opt[:path] %>" alt="<%= opt[:label] %>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+              </button>
+            <% end %>
+          </div>
         </div>
       </div>
     </div>
