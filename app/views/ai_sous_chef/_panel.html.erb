@@ -1,4 +1,8 @@
-<section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm" data-no-print>
+<section
+  data-controller="sous-chef-preview"
+  class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm"
+  data-no-print
+>
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
     <div>
       <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#4D7C0F] dark:text-[#84CC16]">
@@ -11,19 +15,41 @@
   </div>
 
   <%= form_with url: ai_sous_chef_path, method: :post,
-      data: { turbo_frame: 'ai_sous_chef_result' },
-      class: "flex flex-col sm:flex-row gap-3 mb-5" do |f| %>
+      data: { turbo_frame: 'ai_sous_chef_result', action: 'submit->sous-chef-preview#showLoading' },
+      class: "flex flex-col lg:flex-row gap-3 mb-5" do |f| %>
     <%= hidden_field_tag :recipe_id, recipe&.id %>
     <%= f.text_field :focus,
         placeholder: t('ai_sous_chef.focus_placeholder'),
-        class: "flex-1 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-3 text-sm text-[#1F1916] dark:text-[#F7F3EC] placeholder:text-[#5C4F46]/70 focus:outline-none focus:border-[#C2410C]" %>
-    <%= f.submit t('ai_sous_chef.ask_btn'),
-        class: "px-6 py-3 rounded-2xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors" %>
+        class: "flex-1 min-w-0 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-3 text-sm text-[#1F1916] dark:text-[#F7F3EC] placeholder:text-[#5C4F46]/70 focus:outline-none focus:border-[#C2410C]" %>
+    <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+      <%= f.submit t('ai_sous_chef.ask_btn'),
+          class: "px-5 py-3 rounded-2xl text-sm font-semibold border border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] dark:border-[#FB923C] hover:bg-[#C2410C]/10 cursor-pointer transition-colors whitespace-nowrap" %>
+      <button
+        type="submit"
+        formaction="<%= generate_recipe_ai_sous_chef_path %>"
+        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors whitespace-nowrap"
+      >
+        <span>✦</span>
+        <span><%= t('ai_sous_chef.generate_recipe_btn') %></span>
+      </button>
+    </div>
   <% end %>
+
+  <!-- Inline Spiral Loading State -->
+  <div
+    data-sous-chef-preview-target="loading"
+    class="hidden mb-5 flex items-center gap-3 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-3 text-sm text-[#5C4F46] dark:text-[#D6CCC2]"
+  >
+    <svg class="w-5 h-5 animate-spin text-[#C2410C] dark:text-[#FB923C] shrink-0" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.5"/>
+      <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <span><%= t('ai_sous_chef.generating_recipe') %></span>
+  </div>
 
   <%= turbo_frame_tag 'ai_sous_chef_result' do %>
     <p class="text-xs text-[#5C4F46] dark:text-[#9A8E82]">
-      <%= t('ai_sous_chef.subtitle') %>
+      <%= t('ai_sous_chef.recipe_hint') %>
     </p>
   <% end %>
 </section>

@@ -23,4 +23,6 @@ Rails.application.routes.draw do
   get 'general_shopping_list', to: 'general_shopping_lists#index', as: :general_shopping_list
   get 'shopping_lists', to: redirect('/general_shopping_list')
   post 'ai_sous_chef', to: 'ai_sous_chef#create', as: :ai_sous_chef
+  post 'ai_sous_chef/generate_recipe', to: 'ai_sous_chef#generate_recipe', as: :generate_recipe_ai_sous_chef
+  post 'ai_sous_chef/save_recipe', to: 'ai_sous_chef#save_recipe', as: :save_recipe_ai_sous_chef
 end

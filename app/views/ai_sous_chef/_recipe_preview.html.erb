@@ -1,0 +1,171 @@
+<%= turbo_frame_tag 'ai_sous_chef_result' do %>
+  <div
+    data-controller="sous-chef-preview"
+    data-sous-chef-preview-target="previewCard"
+    data-sous-chef-preview-photos-value="<%= recipe_draft[:photo_alternatives].to_json %>"
+    class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] overflow-hidden shadow-md"
+  >
+    <!-- Header Banner with Real Dish Photo -->
+    <div class="grid lg:grid-cols-12">
+      <div class="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[260px] bg-[#E8DFD1]/40 dark:bg-[#221C18] overflow-hidden">
+        <img
+          src="<%= recipe_draft[:image_url] %>"
+          alt="<%= recipe_draft[:name] %>"
+          data-sous-chef-preview-target="photo"
+          onerror="this.onerror=null;this.src='/images/recipes/default-dish.jpg';"
+          class="w-full h-full object-cover"
+        >
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/60 via-transparent to-transparent"></div>
+
+        <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#161210]/75 text-[#FBF8F3] backdrop-blur-sm">
+          <%= t('ai_sous_chef.preview_label') %>
+        </span>
+
+        <% if recipe_draft[:photo_alternatives].size > 1 %>
+          <button
+            type="button"
+            data-action="click->sous-chef-preview#swapPhoto"
+            class="absolute bottom-3 end-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFFDF9]/90 dark:bg-[#161210]/85 text-[#1F1916] dark:text-[#F7F3EC] hover:bg-[#C2410C] hover:text-white backdrop-blur-sm shadow-sm cursor-pointer transition-colors"
+          >
+            <span>↻</span>
+            <span><%= t('ai_sous_chef.swap_photo') %></span>
+            <span data-sous-chef-preview-target="photoCounter" class="font-mono text-[11px] opacity-80">1/<%= recipe_draft[:photo_alternatives].size %></span>
+          </button>
+        <% end %>
+      </div>
+
+      <div class="lg:col-span-7 p-6 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#C2410C]/15 text-[#C2410C] dark:bg-[#FB923C]/20 dark:text-[#FB923C]">
+              <%= t("cuisines.#{recipe_draft[:cuisine]}", default: recipe_draft[:cuisine]) %>
+            </span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E8DFD1]/80 dark:bg-[#221C18] text-[#5C4F46] dark:text-[#D6CCC2]">
+              <%= t("difficulties.#{recipe_draft[:difficulty]}", default: recipe_draft[:difficulty]) %>
+            </span>
+            <% if recipe_draft[:source] == 'ai' %>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/20 dark:text-[#84CC16]">
+                ✦ <%= t('ai_sous_chef.badge_ai') %>
+              </span>
+            <% else %>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/20 dark:text-[#84CC16]">
+                ⚙ <%= t('ai_sous_chef.badge_engine') %>
+              </span>
+            <% end %>
+          </div>
+
+          <h3 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC] leading-tight">
+            <%= recipe_draft[:name] %>
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#5C4F46] dark:text-[#C4B7AA]">
+            <%= recipe_draft[:description] %>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl bg-[#FFFDF9] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26] p-3.5 text-center">
+          <div>
+            <span class="block text-[10px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]"><%= t('recipes.prep_time') %></span>
+            <span class="font-mono tabular-nums text-sm font-bold text-[#1F1916] dark:text-[#F7F3EC]"><%= recipe_draft[:preparation_time] %> <%= t('hero.stats.minutes') %></span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]"><%= t('recipes.cook_time') %></span>
+            <span class="font-mono tabular-nums text-sm font-bold text-[#1F1916] dark:text-[#F7F3EC]"><%= recipe_draft[:cooking_time] %> <%= t('hero.stats.minutes') %></span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]"><%= t('recipes.servings') %></span>
+            <span class="font-mono tabular-nums text-sm font-bold text-[#C2410C] dark:text-[#FB923C]"><%= recipe_draft[:servings] %></span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]"><%= t('recipes.est_cost') %></span>
+            <span class="font-mono tabular-nums text-sm font-bold text-[#4D7C0F] dark:text-[#84CC16]">$<%= recipe_draft[:estimated_cost] %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ingredients & Steps Preview -->
+    <div class="grid md:grid-cols-12 gap-5 p-6 border-t border-[#E8DFD1] dark:border-[#362C26]">
+      <div class="md:col-span-5 rounded-2xl bg-[#FFFDF9] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26] p-4">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-[#C2410C] dark:text-[#FB923C] mb-3">
+          <%= t('recipes.ingredients_heading') %> (<%= recipe_draft[:ingredients].size %>)
+        </h4>
+        <ul class="divide-y divide-[#E8DFD1] dark:divide-[#362C26] text-xs">
+          <% recipe_draft[:ingredients].each do |ing| %>
+            <li class="py-2 flex items-center justify-between gap-2">
+              <span class="font-medium text-[#1F1916] dark:text-[#F7F3EC]"><%= ing[:name] %></span>
+              <span class="font-mono tabular-nums text-[#5C4F46] dark:text-[#C4B7AA] shrink-0">
+                <%= ing[:quantity] %> <%= ing[:measurement_unit] %> · <strong class="text-[#4D7C0F] dark:text-[#84CC16]">$<%= ing[:price] * ing[:quantity] %></strong>
+              </span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+
+      <div class="md:col-span-7 rounded-2xl bg-[#FFFDF9] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26] p-4">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-[#4D7C0F] dark:text-[#84CC16] mb-3">
+          <%= t('recipes.steps_heading') %>
+        </h4>
+        <ol class="space-y-2 text-xs leading-relaxed text-[#5C4F46] dark:text-[#C4B7AA] list-decimal ps-4">
+          <% recipe_draft[:step_list].each do |step| %>
+            <li><%= step %></li>
+          <% end %>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Approval & Persistence Bar -->
+    <div class="px-6 py-4 bg-[#FFFDF9] dark:bg-[#221C18] border-t border-[#E8DFD1] dark:border-[#362C26] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <%= form_with url: save_recipe_ai_sous_chef_path, method: :post,
+          data: { turbo_frame: '_top' },
+          class: "flex flex-col sm:flex-row sm:items-center gap-4 flex-1" do %>
+        <%= hidden_field_tag 'recipe[name]', recipe_draft[:name] %>
+        <%= hidden_field_tag 'recipe[description]', recipe_draft[:description] %>
+        <%= hidden_field_tag 'recipe[steps]', recipe_draft[:steps] %>
+        <%= hidden_field_tag 'recipe[cuisine]', recipe_draft[:cuisine] %>
+        <%= hidden_field_tag 'recipe[difficulty]', recipe_draft[:difficulty] %>
+        <%= hidden_field_tag 'recipe[preparation_time]', recipe_draft[:preparation_time] %>
+        <%= hidden_field_tag 'recipe[cooking_time]', recipe_draft[:cooking_time] %>
+        <%= hidden_field_tag 'recipe[servings]', recipe_draft[:servings] %>
+        <%= hidden_field_tag 'recipe[image_url]', recipe_draft[:image_url], data: { sous_chef_preview_target: 'photoInput' } %>
+
+        <% recipe_draft[:ingredients].each do |ing| %>
+          <%= hidden_field_tag 'recipe[ingredients][][name]', ing[:name] %>
+          <%= hidden_field_tag 'recipe[ingredients][][measurement_unit]', ing[:measurement_unit] %>
+          <%= hidden_field_tag 'recipe[ingredients][][price]', ing[:price] %>
+          <%= hidden_field_tag 'recipe[ingredients][][quantity]', ing[:quantity] %>
+        <% end %>
+
+        <label class="inline-flex items-center gap-2 text-xs font-medium text-[#1F1916] dark:text-[#F7F3EC] cursor-pointer">
+          <%= hidden_field_tag 'recipe[public]', '0' %>
+          <%= check_box_tag 'recipe[public]', '1', true, class: "w-4 h-4 rounded accent-[#4D7C0F]" %>
+          <span><%= t('ai_sous_chef.publish_public') %></span>
+        </label>
+
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm cursor-pointer transition-colors whitespace-nowrap"
+        >
+          <span>✓</span>
+          <span><%= user_signed_in? ? t('ai_sous_chef.approve_save_btn') : t('ai_sous_chef.demo_approve_save_btn') %></span>
+        </button>
+      <% end %>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <%= button_to t('ai_sous_chef.regenerate_btn'),
+            generate_recipe_ai_sous_chef_path,
+            method: :post,
+            params: { focus: original_prompt },
+            form: { class: 'inline', data: { turbo_frame: 'ai_sous_chef_result' } },
+            class: "px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] cursor-pointer transition-colors" %>
+
+        <button
+          type="button"
+          data-action="click->sous-chef-preview#discard"
+          class="px-4 py-2 rounded-full text-xs font-semibold text-[#5C4F46] dark:text-[#B8ACA0] hover:text-[#C2410C] cursor-pointer transition-colors"
+        >
+          <%= t('ai_sous_chef.discard_btn') %>
+        </button>
+      </div>
+    </div>
+  </div>
+<% end %>
