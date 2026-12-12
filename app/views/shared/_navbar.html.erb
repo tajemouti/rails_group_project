@@ -33,6 +33,14 @@
 
       <!-- Desktop Utilities -->
       <div class="hidden lg:flex items-center gap-2 shrink-0 whitespace-nowrap">
+        <%= form_with url: currency_path, method: :patch, local: true, class: 'inline-flex items-center' do %>
+          <%= select_tag :currency,
+              options_for_select(supported_currencies.map { |c| [c, c] }, current_currency),
+              aria: { label: t('nav.currency_label') },
+              onchange: 'this.form.requestSubmit()',
+              class: "rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#221C18] px-2.5 py-1.5 text-xs font-mono font-semibold text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] focus:outline-none focus:border-[#C2410C] cursor-pointer" %>
+        <% end %>
+
         <div class="inline-flex items-center rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#221C18] p-0.5 text-xs font-semibold">
           <%= button_to 'EN', locale_path(locale: 'en'), method: :post,
               form: { class: 'inline' },

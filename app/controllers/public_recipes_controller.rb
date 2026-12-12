@@ -9,7 +9,8 @@ class PublicRecipesController < ApplicationController
     @average_prep_time = base_scope.average(:preparation_time)&.round || 0
     @cuisines_count = base_scope.distinct.count(:cuisine)
     @available_cuisines = Recipe.available_cuisines
-    @featured_recipe = base_scope.includes(:user).with_summary_stats.recent.first
+    @featured_recipes = curated_featured_recipes(base_scope)
+    @featured_recipe = @featured_recipes.first
 
     all_matching = filtered_public_recipes(base_scope).to_a
     @pantry_matches = user_signed_in? ? PantryMatcherService.new(current_user).match_all(all_matching) : {}
@@ -22,6 +23,12 @@ class PublicRecipesController < ApplicationController
 
   def sort_by_pantry_readiness!(list)
     list.sort_by! { |r| -(@pantry_matches[r.id]&.readiness_percent || 0) }
+  end
+
+  def curated_featured_recipes(base_scope)
+    candidates = base_scope.includes(:user).with_summary_stats.recent.limit(30).to_a
+    diverse = candidates.uniq(&:cuisine).first(8)
+    (diverse | candidates).first(8)
   end
 
   def paginate_recipes(all_matching)

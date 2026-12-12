@@ -22,7 +22,7 @@
             </span>
 
             <span class="font-mono tabular-nums text-xs text-[#4D7C0F] dark:text-[#84CC16]">
-              $<%= rf.line_total %>
+              <%= format_currency_amount(rf.line_total) %>
             </span>
 
             <% if can?(:update, recipe) %>

@@ -73,9 +73,11 @@
   </nav>
 
   <!-- Zone 3: Bottom Utility Footer -->
-  <div class="shrink-0 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-5 space-y-4">
+  <div class="shrink-0 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-4 space-y-3">
     <button
       type="button"
+      hidden
+      style="display: none;"
       data-pwa-install-target="installBtn"
       data-action="click->pwa-install#install"
       data-installed-label="<%= t('footer.installed') %>"
@@ -84,34 +86,45 @@
       <span>⬇</span>
       <span><%= t('footer.install_app') %></span>
     </button>
+
     <div class="flex items-center justify-between gap-2">
       <div class="inline-flex items-center rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-0.5 text-xs font-semibold">
         <%= button_to 'EN', locale_path(locale: 'en'), method: :post,
             form: { class: 'inline' },
-            class: "px-2.5 py-1 rounded-full cursor-pointer transition-colors #{I18n.locale == :en ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA]'}" %>
+            class: "px-2 py-1 rounded-full cursor-pointer transition-colors #{I18n.locale == :en ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA]'}" %>
         <%= button_to 'FR', locale_path(locale: 'fr'), method: :post,
             form: { class: 'inline' },
-            class: "px-2.5 py-1 rounded-full cursor-pointer transition-colors #{I18n.locale == :fr ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA]'}" %>
+            class: "px-2 py-1 rounded-full cursor-pointer transition-colors #{I18n.locale == :fr ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA]'}" %>
         <%= button_to 'عربي', locale_path(locale: 'ar'), method: :post,
             form: { class: 'inline' },
-            class: "px-2.5 py-1 rounded-full cursor-pointer transition-colors #{I18n.locale == :ar ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA]'}" %>
+            class: "px-2 py-1 rounded-full cursor-pointer transition-colors #{I18n.locale == :ar ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA]'}" %>
       </div>
 
-      <button
-        type="button"
-        data-action="click->theme#toggle"
-        aria-label="<%= t('nav.theme_toggle') %>"
-        title="<%= t('nav.theme_toggle') %>"
-        class="p-2.5 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#5C4F46] dark:text-[#FB923C] hover:border-[#C2410C] cursor-pointer transition-colors"
-      >
-        <svg data-theme-target="sunIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-        <svg data-theme-target="moonIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
+      <div class="flex items-center gap-1.5">
+        <%= form_with url: currency_path, method: :patch, local: true, class: 'inline-flex items-center' do %>
+          <%= select_tag :currency,
+              options_for_select(supported_currencies.map { |c| [c, c] }, current_currency),
+              aria: { label: t('nav.currency_label') },
+              onchange: 'this.form.requestSubmit()',
+              class: "rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-2 py-1.5 text-[11px] font-mono font-semibold text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C] cursor-pointer" %>
+        <% end %>
+
+        <button
+          type="button"
+          data-action="click->theme#toggle"
+          aria-label="<%= t('nav.theme_toggle') %>"
+          title="<%= t('nav.theme_toggle') %>"
+          class="p-2 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#5C4F46] dark:text-[#FB923C] hover:border-[#C2410C] cursor-pointer transition-colors"
+        >
+          <svg data-theme-target="sunIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg data-theme-target="moonIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <% if user_signed_in? %>
@@ -127,11 +140,32 @@
     <% else %>
       <div class="grid grid-cols-2 gap-2.5">
         <%= link_to t('nav.sign_in'), new_user_session_path,
-            class: "text-center px-3 py-2.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] transition-colors" %>
+            class: "text-center px-3 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] transition-colors" %>
         <%= button_to t('nav.try_demo'), demo_session_path, method: :post,
             form: { class: 'w-full', data: { action: 'submit->loader#triggerImmediate' } },
-            class: "w-full px-3 py-2.5 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors" %>
+            class: "w-full px-3 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors" %>
       </div>
     <% end %>
+
+    <!-- Mobile Footer Credits & Links (moved from hidden mobile <footer>) -->
+    <div class="pt-2.5 border-t border-[#E8DFD1] dark:border-[#362C26] flex items-center justify-between gap-2 text-[11px] text-[#5C4F46] dark:text-[#B8ACA0]">
+      <a href="https://ajrass.vercel.app" target="_blank" rel="noopener noreferrer"
+         class="truncate font-medium hover:text-[#C2410C] dark:hover:text-[#FB923C] transition-colors">
+        <%= t('footer.credit') %>
+      </a>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="https://ajrass.vercel.app" target="_blank" rel="noopener noreferrer"
+           class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C] transition-colors">
+          <%= t('footer.portfolio') %>
+        </a>
+        <a href="https://github.com/tajemouti" target="_blank" rel="noopener noreferrer"
+           aria-label="GitHub" title="GitHub"
+           class="inline-flex items-center justify-center p-1.5 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
   </div>
 </aside>

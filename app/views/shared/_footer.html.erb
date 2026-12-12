@@ -1,4 +1,4 @@
-<footer class="mt-16 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512]">
+<footer class="hidden lg:block mt-16 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#5C4F46] dark:text-[#B8ACA0]">
     <div class="flex items-center gap-3">
       <img src="/favicon.svg" alt="" class="w-7 h-7 rounded-lg">
@@ -17,6 +17,8 @@
     <div class="flex flex-wrap items-center gap-3">
       <button
         type="button"
+        hidden
+        style="display: none;"
         data-pwa-install-target="installBtn"
         data-action="click->pwa-install#install"
         data-installed-label="<%= t('footer.installed') %>"

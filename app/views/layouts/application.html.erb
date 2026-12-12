@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<%= t('app.description') %>">
     <meta name="theme-color" content="#C2410C">
+    <meta name="app-currency" content="<%= current_currency_config.to_json %>">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -19,6 +20,7 @@
 
     <script>
       (function() {
+        window.__appCurrency = <%= raw current_currency_config.to_json %>;
         try {
           if (localStorage.getItem("recipe-atelier-theme") === "dark") {
             document.documentElement.classList.add("dark");
@@ -73,6 +75,14 @@
       class="hidden bg-[#1F1916] text-[#FBF8F3] text-xs font-medium px-4 py-2.5 text-center border-b border-[#362C26]"
     >
       📲 <%= t('pwa.ios_install_hint') %>
+    </div>
+    <div
+      data-pwa-install-target="wakingBanner"
+      hidden
+      style="display: none;"
+      class="hidden bg-[#C2410C] text-white text-xs font-semibold px-4 py-2 text-center"
+    >
+      ⏳ <%= t('pwa.waking_banner') %>
     </div>
 
     <%= render 'shared/navbar' %>

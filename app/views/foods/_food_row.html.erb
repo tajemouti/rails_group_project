@@ -19,7 +19,7 @@
     <%= food.localized_measurement_unit %>
   </td>
   <td class="px-5 py-3.5 text-sm font-mono tabular-nums font-medium text-[#1F1916] dark:text-[#F7F3EC]">
-    $<%= food.price %>
+    <%= format_currency_amount(food.price) %>
   </td>
   <td class="px-5 py-3.5">
     <%= form_with model: food, method: :patch, data: { action: 'submit->pwa-install#handlePantrySubmit' }, class: "inline-flex items-center gap-2" do |f| %>

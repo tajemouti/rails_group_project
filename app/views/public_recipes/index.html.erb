@@ -72,30 +72,83 @@
       </div>
     </div>
 
-    <!-- Featured Creation Card -->
-    <% if @featured_recipe.present? %>
-      <div class="lg:col-span-5">
-        <%= link_to recipe_path(@featured_recipe), class: "block group rounded-3xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] shadow-md hover:shadow-xl transition-all" do %>
-          <div class="relative aspect-[16/10] overflow-hidden">
-            <img src="<%= recipe_image_path(@featured_recipe) %>" alt="<%= @featured_recipe.localized_name %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/55 via-transparent to-transparent"></div>
-            <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#161210]/75 text-[#FBF8F3] backdrop-blur-sm">
-              <%= t('hero.featured_label') %>
-            </span>
-          </div>
-          <div class="p-5">
-            <div class="flex items-center justify-between gap-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0] mb-1.5">
-              <span class="font-semibold text-[#C2410C] dark:text-[#FB923C]"><%= @featured_recipe.localized_cuisine %></span>
-              <span class="font-mono tabular-nums"><%= @featured_recipe.total_time %> <%= t('hero.stats.minutes') %></span>
+    <!-- Featured Dishes Carousel -->
+    <% if @featured_recipes.any? %>
+      <div
+        class="lg:col-span-5"
+        data-controller="hero-carousel"
+        data-hero-carousel-interval-value="5500"
+        data-action="mouseenter->hero-carousel#pause mouseleave->hero-carousel#resume focusin->hero-carousel#pause focusout->hero-carousel#resume keydown->hero-carousel#onKeydown touchstart->hero-carousel#onTouchStart touchend->hero-carousel#onTouchEnd"
+        tabindex="0"
+      >
+        <div class="relative rounded-3xl overflow-hidden border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] shadow-md">
+          <% @featured_recipes.each_with_index do |dish, idx| %>
+            <div data-hero-carousel-target="slide" class="<%= idx.zero? ? '' : 'hidden' %>" aria-hidden="<%= !idx.zero? %>">
+              <%= link_to recipe_path(dish), class: "block group" do %>
+                <div class="relative w-full aspect-[16/10] overflow-hidden bg-[#E8DFD1]/40 dark:bg-[#161210]">
+                  <img
+                    src="<%= recipe_image_path(dish) %>"
+                    alt="<%= dish.localized_name %>"
+                    loading="<%= idx.zero? ? 'eager' : 'lazy' %>"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  >
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/60 via-transparent to-transparent"></div>
+                  <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#161210]/75 text-[#FBF8F3] backdrop-blur-sm">
+                    <%= t('hero.featured_label') %>
+                  </span>
+                </div>
+                <div class="p-5 pb-4">
+                  <div class="flex items-center justify-between gap-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0] mb-1.5">
+                    <span class="font-semibold text-[#C2410C] dark:text-[#FB923C]"><%= dish.localized_cuisine %></span>
+                    <span class="font-mono tabular-nums"><%= dish.total_time %> <%= t('hero.stats.minutes') %></span>
+                  </div>
+                  <h2 class="font-editorial text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC] group-hover:text-[#C2410C] dark:group-hover:text-[#FB923C] transition-colors truncate">
+                    <%= dish.localized_name %>
+                  </h2>
+                  <p class="mt-1.5 text-xs text-[#5C4F46] dark:text-[#B8ACA0] line-clamp-2 min-h-[2rem]">
+                    <%= dish.localized_description %>
+                  </p>
+                </div>
+              <% end %>
             </div>
-            <h2 class="font-editorial text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC] group-hover:text-[#C2410C] dark:group-hover:text-[#FB923C] transition-colors">
-              <%= @featured_recipe.localized_name %>
-            </h2>
-            <p class="mt-1.5 text-xs text-[#5C4F46] dark:text-[#B8ACA0] line-clamp-2">
-              <%= @featured_recipe.localized_description %>
-            </p>
-          </div>
-        <% end %>
+          <% end %>
+
+          <% if @featured_recipes.size > 1 %>
+            <div class="px-5 pb-4 pt-1 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5" role="tablist" aria-label="<%= t('hero.featured_label') %>">
+                <% @featured_recipes.each_with_index do |_, idx| %>
+                  <button
+                    type="button"
+                    data-hero-carousel-target="dot"
+                    data-action="click->hero-carousel#goTo"
+                    data-index="<%= idx %>"
+                    aria-label="<%= idx + 1 %>"
+                    class="h-1.5 rounded-full transition-all duration-300 cursor-pointer <%= idx.zero? ? 'w-5 bg-[#C2410C] dark:bg-[#FB923C]' : 'w-1.5 bg-[#5C4F46]/30 dark:bg-[#C4B7AA]/30' %>"
+                  ></button>
+                <% end %>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-action="click->hero-carousel#prev"
+                  aria-label="<%= t('hero.carousel_prev') %>"
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] hover:text-[#C2410C] cursor-pointer text-xs transition-colors"
+                >
+                  <span class="inline-block rtl:rotate-180">‹</span>
+                </button>
+                <button
+                  type="button"
+                  data-action="click->hero-carousel#next"
+                  aria-label="<%= t('hero.carousel_next') %>"
+                  class="w-7 h-7 rounded-full inline-flex items-center justify-center border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] hover:text-[#C2410C] cursor-pointer text-xs transition-colors"
+                >
+                  <span class="inline-block rtl:rotate-180">›</span>
+                </button>
+              </div>
+            </div>
+          <% end %>
+        </div>
       </div>
     <% end %>
   </div>

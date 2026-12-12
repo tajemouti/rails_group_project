@@ -14,6 +14,7 @@ en:
     sign_out: "Sign Out"
     try_demo: "Try Live Demo"
     theme_toggle: "Toggle dark or light theme"
+    currency_label: "Currency"
   hero:
     eyebrow: "Artisanal Culinary Journal"
     title: "Cook with clarity, waste nothing."
@@ -22,6 +23,8 @@ en:
     demo_cta: "Try Live Demo Account"
     demo_hint: "1-click access to Chef Ajrass's pantry & 7 curated recipes"
     featured_label: "Featured Creation"
+    carousel_prev: "Previous featured dish"
+    carousel_next: "Next featured dish"
     stats:
       recipes: "Public Recipes"
       avg_prep: "Avg. Prep Time"
@@ -279,3 +282,4 @@ en:
     synced_toast: "Synced offline changes!"
     ai_offline_note: "AI Sous-Chef requires an internet connection"
     ios_install_hint: "On iPhone/iPad: tap Share (⎋) then 'Add to Home Screen' to install Recipe Atelier."
+    waking_banner: "Waking up live server — showing saved view while reconnecting…"

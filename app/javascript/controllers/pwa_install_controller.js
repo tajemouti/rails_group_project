@@ -2,17 +2,32 @@ import { Controller } from "@hotwired/stimulus"
 
 const SYNC_QUEUE_KEY = "recipe_atelier_sync_queue"
 const INSTALLED_KEY = "recipe_atelier_pwa_installed"
-const OFFLINE_CACHE = "recipe-atelier-offline-v2"
+const OFFLINE_CACHE = "recipe-atelier-offline-v3"
 
 export default class extends Controller {
-  static targets = ["installBtn", "offlineBanner", "pendingBadge", "syncToast", "iosToast", "offlineBtn"]
+  static targets = ["installBtn", "offlineBanner", "pendingBadge", "syncToast", "iosToast", "wakingBanner", "offlineBtn"]
 
   connect() {
+    this.relatedAppsInstalled = false
+    this.wakingPollTimer = null
+
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/service-worker.js").catch(() => {})
+      this.onSwMessage = (event) => {
+        if (event.data?.type === "SW_RENDER_WAKING") {
+          this.handleRenderWaking()
+        }
+      }
+      navigator.serviceWorker.addEventListener("message", this.onSwMessage)
     }
 
-    this.standaloneQuery = window.matchMedia("(display-mode: standalone)")
+    this.displayModeQueries = [
+      "(display-mode: standalone)",
+      "(display-mode: minimal-ui)",
+      "(display-mode: fullscreen)",
+      "(display-mode: window-controls-overlay)"
+    ].map((q) => window.matchMedia(q))
+
     this.onInstallChange = () => this.syncInstallVisibility()
     this.onOnline = () => {
       this.syncConnectionState()
@@ -26,39 +41,60 @@ export default class extends Controller {
 
     window.addEventListener("pwa:installable", this.onInstallChange)
     window.addEventListener("pwa:installed", this.onInstallChange)
-    if (this.standaloneQuery.addEventListener) {
-      this.standaloneQuery.addEventListener("change", this.onInstallChange)
-    }
+    this.displayModeQueries.forEach((mq) => {
+      if (mq.addEventListener) mq.addEventListener("change", this.onInstallChange)
+    })
     window.addEventListener("online", this.onOnline)
     window.addEventListener("offline", this.onOffline)
     document.addEventListener("turbo:load", this.onTurboLoad)
 
+    this.checkInstalledRelatedApps()
     this.syncConnectionState()
     this.syncInstallVisibility()
     if (navigator.onLine) this.replaySyncQueue()
   }
 
   disconnect() {
+    if ("serviceWorker" in navigator && this.onSwMessage) {
+      navigator.serviceWorker.removeEventListener("message", this.onSwMessage)
+    }
+    if (this.wakingPollTimer) window.clearTimeout(this.wakingPollTimer)
     window.removeEventListener("pwa:installable", this.onInstallChange)
     window.removeEventListener("pwa:installed", this.onInstallChange)
-    if (this.standaloneQuery?.removeEventListener) {
-      this.standaloneQuery.removeEventListener("change", this.onInstallChange)
-    }
+    this.displayModeQueries?.forEach((mq) => {
+      if (mq.removeEventListener) mq.removeEventListener("change", this.onInstallChange)
+    })
     window.removeEventListener("online", this.onOnline)
     window.removeEventListener("offline", this.onOffline)
     document.removeEventListener("turbo:load", this.onTurboLoad)
   }
 
+  async checkInstalledRelatedApps() {
+    if (typeof navigator.getInstalledRelatedApps !== "function") return
+    try {
+      const apps = await navigator.getInstalledRelatedApps()
+      if (Array.isArray(apps) && apps.length > 0) {
+        this.relatedAppsInstalled = true
+        this.syncInstallVisibility()
+      }
+    } catch (_) {}
+  }
+
   isStandaloneOrInstalled() {
-    const standalone =
+    const inAppMode =
       window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: minimal-ui)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
       window.matchMedia("(display-mode: window-controls-overlay)").matches ||
-      window.navigator.standalone === true
+      window.navigator.standalone === true ||
+      (document.referrer || "").startsWith("android-app://")
+
     let flag = false
     try {
       flag = localStorage.getItem(INSTALLED_KEY) === "1"
     } catch (_) {}
-    return standalone || flag
+
+    return inAppMode || flag || this.relatedAppsInstalled
   }
 
   isIosSafari() {
@@ -66,13 +102,31 @@ export default class extends Controller {
     return /iphone|ipad|ipod/i.test(ua) && /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua)
   }
 
+  hideInstallButton(btn) {
+    btn.style.display = "none"
+    btn.hidden = true
+    btn.classList.add("hidden")
+  }
+
+  showInstallButton(btn) {
+    btn.style.display = ""
+    btn.hidden = false
+    btn.classList.remove("hidden")
+  }
+
   syncInstallVisibility() {
     if (this.isStandaloneOrInstalled()) {
-      this.installBtnTargets.forEach((btn) => btn.classList.add("hidden"))
+      this.installBtnTargets.forEach((btn) => this.hideInstallButton(btn))
       return
     }
     const canInstall = Boolean(window.__pwaDeferredPrompt) || this.isIosSafari()
-    this.installBtnTargets.forEach((btn) => btn.classList.toggle("hidden", !canInstall))
+    this.installBtnTargets.forEach((btn) => {
+      if (canInstall) {
+        this.showInstallButton(btn)
+      } else {
+        this.hideInstallButton(btn)
+      }
+    })
   }
 
   async install(event) {
@@ -99,6 +153,44 @@ export default class extends Controller {
       try { localStorage.setItem(INSTALLED_KEY, "1") } catch (_) {}
     }
     this.syncInstallVisibility()
+  }
+
+  handleRenderWaking() {
+    if (this.wakingPollTimer) return
+    if (this.hasWakingBannerTarget) {
+      this.wakingBannerTarget.style.display = ""
+      this.wakingBannerTarget.hidden = false
+      this.wakingBannerTarget.classList.remove("hidden")
+    }
+
+    let attempts = 0
+    const poll = async () => {
+      attempts += 1
+      try {
+        const res = await fetch("/health", { cache: "no-store" })
+        if (res.ok) {
+          const data = await res.json()
+          if (data?.status === "ok") {
+            this.wakingPollTimer = null
+            window.location.reload()
+            return
+          }
+        }
+      } catch (_) {}
+
+      if (attempts < 30) {
+        this.wakingPollTimer = window.setTimeout(poll, 2000)
+      } else {
+        this.wakingPollTimer = null
+        if (this.hasWakingBannerTarget) {
+          this.wakingBannerTarget.style.display = "none"
+          this.wakingBannerTarget.hidden = true
+          this.wakingBannerTarget.classList.add("hidden")
+        }
+      }
+    }
+
+    this.wakingPollTimer = window.setTimeout(poll, 2000)
   }
 
   async saveOffline(event) {

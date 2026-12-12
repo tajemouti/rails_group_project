@@ -13,7 +13,10 @@ RSpec.describe 'PWA Manifest & Offline Assets', type: :request do
     expect(manifest['icons'].size).to be >= 2
 
     expect(File.exist?(sw_path)).to be(true)
-    expect(File.read(sw_path)).to include('recipe-atelier-offline-v2')
+    sw_body = File.read(sw_path)
+    expect(sw_body).to include('recipe-atelier-offline-v3')
+    expect(sw_body).to include('COLD_START_TIMEOUT_MS')
+    expect(sw_body).to include('SW_RENDER_WAKING')
     expect(File.exist?(offline_path)).to be(true)
     expect(File.size(Rails.root.join('public/icons/icon-192.png'))).to be > 100
     expect(File.size(Rails.root.join('public/icons/icon-512.png'))).to be > 100

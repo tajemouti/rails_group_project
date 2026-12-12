@@ -14,6 +14,7 @@ fr:
     sign_out: "Déconnexion"
     try_demo: "Démo en 1 clic"
     theme_toggle: "Changer de thème clair ou sombre"
+    currency_label: "Devise"
   hero:
     eyebrow: "Journal Culinaire Artisanal"
     title: "Cuisinez avec clarté, sans gaspillage."
@@ -22,6 +23,8 @@ fr:
     demo_cta: "Essayer le Compte Démo"
     demo_hint: "Accès en 1 clic au garde-manger du Chef Ajrass et à 7 recettes"
     featured_label: "Création à la Une"
+    carousel_prev: "Plat précédent"
+    carousel_next: "Plat suivant"
     stats:
       recipes: "Recettes Publiques"
       avg_prep: "Prép. Moyenne"
@@ -279,3 +282,4 @@ fr:
     synced_toast: "Modifications hors-ligne synchronisées !"
     ai_offline_note: "Le Sous-Chef IA nécessite une connexion internet"
     ios_install_hint: "Sur iPhone/iPad : appuyez sur Partager puis « Sur l'écran d'accueil » pour installer Recipe Atelier."
+    waking_banner: "Réveil du serveur en cours — affichage de la vue enregistrée…"

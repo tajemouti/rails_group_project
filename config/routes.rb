@@ -9,6 +9,7 @@ Rails.application.routes.draw do
 
   post 'demo_session', to: 'demo_sessions#create', as: :demo_session
   post 'locale', to: 'locales#update', as: :locale
+  match 'currency', to: 'currencies#update', via: %i[post patch], as: :currency
 
   resources :public_recipes, only: [:index]
   resources :foods, only: %i[index new create update destroy] do
