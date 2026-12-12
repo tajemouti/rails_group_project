@@ -25,7 +25,8 @@ RSpec.describe 'Live Pantry Stats & AI Sous-Chef Placement', type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('id="ai_sous_chef_result"')
     expect(response.body).to include('ethereal-stage')
-    expect(response.body).to include('data-controller="mobile-drawer"')
+    expect(response.body).to include('mobile-drawer')
+    expect(response.body).to include('h-[100dvh]')
 
     get recipes_path
     expect(response).to have_http_status(:ok)

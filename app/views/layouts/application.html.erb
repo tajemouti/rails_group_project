@@ -33,10 +33,11 @@
 
   <body
     class="min-h-screen flex flex-col bg-[#FBF8F3] text-[#1F1916] dark:bg-[#161210] dark:text-[#F7F3EC] transition-colors duration-200"
-    data-controller="loader theme pwa-install"
+    data-controller="loader theme pwa-install mobile-drawer"
   >
     <%= render 'shared/loader' %>
     <%= render 'shared/navbar' %>
+    <%= render 'shared/mobile_drawer' %>
 
     <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <%= render 'shared/flash' %>
