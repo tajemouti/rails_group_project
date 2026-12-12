@@ -7,6 +7,8 @@ class AiSousChefController < ApplicationController
     return generate_recipe if recipe_generation_intent?
 
     recipe = find_accessible_recipe(params[:recipe_id])
+    return render_empty_prompt_error if empty_unfocused_request?(recipe)
+
     @guidance = AiSousChefService.new(
       user: current_user,
       recipe: recipe,
@@ -17,8 +19,26 @@ class AiSousChefController < ApplicationController
     render_sous_chef_frame('ai_sous_chef/result', { guidance: @guidance }, @guidance)
   end
 
+  def chat
+    message = params[:message].to_s.strip
+    return render json: { error: t('ai_sous_chef.empty_prompt_error') }, status: :unprocessable_entity if message.blank?
+
+    recipe = find_accessible_recipe(params[:recipe_id])
+    result = AiSousChefChatService.new(
+      message: message,
+      history: parse_history(params[:history]),
+      user: current_user,
+      recipe: recipe,
+      locale: I18n.locale
+    ).call
+
+    render json: result, status: :ok
+  end
+
   def generate_recipe
-    prompt = params[:focus].presence || params[:prompt].to_s
+    prompt = params[:focus].presence || params[:prompt].to_s.strip
+    return render_empty_prompt_error if prompt.blank?
+
     variation = params[:variation].to_i
     @recipe_draft = AiRecipeGeneratorService.new(
       prompt: prompt,
@@ -58,6 +78,33 @@ class AiSousChefController < ApplicationController
 
   def recipe_generation_intent?
     params[:mode] == 'recipe' || params[:focus].to_s.match?(RECIPE_INTENT_REGEX)
+  end
+
+  def parse_history(raw)
+    return raw if raw.is_a?(Array)
+    return [] if raw.blank?
+
+    JSON.parse(raw.to_s)
+  rescue JSON::ParserError
+    []
+  end
+
+  def empty_unfocused_request?(recipe)
+    params[:focus].to_s.strip.blank? && recipe.blank? && params[:allow_empty] != '1'
+  end
+
+  def render_empty_prompt_error
+    msg = t('ai_sous_chef.empty_prompt_error')
+    error_html = %(<turbo-frame id="ai_sous_chef_result"><p class="text-xs font-semibold text-[#C2410C]">) \
+                 "#{ERB::Util.html_escape(msg)}</p></turbo-frame>"
+    respond_to do |format|
+      format.json { render json: { error: msg }, status: :unprocessable_entity }
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace('ai_sous_chef_result', html: error_html),
+               status: :unprocessable_entity
+      end
+      format.html { render plain: msg, status: :unprocessable_entity }
+    end
   end
 
   def render_sous_chef_frame(partial_path, locals, json_payload)

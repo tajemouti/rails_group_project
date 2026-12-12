@@ -84,6 +84,17 @@
                 </div>
                 <%= link_to entry.recipe.localized_name, recipe_path(entry.recipe),
                     class: "block text-xs font-semibold leading-snug text-[#1F1916] dark:text-[#F7F3EC] hover:text-[#C2410C] line-clamp-2" %>
+                <%= form_with model: entry, url: entry_meal_plan_path(entry), method: :patch, class: "flex items-center justify-between gap-1.5 pt-1" do |mf| %>
+                  <label class="inline-flex items-center gap-1 text-[10px] font-mono text-[#5C4F46] dark:text-[#B8ACA0]">
+                    <span>×</span>
+                    <%= mf.number_field :servings_multiplier, value: entry.servings_multiplier, step: 0.5, min: 0.5, max: 6.0,
+                        onchange: "this.form.requestSubmit()",
+                        class: "w-12 rounded-md border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-1 py-0.5 text-[11px] font-mono tabular-nums" %>
+                  </label>
+                  <span class="text-[10px] font-mono tabular-nums font-semibold text-[#4D7C0F] dark:text-[#84CC16]">
+                    <%= format_currency_amount((entry.recipe.total_price * entry.servings_multiplier.to_f).round) %>
+                  </span>
+                <% end %>
               </div>
             <% end %>
           </div>

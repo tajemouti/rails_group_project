@@ -1,19 +1,35 @@
 <section
   id="ai_sous_chef_panel"
-  data-controller="sous-chef-preview sous-chef-avatar"
+  data-controller="sous-chef-preview sous-chef-avatar sous-chef-chat"
   data-action="pointermove->sous-chef-avatar#tilt pointerleave->sous-chef-avatar#resetTilt"
-  class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm overflow-hidden"
+  data-sous-chef-chat-chat-url-value="<%= chat_ai_sous_chef_path %>"
+  data-sous-chef-chat-generate-url-value="<%= generate_recipe_ai_sous_chef_path %>"
+  data-sous-chef-chat-recipe-id-value="<%= recipe&.id %>"
+  data-sous-chef-chat-greeting-value="<%= t('ai_sous_chef.chat_greeting') %>"
+  data-sous-chef-chat-chef-label-value="<%= t('ai_sous_chef.title') %>"
+  data-sous-chef-chat-empty-error-value="<%= t('ai_sous_chef.empty_prompt_error') %>"
+  class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5 sm:p-7 shadow-sm overflow-hidden"
   data-no-print
 >
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-6">
+  <!-- Studio Header with Interactive 3D Ethereal Chef Avatar -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E8DFD1] dark:border-[#362C26]">
     <div class="min-w-0 flex-1">
-      <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#4D7C0F] dark:text-[#84CC16]">
-        ✦ <%= t('ai_sous_chef.title') %>
-      </span>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#4D7C0F] dark:text-[#84CC16]">
+          ✦ <%= t('ai_sous_chef.title') %>
+        </span>
+        <button
+          type="button"
+          data-action="click->sous-chef-chat#clearChat"
+          class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#5C4F46] dark:text-[#B8ACA0] hover:border-[#C2410C] hover:text-[#C2410C] cursor-pointer transition-colors"
+        >
+          ↺ <%= t('ai_sous_chef.clear_chat') %>
+        </button>
+      </div>
       <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mt-1">
         <%= t('ai_sous_chef.subtitle') %>
       </h2>
-      <p class="mt-1.5 text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
+      <p class="mt-1 text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
         <%= t('ai_sous_chef.recipe_hint') %>
       </p>
     </div>
@@ -21,37 +37,102 @@
     <%= render 'ai_sous_chef/ethereal_avatar' %>
   </div>
 
-  <%= form_with url: ai_sous_chef_path, method: :post,
-      data: { turbo_frame: 'ai_sous_chef_result', action: 'submit->sous-chef-preview#showLoading' },
-      class: "flex flex-col lg:flex-row gap-3 mb-5" do |f| %>
-    <%= hidden_field_tag :recipe_id, recipe&.id %>
-    <%= f.text_field :focus,
-        placeholder: t('ai_sous_chef.focus_placeholder'),
-        class: "flex-1 min-w-0 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-3 text-sm text-[#1F1916] dark:text-[#F7F3EC] placeholder:text-[#5C4F46]/70 focus:outline-none focus:border-[#C2410C]" %>
-    <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
-      <%= f.submit t('ai_sous_chef.ask_btn'),
-          data: { ai_requires_online: true },
-          class: "px-5 py-3 rounded-2xl text-sm font-semibold border border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] dark:border-[#FB923C] hover:bg-[#C2410C]/10 cursor-pointer transition-colors whitespace-nowrap" %>
+  <!-- Smart Quick-Suggestion Chips -->
+  <div class="flex flex-wrap items-center gap-2 py-3.5">
+    <% %w[s1 s2 s3 s4].each do |key| %>
+      <button
+        type="button"
+        data-action="click->sous-chef-chat#useSuggestion"
+        data-prompt="<%= t("ai_sous_chef.suggestions.#{key}") %>"
+        class="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#5C4F46] dark:text-[#D6CCC2] hover:border-[#C2410C] hover:text-[#C2410C] dark:hover:text-[#FB923C] cursor-pointer transition-colors"
+      >
+        <%= t("ai_sous_chef.suggestions.#{key}") %>
+      </button>
+    <% end %>
+  </div>
+
+  <!-- Scrollable Multi-Turn Conversation Thread -->
+  <div
+    data-sous-chef-chat-target="messages"
+    class="rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-4 max-h-[380px] overflow-y-auto space-y-3 mb-4"
+  >
+    <div class="flex items-start gap-2.5">
+      <img src="/favicon.svg?v=2" alt="" class="w-7 h-7 rounded-full shrink-0 mt-0.5 shadow-sm">
+      <div class="max-w-[88%] rounded-2xl rounded-es-sm border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-4 py-3 text-sm leading-relaxed text-[#1F1916] dark:text-[#F7F3EC] shadow-sm">
+        <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#4D7C0F] dark:text-[#84CC16] mb-1">
+          <%= t('ai_sous_chef.title') %>
+        </span>
+        <p><%= t('ai_sous_chef.chat_greeting') %></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated 3-Dot Typing Indicator -->
+  <div data-sous-chef-chat-target="typing" class="hidden mb-3 flex items-center gap-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
+    <img src="/favicon.svg?v=2" alt="" class="w-5 h-5 rounded-full">
+    <span><%= t('ai_sous_chef.thinking') %></span>
+    <span class="inline-flex gap-1">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#C2410C] animate-bounce"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-[#C2410C] animate-bounce [animation-delay:120ms]"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-[#C2410C] animate-bounce [animation-delay:240ms]"></span>
+    </span>
+  </div>
+
+  <!-- Inline Validation / Error Banner -->
+  <p data-sous-chef-chat-target="errorBox" class="hidden mb-3 text-xs font-semibold text-[#C2410C] dark:text-[#FB923C]"></p>
+
+  <!-- Dual Action Bar: Conversational Send + Explicit Generate Full Recipe -->
+  <form data-action="submit->sous-chef-chat#sendMessage" class="flex flex-col lg:flex-row gap-2.5 mb-4">
+    <input
+      type="text"
+      data-sous-chef-chat-target="input"
+      data-action="input->sous-chef-chat#syncButtons keydown->sous-chef-chat#handleKeydown"
+      placeholder="<%= t('ai_sous_chef.focus_placeholder') %>"
+      class="flex-1 min-w-0 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-3 text-sm text-[#1F1916] dark:text-[#F7F3EC] placeholder:text-[#5C4F46]/70 focus:outline-none focus:border-[#C2410C]"
+    >
+    <div class="flex flex-col sm:flex-row gap-2 shrink-0">
       <button
         type="submit"
+        disabled
+        data-sous-chef-chat-target="sendBtn"
         data-ai-requires-online="true"
-        formaction="<%= generate_recipe_ai_sous_chef_path %>"
-        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors whitespace-nowrap"
+        class="px-5 py-3 rounded-2xl text-sm font-semibold border border-[#C2410C] text-[#C2410C] dark:text-[#FB923C] dark:border-[#FB923C] hover:bg-[#C2410C]/10 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors whitespace-nowrap"
+      >
+        <%= t('ai_sous_chef.send_btn') %>
+      </button>
+      <button
+        type="button"
+        disabled
+        data-sous-chef-chat-target="generateBtn"
+        data-action="click->sous-chef-chat#triggerGenerateRecipe"
+        data-ai-requires-online="true"
+        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors whitespace-nowrap"
       >
         <span>✦</span>
-        <span><%= t('ai_sous_chef.generate_recipe_btn') %></span>
+        <span>+ <%= t('ai_sous_chef.generate_recipe_btn') %></span>
       </button>
     </div>
+  </form>
+
+  <!-- Hidden Turbo Form for Full Trilingual Recipe Generation -->
+  <%= form_with url: generate_recipe_ai_sous_chef_path, method: :post,
+      data: {
+        turbo_frame: 'ai_sous_chef_result',
+        sous_chef_chat_target: 'recipeForm',
+        action: 'submit->sous-chef-preview#showLoading'
+      },
+      class: 'hidden' do %>
+    <%= hidden_field_tag :focus, '', data: { sous_chef_chat_target: 'recipeInput' } %>
   <% end %>
 
-  <p data-ai-offline-note class="hidden mb-4 text-xs font-medium text-[#C2410C] dark:text-[#FB923C]">
+  <p data-ai-offline-note class="hidden mb-3 text-xs font-medium text-[#C2410C] dark:text-[#FB923C]">
     ⚡ <%= t('pwa.ai_offline_note') %>
   </p>
 
-  <!-- Inline Spiral Loading State -->
+  <!-- Inline Spiral Loading State for Full Recipe Generation -->
   <div
     data-sous-chef-preview-target="loading"
-    class="hidden mb-5 flex items-center gap-3 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-3 text-sm text-[#5C4F46] dark:text-[#D6CCC2]"
+    class="hidden mb-4 flex items-center gap-3 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-3 text-sm text-[#5C4F46] dark:text-[#D6CCC2]"
   >
     <svg class="w-5 h-5 animate-spin text-[#C2410C] dark:text-[#FB923C] shrink-0" viewBox="0 0 24 24" fill="none">
       <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.5"/>

@@ -21,7 +21,12 @@
               <span class="text-xs font-normal text-[#5C4F46] dark:text-[#B8ACA0]"><%= rf.food.localized_measurement_unit %></span>
             </span>
 
-            <span class="font-mono tabular-nums text-xs text-[#4D7C0F] dark:text-[#84CC16]">
+            <span
+              data-recipe-scaler-target="linePrice"
+              data-base-price-mad="<%= rf.line_total %>"
+              data-main-ingredient="true"
+              class="font-mono tabular-nums text-xs text-[#4D7C0F] dark:text-[#84CC16]"
+            >
               <%= format_currency_amount(rf.line_total) %>
             </span>
 

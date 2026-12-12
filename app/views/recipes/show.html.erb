@@ -3,9 +3,22 @@
 <div
   data-controller="recipe-scaler cook-mode"
   data-recipe-scaler-base-servings-value="<%= @recipe.servings %>"
+  data-recipe-scaler-base-prep-value="<%= @recipe.preparation_time %>"
+  data-recipe-scaler-base-cook-value="<%= @recipe.cooking_time %>"
+  data-recipe-scaler-currency-code-value="<%= current_currency_config[:code] %>"
+  data-recipe-scaler-currency-symbol-value="<%= current_currency_config[:symbol] %>"
+  data-recipe-scaler-currency-rate-value="<%= current_currency_config[:rate] %>"
+  data-recipe-scaler-currency-suffix-value="<%= current_currency_config[:suffix] %>"
+  data-recipe-scaler-minutes-label-value="<%= t('hero.stats.minutes') %>"
   data-cook-mode-steps-value="<%= @recipe.step_list.to_json %>"
   data-cook-mode-step-template-value="<%= t('cook_mode.step_progress') %>"
   data-cook-mode-start-timer-label-value="<%= t('cook_mode.start_timer') %>"
+  data-cook-mode-locale-value="<%= I18n.locale %>"
+  data-cook-mode-timer-done-speech-value="<%= t('cook_mode.timer_done_speech') %>"
+  data-cook-mode-read-label-value="<%= t('cook_mode.read_step') %>"
+  data-cook-mode-pause-read-label-value="<%= t('cook_mode.pause_reading') %>"
+  data-cook-mode-reading-status-template-value="<%= t('cook_mode.reading_status') %>"
+  data-cook-mode-repeating-status-template-value="<%= t('cook_mode.repeating_in') %>"
   class="space-y-8"
 >
   <%= render 'recipes/cook_mode_overlay', recipe: @recipe, recipe_foods: @recipe_foods %>
@@ -53,19 +66,19 @@
           <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] border border-[#E8DFD1] dark:border-[#362C26] p-4">
             <div>
               <span class="text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82] block"><%= t('recipes.prep_time') %></span>
-              <span class="font-mono tabular-nums text-lg font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= @recipe.preparation_time %> min</span>
+              <span data-recipe-scaler-target="prepTime" data-base-prep="<%= @recipe.preparation_time %>" class="inline-block font-mono tabular-nums text-lg font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= @recipe.preparation_time %> <%= t('hero.stats.minutes') %></span>
             </div>
             <div>
               <span class="text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82] block"><%= t('recipes.cook_time') %></span>
-              <span class="font-mono tabular-nums text-lg font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= @recipe.cooking_time %> min</span>
+              <span data-recipe-scaler-target="cookTime" data-base-cook="<%= @recipe.cooking_time %>" class="inline-block font-mono tabular-nums text-lg font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= @recipe.cooking_time %> <%= t('hero.stats.minutes') %></span>
             </div>
             <div>
               <span class="text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82] block"><%= t('recipes.total_time') %></span>
-              <span class="font-mono tabular-nums text-lg font-semibold text-[#C2410C] dark:text-[#FB923C]"><%= @recipe.total_time %> min</span>
+              <span data-recipe-scaler-target="totalTime" class="inline-block font-mono tabular-nums text-lg font-semibold text-[#C2410C] dark:text-[#FB923C]"><%= @recipe.total_time %> <%= t('hero.stats.minutes') %></span>
             </div>
             <div class="col-span-3 sm:col-span-1">
               <span class="text-[11px] uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82] block"><%= t('recipes.est_cost') %></span>
-              <span class="font-mono tabular-nums text-lg font-semibold text-[#4D7C0F] dark:text-[#84CC16]"><%= format_currency_amount(@recipe.total_price) %></span>
+              <span data-recipe-scaler-target="totalCost" data-base-price-mad="<%= @recipe.total_price %>" class="inline-block font-mono tabular-nums text-lg font-semibold text-[#4D7C0F] dark:text-[#84CC16]"><%= format_currency_amount(@recipe.total_price) %></span>
             </div>
           </div>
 

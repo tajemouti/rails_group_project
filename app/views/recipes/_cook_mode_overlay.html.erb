@@ -4,13 +4,38 @@
   aria-hidden="true"
   role="dialog"
   aria-modal="true"
-  class="fixed inset-0 z-[110] h-[100dvh] w-full flex flex-col bg-[#FBF8F3] dark:bg-[#161210] text-[#1F1916] dark:text-[#F7F3EC]"
+  class="fixed inset-0 z-[110] h-[100dvh] w-full flex flex-col bg-[#FBF8F3] dark:bg-[#161210] text-[#1F1916] dark:text-[#F7F3EC] overflow-hidden"
 >
+  <!-- Ambient Culinary Vector Background Pattern (Ultra-Low Opacity for Crisp Text Contrast) -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.045] dark:opacity-[0.06] text-[#C2410C] dark:text-[#FB923C]">
+    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="cook-mode-culinary-pattern" width="220" height="220" patternUnits="userSpaceOnUse">
+          <!-- Chef Knife -->
+          <path d="M24 44 L76 22 C84 36 74 52 54 56 L26 52 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M12 50 L26 48" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Whisk -->
+          <path d="M150 22 L150 48 M142 52 C142 74 158 74 158 52 C158 46 142 46 142 52 Z M146 50 C146 72 154 72 154 50" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <!-- Skillet + Steam Swirls -->
+          <ellipse cx="70" cy="145" rx="34" ry="12" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M104 145 L134 140" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M56 125 C52 117 60 112 56 104 M72 122 C68 114 76 109 72 101 M88 125 C84 117 92 112 88 104" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Herb Sprig -->
+          <path d="M172 178 C176 154 188 134 202 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M180 156 C168 150 166 140 176 138 M188 144 C200 142 204 132 194 128 M174 168 C186 168 190 160 182 155" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Spice Mortar / Bowl -->
+          <path d="M18 192 C20 208 48 208 50 192 Z M38 192 L46 176" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#cook-mode-culinary-pattern)"/>
+    </svg>
+  </div>
+
   <!-- Top Bar -->
-  <div class="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-8 py-4 border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512]">
+  <div class="relative z-10 shrink-0 flex items-center justify-between gap-3 px-4 sm:px-8 py-4 border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9]/95 dark:bg-[#1A1512]/95 backdrop-blur-md">
     <div class="min-w-0">
       <p class="font-editorial text-lg sm:text-xl font-bold truncate"><%= recipe.localized_name %></p>
-      <div class="flex items-center gap-2 mt-0.5">
+      <div class="flex flex-wrap items-center gap-2 mt-0.5">
         <span data-cook-mode-target="stepCounter" class="font-mono text-xs font-semibold text-[#C2410C] dark:text-[#FB923C]"></span>
         <span data-cook-mode-target="wakeBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:text-[#84CC16]">
           ☀ <%= t('cook_mode.screen_awake') %>
@@ -38,16 +63,33 @@
   </div>
 
   <!-- Progress Bar -->
-  <div class="shrink-0 h-1.5 w-full bg-[#E8DFD1] dark:bg-[#221C18]">
+  <div class="relative z-10 shrink-0 h-1.5 w-full bg-[#E8DFD1] dark:bg-[#221C18]">
     <div data-cook-mode-target="progressBar" class="h-full bg-[#C2410C] dark:bg-[#FB923C] transition-all duration-300" style="width: 0%"></div>
   </div>
 
-  <!-- Floating Active Timers Bar -->
-  <div data-cook-mode-target="timersBar" class="hidden shrink-0 px-4 sm:px-8 py-3 flex flex-wrap items-center gap-2 border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9]/80 dark:bg-[#1A1512]/80"></div>
+  <!-- Enlarged Active Chef Timer Cards Dock -->
+  <div data-cook-mode-target="timersBar" class="relative z-10 hidden shrink-0 px-4 sm:px-8 py-4 flex flex-wrap items-center justify-center gap-3 border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9]/90 dark:bg-[#1A1512]/90 backdrop-blur-md"></div>
 
   <!-- Main Stage + Slide-Out Ingredients Drawer -->
-  <div class="relative flex-1 overflow-y-auto flex items-center justify-center p-6 sm:p-12">
-    <div class="max-w-3xl w-full space-y-6 text-center">
+  <div class="relative z-10 flex-1 overflow-y-auto flex items-center justify-center p-5 sm:p-10">
+    <div class="max-w-3xl w-full rounded-[2rem] border border-[#E8DFD1]/90 dark:border-[#362C26] bg-[#FFFDF9]/92 dark:bg-[#1A1512]/92 backdrop-blur-md shadow-xl p-6 sm:p-10 space-y-6 text-center">
+      <!-- Voice Narration Controls (Play/Pause 3x with 10s Interval) -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button
+          type="button"
+          data-cook-mode-target="readBtn"
+          data-action="click->cook-mode#toggleReadAloud"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-[#C2410C]/35 bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] hover:bg-[#C2410C] hover:text-white cursor-pointer transition-colors"
+        >
+          <span data-cook-mode-target="readIcon">▶</span>
+          <span data-cook-mode-target="readLabel"><%= t('cook_mode.read_step') %></span>
+        </button>
+        <span
+          data-cook-mode-target="readStatus"
+          class="hidden px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16]"
+        ></span>
+      </div>
+
       <p data-cook-mode-target="stepText" class="font-editorial text-2xl sm:text-4xl font-semibold leading-relaxed text-[#1F1916] dark:text-[#F7F3EC]"></p>
       <div data-cook-mode-target="timerChips" class="flex flex-wrap items-center justify-center gap-2.5"></div>
 
@@ -70,7 +112,7 @@
     <!-- Quick Slide-Out Scaled Ingredients Drawer -->
     <aside
       data-cook-mode-target="ingredientsDrawer"
-      class="hidden absolute inset-y-0 end-0 w-[84vw] max-w-xs border-s border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512] p-5 overflow-y-auto shadow-2xl"
+      class="hidden absolute inset-y-0 end-0 z-20 w-[84vw] max-w-xs border-s border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512] p-5 overflow-y-auto shadow-2xl"
     >
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-editorial text-lg font-bold"><%= t('recipes.ingredients_heading') %></h3>
@@ -80,10 +122,19 @@
         <% recipe_foods.each do |rf| %>
           <li class="py-2.5 flex items-center justify-between gap-2">
             <span class="font-medium"><%= rf.food.localized_name %></span>
-            <span class="font-mono tabular-nums font-semibold text-[#C2410C] dark:text-[#FB923C] shrink-0">
-              <span data-recipe-scaler-target="quantity" data-base-quantity="<%= rf.quantity %>"><%= rf.quantity %></span>
-              <%= rf.food.localized_measurement_unit %>
-            </span>
+            <div class="text-end shrink-0">
+              <span class="block font-mono tabular-nums font-semibold text-[#C2410C] dark:text-[#FB923C]">
+                <span data-recipe-scaler-target="quantity" data-base-quantity="<%= rf.quantity %>"><%= rf.quantity %></span>
+                <%= rf.food.localized_measurement_unit %>
+              </span>
+              <span
+                data-recipe-scaler-target="linePrice"
+                data-base-price-mad="<%= rf.line_total %>"
+                class="block font-mono tabular-nums text-[11px] text-[#4D7C0F] dark:text-[#84CC16]"
+              >
+                <%= format_currency_amount(rf.line_total) %>
+              </span>
+            </div>
           </li>
         <% end %>
       </ul>
@@ -91,7 +142,7 @@
   </div>
 
   <!-- Bottom Step Controls -->
-  <div class="shrink-0 flex items-center justify-between gap-4 px-4 sm:px-8 py-4 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512]">
+  <div class="relative z-10 shrink-0 flex items-center justify-between gap-4 px-4 sm:px-8 py-4 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9]/95 dark:bg-[#1A1512]/95 backdrop-blur-md">
     <button
       type="button"
       data-cook-mode-target="prevBtn"

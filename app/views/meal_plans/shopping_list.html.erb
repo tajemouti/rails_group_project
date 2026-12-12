@@ -48,7 +48,7 @@
     </div>
     <div class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5">
       <p class="text-xs uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]"><%= t('shopping.estimated_total') %></p>
-      <p class="mt-2 font-mono tabular-nums text-3xl font-bold text-[#4D7C0F] dark:text-[#84CC16]"><%= format_currency_amount(@total_cost) %></p>
+      <p data-shopping-checklist-target="remainingCost" class="mt-2 font-mono tabular-nums text-3xl font-bold text-[#4D7C0F] dark:text-[#84CC16]"><%= format_currency_amount(@total_cost) %></p>
     </div>
     <div class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5">
       <div class="flex items-center justify-between text-xs uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]">
@@ -86,6 +86,7 @@
                          data-item-name="<%= item.name %>"
                          data-item-qty="<%= item.missing_quantity %> <%= item.measurement_unit %>"
                          data-item-cost="<%= format_currency_amount(item.total_price) %>"
+                         data-item-price-mad="<%= item.total_price %>"
                          class="w-4 h-4 rounded accent-[#4D7C0F] cursor-pointer">
                 </td>
                 <td class="px-5 py-3.5 text-sm font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= item.name %></td>

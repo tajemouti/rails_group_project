@@ -10,7 +10,7 @@ export default class extends Controller {
     copiedMessage: { type: String, default: "Copied!" }
   }
 
-  static targets = ["checkbox", "progressText", "progressBar", "toast"]
+  static targets = ["checkbox", "progressText", "progressBar", "remainingCost", "toast"]
 
   connect() {
     this.restoreState()
@@ -106,6 +106,23 @@ export default class extends Controller {
     if (this.hasProgressBarTarget) {
       this.progressBarTarget.style.width = `${pct}%`
     }
+    if (this.hasRemainingCostTarget) {
+      const remainingMad = this.checkboxTargets
+        .filter((cb) => !cb.checked)
+        .reduce((sum, cb) => sum + parseFloat(cb.dataset.itemPriceMad || "0"), 0)
+      this.remainingCostTarget.textContent = this.formatCurrency(remainingMad)
+    }
+  }
+
+  formatCurrency(madAmount) {
+    const cfg = window.__appCurrency || { code: "MAD", symbol: "DH", rate: 1.0, suffix: true }
+    const isMad = cfg.code === "MAD"
+    const converted = madAmount * (cfg.rate || 1.0)
+    const rounded = isMad ? Math.round(converted) : Math.round(converted * 100) / 100
+    const formatted = Number.isInteger(rounded)
+      ? String(rounded)
+      : rounded.toFixed(2).replace(/\.?0+$/, "")
+    return cfg.suffix ? `${formatted} ${cfg.symbol}` : `${cfg.symbol}${formatted}`
   }
 
   showToast(message) {
