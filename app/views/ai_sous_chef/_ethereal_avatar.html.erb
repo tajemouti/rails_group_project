@@ -1,0 +1,60 @@
+<div
+  data-sous-chef-avatar-target="stage"
+  aria-hidden="true"
+  class="ethereal-stage relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 select-none pointer-events-none mx-auto sm:mx-0"
+>
+  <div
+    data-sous-chef-avatar-target="scene"
+    class="ethereal-scene relative w-full h-full flex items-center justify-center transition-transform duration-300 ease-out"
+  >
+    <!-- Layer 1 (Back Z-depth): Volumetric Terracotta/Amber Aura -->
+    <div class="ethereal-aura absolute inset-2 rounded-full"></div>
+
+    <!-- Layer 2 (Mid Z-depth): Translucent Glass Simmering Orb & Spirit -->
+    <svg class="ethereal-body relative w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_12px_24px_rgba(194,65,12,0.22)]" viewBox="0 0 120 120" fill="none">
+      <defs>
+        <radialGradient id="etherealOrb" cx="38%" cy="32%" r="65%">
+          <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.92"/>
+          <stop offset="48%" stop-color="#FDBA74" stop-opacity="0.52"/>
+          <stop offset="100%" stop-color="#C2410C" stop-opacity="0.22"/>
+        </radialGradient>
+        <linearGradient id="etherealToque" x1="20%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+          <stop offset="60%" stop-color="#FEF3C7" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#FB923C" stop-opacity="0.38"/>
+        </linearGradient>
+        <linearGradient id="etherealRim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#EA580C" stop-opacity="0.65"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Ethereal Simmering Spirit Orb -->
+      <circle cx="60" cy="70" r="30" fill="url(#etherealOrb)" stroke="url(#etherealRim)" stroke-width="1.5"/>
+      <ellipse cx="52" cy="60" rx="10" ry="6" fill="#FFFFFF" fill-opacity="0.45" transform="rotate(-22 52 60)"/>
+
+      <!-- Luminous Minimal Eyes -->
+      <circle cx="51" cy="72" r="2.4" fill="#1F1916" fill-opacity="0.72"/>
+      <circle cx="69" cy="72" r="2.4" fill="#1F1916" fill-opacity="0.72"/>
+      <path d="M55 79c3 2.6 7 2.6 10 0" stroke="#9A3412" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- Floating Translucent Chef Toque -->
+      <g class="ethereal-toque-layer">
+        <path
+          d="M40 46c-5-1.5-8.5-6-8-11.5.5-5.5 5.2-9.5 10.8-9.2 2.4-5.2 7.8-8.8 14.2-8.8s11.8 3.6 14.2 8.8c5.6-.3 10.3 3.7 10.8 9.2.5 5.5-3 10-8 11.5v7.5c0 2.2-1.8 4-4 4H44c-2.2 0-4-1.8-4-4V46z"
+          fill="url(#etherealToque)"
+          stroke="url(#etherealRim)"
+          stroke-width="1.6"
+        />
+        <path d="M44 50.5h32" stroke="#EA580C" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <!-- Layer 3 (Front Z-depth): Orbital Spice & Sparkle Ring -->
+    <div class="ethereal-orbit absolute inset-0">
+      <span class="absolute top-1.5 start-1/2 w-2.5 h-2.5 rounded-full bg-[#FB923C] shadow-[0_0_10px_#FB923C]"></span>
+      <span class="absolute bottom-3 start-3 w-2 h-2 rounded-full bg-[#84CC16] shadow-[0_0_8px_#84CC16]"></span>
+      <span class="absolute top-1/2 end-1.5 w-1.5 h-1.5 rounded-full bg-[#FDE68A] shadow-[0_0_8px_#FDE68A]"></span>
+    </div>
+  </div>
+</div>

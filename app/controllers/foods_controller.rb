@@ -4,8 +4,7 @@ class FoodsController < ApplicationController
   def index
     @foods = current_user.foods.search_by_name(params[:q]).alphabetical
     @food = current_user.foods.new(measurement_unit: 'g', quantity: 1, price: 2)
-    @in_stock_count = current_user.foods.where('quantity > 0').count
-    @low_stock_count = current_user.foods.where(quantity: 0).count
+    load_pantry_stats
   end
 
   def new
@@ -16,6 +15,7 @@ class FoodsController < ApplicationController
     @food = current_user.foods.new(food_params)
 
     if @food.save
+      load_pantry_stats
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_to foods_path, notice: t('flash.food_created') }
@@ -29,6 +29,7 @@ class FoodsController < ApplicationController
   def update
     authorize! :update, @food
     if @food.update(food_params)
+      load_pantry_stats
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_to foods_path, notice: t('flash.food_updated') }
@@ -41,6 +42,7 @@ class FoodsController < ApplicationController
   def destroy
     authorize! :destroy, @food
     @food.destroy!
+    load_pantry_stats
 
     respond_to do |format|
       format.turbo_stream
@@ -62,6 +64,11 @@ class FoodsController < ApplicationController
   end
 
   private
+
+  def load_pantry_stats
+    @in_stock_count = current_user.foods.where('quantity > 0').count
+    @low_stock_count = current_user.foods.where('quantity <= 0').count
+  end
 
   def set_food
     @food = Food.find(params[:id])

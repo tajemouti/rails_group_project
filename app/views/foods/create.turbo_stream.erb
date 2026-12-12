@@ -1,4 +1,7 @@
 <%= turbo_stream.remove 'foods_empty_row' %>
 <%= turbo_stream.prepend 'foods_tbody' do %>
-  <%= render 'foods/food_row', food: @food %>
+  <%= render 'foods/food_row', food: @food, just_saved: true %>
+<% end %>
+<%= turbo_stream.replace 'pantry_stats' do %>
+  <%= render 'foods/pantry_stats', in_stock_count: @in_stock_count, low_stock_count: @low_stock_count %>
 <% end %>

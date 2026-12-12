@@ -1,35 +1,36 @@
-<header class="sticky top-0 z-40 border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9]/90 dark:bg-[#161210]/90 backdrop-blur-md">
+<header data-controller="mobile-drawer" class="sticky top-0 z-40 border-b border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9]/92 dark:bg-[#161210]/92 backdrop-blur-md">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
-      <div class="flex items-center gap-6">
-        <%= link_to root_path, class: "flex items-center gap-2.5 group" do %>
+    <div class="flex items-center justify-between gap-3 py-3">
+      <!-- Brand + Desktop Navigation -->
+      <div class="flex items-center gap-5 min-w-0">
+        <%= link_to root_path, class: "flex items-center gap-2.5 group shrink-0" do %>
           <img src="/favicon.svg" alt="" class="w-9 h-9 rounded-xl shadow-sm group-hover:scale-105 transition-transform">
           <div>
-            <span dir="ltr" class="font-editorial text-xl font-bold tracking-tight text-[#1F1916] dark:text-[#F7F3EC] block leading-none">
+            <span dir="ltr" class="font-editorial text-lg sm:text-xl font-bold tracking-tight text-[#1F1916] dark:text-[#F7F3EC] block leading-none whitespace-nowrap">
               <%= t('app.name') %>
             </span>
-            <span class="text-[11px] uppercase tracking-[0.14em] text-[#C2410C] dark:text-[#FB923C] font-semibold">
+            <span class="text-[10px] uppercase tracking-[0.14em] text-[#C2410C] dark:text-[#FB923C] font-semibold whitespace-nowrap">
               Atelier Culinaire
             </span>
           </div>
         <% end %>
 
-        <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium whitespace-nowrap">
           <%= link_to t('nav.discover'), public_recipes_path,
-              class: "px-3.5 py-2 rounded-full transition-colors #{current_page?(root_path) || current_page?(public_recipes_path) ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
+              class: "px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{current_page?(root_path) || current_page?(public_recipes_path) ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
           <% if user_signed_in? %>
             <%= link_to t('nav.my_recipes'), recipes_path,
-                class: "px-3.5 py-2 rounded-full transition-colors #{controller_name == 'recipes' ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
+                class: "px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'recipes' ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
             <%= link_to t('nav.pantry'), foods_path,
-                class: "px-3.5 py-2 rounded-full transition-colors #{controller_name == 'foods' ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
+                class: "px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'foods' ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
             <%= link_to t('nav.shopping_list'), general_shopping_list_path,
-                class: "px-3.5 py-2 rounded-full transition-colors #{controller_name == 'general_shopping_lists' ? 'bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
+                class: "px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'general_shopping_lists' ? 'bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
           <% end %>
         </nav>
       </div>
 
-      <div class="flex items-center gap-2">
-        <!-- Trilingual EN / FR / AR Switcher -->
+      <!-- Desktop Utilities -->
+      <div class="hidden lg:flex items-center gap-2 shrink-0 whitespace-nowrap">
         <div class="inline-flex items-center rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#221C18] p-0.5 text-xs font-semibold">
           <%= button_to 'EN', locale_path(locale: 'en'), method: :post,
               form: { class: 'inline' },
@@ -42,7 +43,6 @@
               class: "px-2.5 py-1 rounded-full cursor-pointer transition-colors #{I18n.locale == :ar ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA] hover:text-[#1F1916] dark:hover:text-white'}" %>
         </div>
 
-        <!-- Dark / Light Theme Toggle -->
         <button
           type="button"
           data-action="click->theme#toggle"
@@ -60,7 +60,7 @@
         </button>
 
         <% if user_signed_in? %>
-          <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#4D7C0F]/10 dark:bg-[#84CC16]/15 text-[#4D7C0F] dark:text-[#84CC16] text-xs font-semibold">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#4D7C0F]/10 dark:bg-[#84CC16]/15 text-[#4D7C0F] dark:text-[#84CC16] text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-[#65A30D] dark:bg-[#84CC16]"></span>
             <%= current_user.name %>
           </span>
@@ -75,16 +75,149 @@
               class: "px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] transition-colors" %>
         <% end %>
       </div>
+
+      <!-- Mobile (< lg) Quick Actions + Hamburger Button -->
+      <div class="flex lg:hidden items-center gap-2 shrink-0">
+        <% unless user_signed_in? %>
+          <%= button_to t('nav.try_demo'), demo_session_path, method: :post,
+              form: { class: 'inline', data: { action: 'submit->loader#triggerImmediate' } },
+              class: "px-3 py-1.5 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer whitespace-nowrap" %>
+        <% end %>
+
+        <button
+          type="button"
+          data-mobile-drawer-target="toggleBtn"
+          data-action="click->mobile-drawer#open"
+          aria-label="Open menu"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center p-2.5 rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#221C18] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C] cursor-pointer transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Mobile Drawer Backdrop -->
+  <div
+    data-mobile-drawer-target="backdrop"
+    data-action="click->mobile-drawer#close"
+    hidden
+    class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 transition-opacity duration-300 lg:hidden"
+  ></div>
+
+  <!-- Direction-Aware Slide-Over Mobile Drawer Panel (Right in LTR, Left in AR/RTL) -->
+  <aside
+    data-mobile-drawer-target="panel"
+    hidden
+    aria-hidden="true"
+    class="fixed inset-y-0 end-0 z-50 w-[84vw] max-w-xs flex flex-col border-s border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#1A1512] shadow-2xl transform translate-x-full rtl:-translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden"
+  >
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#E8DFD1] dark:border-[#362C26]">
+      <div class="flex items-center gap-2.5">
+        <img src="/favicon.svg" alt="" class="w-8 h-8 rounded-xl shadow-sm">
+        <div>
+          <span dir="ltr" class="font-editorial text-lg font-bold text-[#1F1916] dark:text-[#F7F3EC] block leading-none">
+            <%= t('app.name') %>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.14em] text-[#C2410C] dark:text-[#FB923C] font-semibold">
+            Atelier Culinaire
+          </span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        data-action="click->mobile-drawer#close"
+        aria-label="Close menu"
+        class="w-9 h-9 rounded-full inline-flex items-center justify-center border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#221C18] text-[#5C4F46] dark:text-[#D6CCC2] hover:border-[#C2410C] hover:text-[#C2410C] cursor-pointer text-lg leading-none"
+      >
+        ×
+      </button>
     </div>
 
-    <!-- Mobile Navigation -->
-    <% if user_signed_in? %>
-      <nav class="flex md:hidden items-center gap-1.5 overflow-x-auto pb-3 text-xs font-medium">
-        <%= link_to t('nav.discover'), public_recipes_path, class: "shrink-0 px-3 py-1.5 rounded-full bg-[#FBF8F3] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26]" %>
-        <%= link_to t('nav.my_recipes'), recipes_path, class: "shrink-0 px-3 py-1.5 rounded-full bg-[#FBF8F3] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26]" %>
-        <%= link_to t('nav.pantry'), foods_path, class: "shrink-0 px-3 py-1.5 rounded-full bg-[#FBF8F3] dark:bg-[#221C18] border border-[#E8DFD1] dark:border-[#362C26]" %>
-        <%= link_to t('nav.shopping_list'), general_shopping_list_path, class: "shrink-0 px-3 py-1.5 rounded-full bg-[#4D7C0F]/10 text-[#4D7C0F] dark:text-[#84CC16] border border-[#4D7C0F]/20" %>
-      </nav>
-    <% end %>
-  </div>
+    <!-- Drawer Primary Navigation -->
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-1.5">
+      <%= link_to public_recipes_path,
+          class: "flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-colors #{current_page?(root_path) || current_page?(public_recipes_path) ? 'bg-[#C2410C]/12 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C]' : 'text-[#1F1916] dark:text-[#F7F3EC] hover:bg-[#FBF8F3] dark:hover:bg-[#221C18]'}" do %>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span><%= t('nav.discover') %></span>
+      <% end %>
+
+      <% if user_signed_in? %>
+        <%= link_to recipes_path,
+            class: "flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-colors #{controller_name == 'recipes' ? 'bg-[#C2410C]/12 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C]' : 'text-[#1F1916] dark:text-[#F7F3EC] hover:bg-[#FBF8F3] dark:hover:bg-[#221C18]'}" do %>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span><%= t('nav.my_recipes') %></span>
+        <% end %>
+
+        <%= link_to foods_path,
+            class: "flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-colors #{controller_name == 'foods' ? 'bg-[#C2410C]/12 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C]' : 'text-[#1F1916] dark:text-[#F7F3EC] hover:bg-[#FBF8F3] dark:hover:bg-[#221C18]'}" do %>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+          <span><%= t('nav.pantry') %></span>
+        <% end %>
+
+        <%= link_to general_shopping_list_path,
+            class: "flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-colors #{controller_name == 'general_shopping_lists' ? 'bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16]' : 'text-[#1F1916] dark:text-[#F7F3EC] hover:bg-[#FBF8F3] dark:hover:bg-[#221C18]'}" do %>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span><%= t('nav.shopping_list') %></span>
+        <% end %>
+      <% end %>
+    </nav>
+
+    <!-- Drawer Bottom Utility Section -->
+    <div class="p-4 border-t border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="inline-flex items-center rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-0.5 text-xs font-semibold">
+          <%= button_to 'EN', locale_path(locale: 'en'), method: :post,
+              form: { class: 'inline' },
+              class: "px-2.5 py-1 rounded-full cursor-pointer #{I18n.locale == :en ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA]'}" %>
+          <%= button_to 'FR', locale_path(locale: 'fr'), method: :post,
+              form: { class: 'inline' },
+              class: "px-2.5 py-1 rounded-full cursor-pointer #{I18n.locale == :fr ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA]'}" %>
+          <%= button_to 'عربي', locale_path(locale: 'ar'), method: :post,
+              form: { class: 'inline' },
+              class: "px-2.5 py-1 rounded-full cursor-pointer #{I18n.locale == :ar ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA]'}" %>
+        </div>
+
+        <button
+          type="button"
+          data-action="click->theme#toggle"
+          aria-label="<%= t('nav.theme_toggle') %>"
+          class="p-2 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#5C4F46] dark:text-[#FB923C] cursor-pointer"
+        >
+          <svg data-theme-target="sunIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg data-theme-target="moonIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+
+      <% if user_signed_in? %>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#4D7C0F]/12 text-[#4D7C0F] dark:text-[#84CC16] text-xs font-semibold truncate">
+            <span class="w-2 h-2 rounded-full bg-[#65A30D] shrink-0"></span>
+            <span class="truncate"><%= current_user.name %></span>
+          </span>
+          <%= button_to t('nav.sign_out'), destroy_user_session_path, method: :delete,
+              form: { class: 'inline shrink-0' },
+              class: "px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#C2410C] dark:text-[#FB923C] cursor-pointer" %>
+        </div>
+      <% else %>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <%= link_to t('nav.sign_in'), new_user_session_path,
+              class: "text-center px-3 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#1F1916] dark:text-[#F7F3EC]" %>
+          <%= button_to t('nav.try_demo'), demo_session_path, method: :post,
+              form: { class: 'w-full', data: { action: 'submit->loader#triggerImmediate' } },
+              class: "w-full px-3 py-2 rounded-full text-xs font-semibold bg-[#C2410C] text-white cursor-pointer" %>
+        </div>
+      <% end %>
+    </div>
+  </aside>
 </header>

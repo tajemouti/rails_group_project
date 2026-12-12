@@ -18,7 +18,7 @@ export default class extends Controller {
 
   syncIcons() {
     const isDark = document.documentElement.classList.contains("dark")
-    if (this.hasSunIconTarget) this.sunIconTarget.classList.toggle("hidden", !isDark)
-    if (this.hasMoonIconTarget) this.moonIconTarget.classList.toggle("hidden", isDark)
+    this.sunIconTargets.forEach((el) => el.classList.toggle("hidden", !isDark))
+    this.moonIconTargets.forEach((el) => el.classList.toggle("hidden", isDark))
   }
 }

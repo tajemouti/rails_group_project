@@ -12,12 +12,7 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-3">
-      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] font-mono tabular-nums">
-        <%= @in_stock_count %> <%= t('foods.in_stock') %>
-      </span>
-      <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C2410C]/12 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-mono tabular-nums">
-        <%= @low_stock_count %> <%= t('foods.out_of_stock') %>
-      </span>
+      <%= render 'foods/pantry_stats', in_stock_count: @in_stock_count, low_stock_count: @low_stock_count %>
       <%= link_to general_shopping_list_path,
           class: "inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm transition-colors" do %>
         <span><%= t('foods.shopping_cta') %></span>
@@ -130,7 +125,4 @@
       </table>
     </div>
   </section>
-
-  <!-- AI Sous-Chef Pantry Pairing Companion -->
-  <%= render 'ai_sous_chef/panel', recipe: nil %>
 </div>

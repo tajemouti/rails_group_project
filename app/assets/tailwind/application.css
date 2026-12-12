@@ -74,6 +74,80 @@
   line-height: 1.7;
 }
 
+/* Pantry row live-save highlight */
+@keyframes pantrySavedFlash {
+  0% { background-color: rgba(101, 163, 13, 0.22); }
+  100% { background-color: transparent; }
+}
+
+.pantry-row-saved {
+  animation: pantrySavedFlash 1.2s ease-out;
+}
+
+/* Interactive 3D Ethereal AI Sous-Chef Avatar */
+.ethereal-stage {
+  perspective: 720px;
+}
+
+.ethereal-scene {
+  transform-style: preserve-3d;
+}
+
+.ethereal-aura {
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.42) 0%, rgba(194, 65, 12, 0.14) 55%, transparent 75%);
+  filter: blur(10px);
+  transform: translateZ(-18px);
+  animation: etherealPulse 4.2s ease-in-out infinite;
+}
+
+.ethereal-body {
+  transform: translateZ(12px);
+  animation: etherealFloat 4.6s ease-in-out infinite;
+}
+
+.ethereal-orbit {
+  transform-style: preserve-3d;
+  transform: translateZ(26px);
+  animation: etherealOrbit 11s linear infinite;
+}
+
+.sous-chef-thinking .ethereal-aura {
+  background: radial-gradient(circle, rgba(234, 88, 12, 0.65) 0%, rgba(132, 204, 22, 0.25) 58%, transparent 78%);
+  animation-duration: 1.4s;
+}
+
+.sous-chef-thinking .ethereal-body {
+  animation-duration: 1.8s;
+}
+
+.sous-chef-thinking .ethereal-orbit {
+  animation-duration: 2.8s;
+}
+
+@keyframes etherealFloat {
+  0%, 100% { transform: translateZ(12px) translateY(0px); }
+  50% { transform: translateZ(16px) translateY(-7px); }
+}
+
+@keyframes etherealPulse {
+  0%, 100% { transform: translateZ(-18px) scale(0.95); opacity: 0.72; }
+  50% { transform: translateZ(-14px) scale(1.1); opacity: 1; }
+}
+
+@keyframes etherealOrbit {
+  0% { transform: translateZ(26px) rotate(0deg); }
+  100% { transform: translateZ(26px) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ethereal-aura,
+  .ethereal-body,
+  .ethereal-orbit,
+  .pantry-row-saved {
+    animation: none !important;
+  }
+}
+
 @media print {
   header, footer, nav, [data-no-print] {
     display: none !important;

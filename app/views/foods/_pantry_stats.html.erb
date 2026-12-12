@@ -1,0 +1,10 @@
+<div id="pantry_stats" class="flex flex-wrap items-center gap-3">
+  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] font-mono tabular-nums transition-all">
+    <span class="w-2 h-2 rounded-full bg-[#65A30D]"></span>
+    <%= in_stock_count %> <%= t('foods.in_stock') %>
+  </span>
+  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C2410C]/12 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-mono tabular-nums transition-all">
+    <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
+    <%= low_stock_count %> <%= t('foods.out_of_stock') %>
+  </span>
+</div>

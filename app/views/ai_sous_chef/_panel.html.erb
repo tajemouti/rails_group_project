@@ -1,17 +1,23 @@
 <section
-  data-controller="sous-chef-preview"
-  class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm"
+  data-controller="sous-chef-preview sous-chef-avatar"
+  data-action="pointermove->sous-chef-avatar#tilt pointerleave->sous-chef-avatar#resetTilt"
+  class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm overflow-hidden"
   data-no-print
 >
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-    <div>
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-6">
+    <div class="min-w-0 flex-1">
       <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#4D7C0F] dark:text-[#84CC16]">
         ✦ <%= t('ai_sous_chef.title') %>
       </span>
-      <h2 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mt-1">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mt-1">
         <%= t('ai_sous_chef.subtitle') %>
       </h2>
+      <p class="mt-1.5 text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
+        <%= t('ai_sous_chef.recipe_hint') %>
+      </p>
     </div>
+
+    <%= render 'ai_sous_chef/ethereal_avatar' %>
   </div>
 
   <%= form_with url: ai_sous_chef_path, method: :post,
@@ -48,8 +54,6 @@
   </div>
 
   <%= turbo_frame_tag 'ai_sous_chef_result' do %>
-    <p class="text-xs text-[#5C4F46] dark:text-[#9A8E82]">
-      <%= t('ai_sous_chef.recipe_hint') %>
-    </p>
+    <div class="h-0"></div>
   <% end %>
 </section>

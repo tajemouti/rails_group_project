@@ -1,1 +1,4 @@
 <%= turbo_stream.remove "food_row_#{@food.id}" %>
+<%= turbo_stream.replace 'pantry_stats' do %>
+  <%= render 'foods/pantry_stats', in_stock_count: @in_stock_count, low_stock_count: @low_stock_count %>
+<% end %>
