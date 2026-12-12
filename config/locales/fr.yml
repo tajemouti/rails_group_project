@@ -46,6 +46,10 @@ fr:
     French: "Française"
     Japanese: "Japonaise"
     Levantine: "Levantine"
+    Indian: "Indienne"
+    Mexican: "Mexicaine"
+    American: "Américaine"
+    Dessert: "Pâtisserie Artisanale"
   difficulties:
     Easy: "Facile"
     Medium: "Intermédiaire"
@@ -87,6 +91,8 @@ fr:
     form:
       name: "Titre de la Recette"
       cuisine: "Cuisine"
+      add_custom_cuisine: "+ Ajouter une cuisine..."
+      custom_cuisine_placeholder: "Nom de la cuisine (ex : Péruvienne, Coréenne)..."
       difficulty: "Difficulté"
       servings: "Portions"
       preparation_time: "Temps de Préparation (min)"
@@ -272,3 +278,4 @@ fr:
     pending_sync: "En attente (%{count})"
     synced_toast: "Modifications hors-ligne synchronisées !"
     ai_offline_note: "Le Sous-Chef IA nécessite une connexion internet"
+    ios_install_hint: "Sur iPhone/iPad : appuyez sur Partager puis « Sur l'écran d'accueil » pour installer Recipe Atelier."

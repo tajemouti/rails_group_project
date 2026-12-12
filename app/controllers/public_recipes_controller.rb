@@ -1,22 +1,35 @@
 class PublicRecipesController < ApplicationController
   skip_before_action :authenticate_user!
 
+  PER_PAGE = 12
+
   def index
     base_scope = Recipe.public_only
     @total_public_recipes = base_scope.count
     @average_prep_time = base_scope.average(:preparation_time)&.round || 0
     @cuisines_count = base_scope.distinct.count(:cuisine)
+    @available_cuisines = Recipe.available_cuisines
     @featured_recipe = base_scope.includes(:user).with_summary_stats.recent.first
 
-    @recipes = filtered_public_recipes(base_scope).to_a
-    @pantry_matches = user_signed_in? ? PantryMatcherService.new(current_user).match_all(@recipes) : {}
-    sort_by_pantry_readiness! if user_signed_in? && params[:ready] == '1'
+    all_matching = filtered_public_recipes(base_scope).to_a
+    @pantry_matches = user_signed_in? ? PantryMatcherService.new(current_user).match_all(all_matching) : {}
+    sort_by_pantry_readiness!(all_matching) if user_signed_in? && params[:ready] == '1'
+
+    paginate_recipes(all_matching)
   end
 
   private
 
-  def sort_by_pantry_readiness!
-    @recipes.sort_by! { |r| -(@pantry_matches[r.id]&.readiness_percent || 0) }
+  def sort_by_pantry_readiness!(list)
+    list.sort_by! { |r| -(@pantry_matches[r.id]&.readiness_percent || 0) }
+  end
+
+  def paginate_recipes(all_matching)
+    @total_filtered = all_matching.size
+    @total_pages = [(@total_filtered.to_f / PER_PAGE).ceil, 1].max
+    @current_page = params[:page].to_i.clamp(1, @total_pages)
+    offset = (@current_page - 1) * PER_PAGE
+    @recipes = all_matching.slice(offset, PER_PAGE) || []
   end
 
   def filtered_public_recipes(base_scope)

@@ -5,6 +5,7 @@ class DemoAccountSeeder
   def self.seed_all!
     demo_user = ensure_demo_chef!
     seed_community_chefs!
+    seed_extended_catalog!
     demo_user
   end
 
@@ -18,6 +19,20 @@ class DemoAccountSeeder
   def self.seed_community_chefs!
     DemoSeedCatalog.community_recipes.each do |entry|
       chef = find_or_create_user!(email: entry[:chef_email], name: entry[:chef_name])
+      recipe = upsert_recipe!(chef, entry.merge(public: true))
+      attach_community_foods!(chef, recipe, entry[:foods])
+    end
+  end
+
+  def self.seed_extended_catalog!
+    chefs = [
+      find_or_create_user!(email: 'nadia@recipeatelier.app', name: 'Chef Nadia El-Mansouri'),
+      find_or_create_user!(email: 'elena@recipeatelier.app', name: 'Chef Elena Moretti'),
+      find_or_create_user!(email: 'karim@recipeatelier.app', name: 'Chef Karim Benali')
+    ]
+
+    DemoSeedCatalog.extended_recipes.each_with_index do |entry, idx|
+      chef = chefs[idx % chefs.length]
       recipe = upsert_recipe!(chef, entry.merge(public: true))
       attach_community_foods!(chef, recipe, entry[:foods])
     end
@@ -74,6 +89,7 @@ class DemoAccountSeeder
       cooking_time: attrs[:cooking_time],
       public: attrs[:public],
       image_key: attrs[:image_key],
+      image_url: attrs[:image_url],
       description: attrs[:description],
       steps: attrs[:steps],
       translations: normalize_translations(attrs[:translations])
@@ -83,10 +99,10 @@ class DemoAccountSeeder
   end
 
   def self.attach_community_foods!(chef, recipe, foods)
-    foods.each do |food_attrs|
+    Array(foods).each do |food_attrs|
       food = upsert_food!(chef, food_attrs)
       rf = recipe.recipe_foods.find_or_initialize_by(food: food)
-      rf.quantity = food_attrs[:recipe_qty]
+      rf.quantity = food_attrs[:recipe_qty] || food_attrs[:quantity] || 1
       rf.save!
     end
   end

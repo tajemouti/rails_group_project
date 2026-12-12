@@ -16,10 +16,18 @@
           class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
     </div>
 
-    <div>
+    <div data-controller="cuisine-picker">
       <%= f.label :cuisine, t('recipes.form.cuisine'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
-      <%= f.select :cuisine, Recipe::CUISINES.map { |c| [t("cuisines.#{c}", default: c), c] }, {},
+      <% cuisine_options = Recipe.available_cuisines.map { |c| [t("cuisines.#{c}", default: c), c] } + [[t('recipes.form.add_custom_cuisine'), '__custom__']] %>
+      <%= f.select :cuisine, options_for_select(cuisine_options, recipe.cuisine), {},
+          data: { cuisine_picker_target: 'select', action: 'change->cuisine-picker#toggle' },
           class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC]" %>
+      <div data-cuisine-picker-target="customWrap" class="hidden mt-2">
+        <%= text_field_tag 'recipe[custom_cuisine]', nil,
+            placeholder: t('recipes.form.custom_cuisine_placeholder'),
+            data: { cuisine_picker_target: 'customInput' },
+            class: "w-full rounded-xl border border-[#C2410C]/50 bg-[#FFFDF9] dark:bg-[#161210] px-4 py-2 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
+      </div>
     </div>
 
     <div>

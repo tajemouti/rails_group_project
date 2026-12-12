@@ -4,7 +4,7 @@
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161210]/45 via-transparent to-transparent"></div>
     <div class="absolute top-3 start-3 flex items-center gap-1.5">
       <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FFFDF9]/90 dark:bg-[#161210]/85 text-[#1F1916] dark:text-[#F7F3EC] backdrop-blur-sm">
-        <%= t("cuisines.#{recipe.cuisine}", default: recipe.cuisine) %>
+        <%= recipe.localized_cuisine %>
       </span>
       <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#C2410C]/90 text-white">
         <%= t("difficulties.#{recipe.difficulty}", default: recipe.difficulty) %>

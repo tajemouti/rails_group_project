@@ -85,7 +85,7 @@
           </div>
           <div class="p-5">
             <div class="flex items-center justify-between gap-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0] mb-1.5">
-              <span class="font-semibold text-[#C2410C] dark:text-[#FB923C]"><%= t("cuisines.#{@featured_recipe.cuisine}", default: @featured_recipe.cuisine) %></span>
+              <span class="font-semibold text-[#C2410C] dark:text-[#FB923C]"><%= @featured_recipe.localized_cuisine %></span>
               <span class="font-mono tabular-nums"><%= @featured_recipe.total_time %> <%= t('hero.stats.minutes') %></span>
             </div>
             <h2 class="font-editorial text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC] group-hover:text-[#C2410C] dark:group-hover:text-[#FB923C] transition-colors">
@@ -113,7 +113,7 @@
 
       <div class="lg:col-span-2 min-w-0">
         <%= f.select :cuisine,
-            options_for_select([[t('filters.all_cuisines'), '']] + Recipe::CUISINES.map { |c| [t("cuisines.#{c}", default: c), c] }, params[:cuisine]),
+            options_for_select([[t('filters.all_cuisines'), '']] + @available_cuisines.map { |c| [t("cuisines.#{c}", default: c), c] }, params[:cuisine]),
             {},
             class: "w-full min-w-0 max-w-full truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
       </div>
@@ -177,11 +177,35 @@
 
 <!-- Public Recipes Grid -->
 <% if @recipes.any? %>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
     <% @recipes.each do |recipe| %>
       <%= render 'recipes/card', recipe: recipe, show_owner_actions: false, pantry_match: @pantry_matches[recipe.id] %>
     <% end %>
   </div>
+
+  <% if @total_pages > 1 %>
+    <nav aria-label="Pagination" class="flex flex-wrap items-center justify-center gap-2 mb-12">
+      <% if @current_page > 1 %>
+        <%= link_to public_recipes_path(request.query_parameters.merge(page: @current_page - 1)),
+            class: "px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C]" do %>
+          <span class="inline-block rtl:rotate-180">←</span> <%= t('cook_mode.prev') %>
+        <% end %>
+      <% end %>
+
+      <% (1..@total_pages).each do |page_num| %>
+        <%= link_to page_num,
+            public_recipes_path(request.query_parameters.merge(page: page_num)),
+            class: "w-9 h-9 inline-flex items-center justify-center rounded-full text-xs font-mono font-semibold transition-colors #{page_num == @current_page ? 'bg-[#C2410C] text-white shadow-sm' : 'border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C]'}" %>
+      <% end %>
+
+      <% if @current_page < @total_pages %>
+        <%= link_to public_recipes_path(request.query_parameters.merge(page: @current_page + 1)),
+            class: "px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C]" do %>
+          <%= t('cook_mode.next') %> <span class="inline-block rtl:rotate-180">→</span>
+        <% end %>
+      <% end %>
+    </nav>
+  <% end %>
 <% else %>
   <div class="rounded-3xl border border-dashed border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-12 text-center mb-12">
     <h2 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC]"><%= t('filters.empty_title') %></h2>

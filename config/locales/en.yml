@@ -46,6 +46,10 @@ en:
     French: "French"
     Japanese: "Japanese"
     Levantine: "Levantine"
+    Indian: "Indian"
+    Mexican: "Mexican"
+    American: "American"
+    Dessert: "Artisanal Dessert"
   difficulties:
     Easy: "Easy"
     Medium: "Medium"
@@ -87,6 +91,8 @@ en:
     form:
       name: "Recipe Title"
       cuisine: "Cuisine"
+      add_custom_cuisine: "+ Add new cuisine…"
+      custom_cuisine_placeholder: "Enter cuisine name (e.g., Peruvian, Korean)..."
       difficulty: "Difficulty"
       servings: "Servings"
       preparation_time: "Preparation Time (min)"
@@ -272,3 +278,4 @@ en:
     pending_sync: "Pending sync (%{count})"
     synced_toast: "Synced offline changes!"
     ai_offline_note: "AI Sous-Chef requires an internet connection"
+    ios_install_hint: "On iPhone/iPad: tap Share (⎋) then 'Add to Home Screen' to install Recipe Atelier."

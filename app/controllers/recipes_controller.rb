@@ -22,7 +22,8 @@ class RecipesController < ApplicationController
   end
 
   def create
-    @recipe = current_user.recipes.new(recipe_params)
+    @recipe = current_user.recipes.new(resolved_recipe_params)
+    sync_custom_cuisine_translation!(@recipe)
     if @recipe.save
       redirect_to recipe_path(@recipe), notice: t('flash.recipe_created')
     else
@@ -36,7 +37,9 @@ class RecipesController < ApplicationController
 
   def update
     authorize! :update, @recipe
-    if @recipe.update(recipe_params)
+    @recipe.assign_attributes(resolved_recipe_params)
+    sync_custom_cuisine_translation!(@recipe)
+    if @recipe.save
       redirect_to recipe_path(@recipe), notice: t('flash.recipe_updated')
     else
       render :edit, status: :unprocessable_entity
@@ -86,7 +89,25 @@ class RecipesController < ApplicationController
   def recipe_params
     params.require(:recipe).permit(
       :name, :preparation_time, :cooking_time, :description,
-      :public, :cuisine, :difficulty, :servings, :image_key, :image_url, :steps
+      :public, :cuisine, :custom_cuisine, :difficulty, :servings, :image_key, :image_url, :steps
     )
+  end
+
+  def resolved_recipe_params
+    attrs = recipe_params.to_h
+    custom = attrs.delete('custom_cuisine').to_s.strip
+    attrs['cuisine'] = custom if attrs['cuisine'] == '__custom__' && custom.present?
+    attrs['cuisine'] = attrs['cuisine'].to_s.strip
+    attrs
+  end
+
+  def sync_custom_cuisine_translation!(recipe)
+    return if recipe.cuisine.blank?
+
+    locale_key = I18n.locale.to_s
+    current_map = recipe.translations.is_a?(Hash) ? recipe.translations.deep_dup : {}
+    current_map[locale_key] ||= {}
+    current_map[locale_key]['cuisine'] = recipe.cuisine
+    recipe.translations = current_map
   end
 end

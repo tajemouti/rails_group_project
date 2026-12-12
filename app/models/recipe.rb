@@ -1,5 +1,8 @@
 class Recipe < ApplicationRecord
-  CUISINES = %w[Mediterranean Moroccan Italian French Japanese Levantine].freeze
+  CUISINES = %w[
+    Moroccan Mediterranean Italian French Levantine
+    Japanese Indian Mexican American Dessert
+  ].freeze
   DIFFICULTIES = %w[Easy Medium Chef].freeze
   IMAGE_KEYS = %w[
     tagine focaccia seabass ratatouille risotto
@@ -15,8 +18,16 @@ class Recipe < ApplicationRecord
   validates :preparation_time, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :cooking_time, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :servings, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 24 }
-  validates :cuisine, inclusion: { in: CUISINES }, allow_blank: true
+  validates :cuisine, presence: true, length: { maximum: 60 }
   validates :difficulty, inclusion: { in: DIFFICULTIES }, allow_blank: true
+
+  def self.available_cuisines
+    (CUISINES + distinct.where.not(cuisine: [nil, '']).pluck(:cuisine))
+      .map(&:strip)
+      .reject(&:blank?)
+      .uniq
+      .sort_by(&:downcase)
+  end
 
   scope :public_only, -> { where(public: true) }
   scope :recent, -> { order(updated_at: :desc) }
@@ -61,6 +72,10 @@ class Recipe < ApplicationRecord
 
   def localized_steps(locale = I18n.locale)
     translated_field('steps', locale).presence || steps
+  end
+
+  def localized_cuisine(locale = I18n.locale)
+    translated_field('cuisine', locale).presence || I18n.t("cuisines.#{cuisine}", default: cuisine, locale: locale)
   end
 
   def total_time

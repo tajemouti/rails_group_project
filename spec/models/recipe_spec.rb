@@ -23,13 +23,16 @@ RSpec.describe Recipe, type: :model do
     expect(recipe).to be_valid
   end
 
-  it 'validates servings range and cuisine inclusion' do
+  it 'validates servings range and allows custom cuisines' do
     recipe.servings = 0
     expect(recipe).not_to be_valid
 
     recipe.servings = 4
-    recipe.cuisine = 'UnknownCuisine'
+    recipe.cuisine = ''
     expect(recipe).not_to be_valid
+
+    recipe.cuisine = 'Peruvian'
+    expect(recipe).to be_valid
   end
 
   it 'computes total_time, step_list, and image_path' do

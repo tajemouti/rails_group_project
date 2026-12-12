@@ -1,61 +1,104 @@
 import { Controller } from "@hotwired/stimulus"
 
 const SYNC_QUEUE_KEY = "recipe_atelier_sync_queue"
+const INSTALLED_KEY = "recipe_atelier_pwa_installed"
 const OFFLINE_CACHE = "recipe-atelier-offline-v2"
 
 export default class extends Controller {
-  static targets = ["installBtn", "offlineBanner", "pendingBadge", "syncToast", "offlineBtn"]
+  static targets = ["installBtn", "offlineBanner", "pendingBadge", "syncToast", "iosToast", "offlineBtn"]
 
   connect() {
-    this.deferredPrompt = null
-
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/service-worker.js").catch(() => {})
     }
 
-    this.onBeforeInstall = (event) => {
-      event.preventDefault()
-      this.deferredPrompt = event
-      this.installBtnTargets.forEach((btn) => btn.classList.remove("hidden"))
-    }
-
-    this.onInstalled = () => {
-      this.deferredPrompt = null
-      this.installBtnTargets.forEach((btn) => btn.classList.add("hidden"))
-    }
-
+    this.standaloneQuery = window.matchMedia("(display-mode: standalone)")
+    this.onInstallChange = () => this.syncInstallVisibility()
     this.onOnline = () => {
       this.syncConnectionState()
       this.replaySyncQueue()
     }
-
     this.onOffline = () => this.syncConnectionState()
-    this.onTurboLoad = () => this.syncConnectionState()
+    this.onTurboLoad = () => {
+      this.syncConnectionState()
+      this.syncInstallVisibility()
+    }
 
-    window.addEventListener("beforeinstallprompt", this.onBeforeInstall)
-    window.addEventListener("appinstalled", this.onInstalled)
+    window.addEventListener("pwa:installable", this.onInstallChange)
+    window.addEventListener("pwa:installed", this.onInstallChange)
+    if (this.standaloneQuery.addEventListener) {
+      this.standaloneQuery.addEventListener("change", this.onInstallChange)
+    }
     window.addEventListener("online", this.onOnline)
     window.addEventListener("offline", this.onOffline)
     document.addEventListener("turbo:load", this.onTurboLoad)
 
     this.syncConnectionState()
+    this.syncInstallVisibility()
     if (navigator.onLine) this.replaySyncQueue()
   }
 
   disconnect() {
-    window.removeEventListener("beforeinstallprompt", this.onBeforeInstall)
-    window.removeEventListener("appinstalled", this.onInstalled)
+    window.removeEventListener("pwa:installable", this.onInstallChange)
+    window.removeEventListener("pwa:installed", this.onInstallChange)
+    if (this.standaloneQuery?.removeEventListener) {
+      this.standaloneQuery.removeEventListener("change", this.onInstallChange)
+    }
     window.removeEventListener("online", this.onOnline)
     window.removeEventListener("offline", this.onOffline)
     document.removeEventListener("turbo:load", this.onTurboLoad)
   }
 
-  async install() {
-    if (!this.deferredPrompt) return
-    this.deferredPrompt.prompt()
-    await this.deferredPrompt.userChoice
-    this.deferredPrompt = null
-    this.installBtnTargets.forEach((btn) => btn.classList.add("hidden"))
+  isStandaloneOrInstalled() {
+    const standalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: window-controls-overlay)").matches ||
+      window.navigator.standalone === true
+    let flag = false
+    try {
+      flag = localStorage.getItem(INSTALLED_KEY) === "1"
+    } catch (_) {}
+    return standalone || flag
+  }
+
+  isIosSafari() {
+    const ua = window.navigator.userAgent || ""
+    return /iphone|ipad|ipod/i.test(ua) && /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua)
+  }
+
+  syncInstallVisibility() {
+    if (this.isStandaloneOrInstalled()) {
+      this.installBtnTargets.forEach((btn) => btn.classList.add("hidden"))
+      return
+    }
+    const canInstall = Boolean(window.__pwaDeferredPrompt) || this.isIosSafari()
+    this.installBtnTargets.forEach((btn) => btn.classList.toggle("hidden", !canInstall))
+  }
+
+  async install(event) {
+    event.preventDefault()
+    if (this.isStandaloneOrInstalled()) {
+      this.syncInstallVisibility()
+      return
+    }
+
+    const promptEvent = window.__pwaDeferredPrompt
+    if (!promptEvent) {
+      if (this.isIosSafari() && this.hasIosToastTarget) {
+        this.iosToastTarget.classList.remove("hidden")
+        window.setTimeout(() => this.iosToastTarget.classList.add("hidden"), 5000)
+      }
+      return
+    }
+
+    promptEvent.prompt()
+    const { outcome } = await promptEvent.userChoice
+    window.__pwaDeferredPrompt = null
+
+    if (outcome === "accepted") {
+      try { localStorage.setItem(INSTALLED_KEY, "1") } catch (_) {}
+    }
+    this.syncInstallVisibility()
   }
 
   async saveOffline(event) {
@@ -96,7 +139,6 @@ export default class extends Controller {
     this.writeQueue(queue)
     this.updatePendingBadge()
 
-    // Optimistic row dot feedback
     const row = form.closest("tr")
     const dot = row?.querySelector("[data-stock-dot]")
     if (dot) {

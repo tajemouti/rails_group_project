@@ -11,7 +11,9 @@ RSpec.describe 'Trilingual & Arabic RTL Localization', type: :request do
     expect(response.body).to include('dir="rtl"')
     expect(response.body).to include('Recipe Atelier')
     expect(response.body).to include('أجرس التجمعتي')
-    expect(response.body).to include('طاجين الدجاج المغربي بالزعفران والليمون المرقّد')
+    featured_ar_title = Recipe.public_only.recent.first.localized_name(:ar)
+    expect(featured_ar_title).to match(/\p{Arabic}/)
+    expect(response.body).to include(featured_ar_title)
   end
 
   it 'serves /up health check with 200 OK' do

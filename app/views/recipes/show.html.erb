@@ -22,7 +22,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C]">
-                <%= t("cuisines.#{@recipe.cuisine}", default: @recipe.cuisine) %>
+                <%= @recipe.localized_cuisine %>
               </span>
               <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#E8DFD1]/70 dark:bg-[#161210] text-[#5C4F46] dark:text-[#D6CCC2]">
                 <%= t("difficulties.#{@recipe.difficulty}", default: @recipe.difficulty) %>

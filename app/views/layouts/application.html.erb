@@ -24,6 +24,19 @@
             document.documentElement.classList.add("dark");
           }
         } catch (e) {}
+
+        window.addEventListener("beforeinstallprompt", function(e) {
+          e.preventDefault();
+          window.__pwaDeferredPrompt = e;
+          try { localStorage.removeItem("recipe_atelier_pwa_installed"); } catch (err) {}
+          window.dispatchEvent(new CustomEvent("pwa:installable"));
+        });
+
+        window.addEventListener("appinstalled", function() {
+          window.__pwaDeferredPrompt = null;
+          try { localStorage.setItem("recipe_atelier_pwa_installed", "1"); } catch (err) {}
+          window.dispatchEvent(new CustomEvent("pwa:installed"));
+        });
       })();
     </script>
 
@@ -54,6 +67,12 @@
       class="hidden bg-[#4D7C0F] text-white text-xs font-semibold px-4 py-2 text-center"
     >
       ✓ <%= t('pwa.synced_toast') %>
+    </div>
+    <div
+      data-pwa-install-target="iosToast"
+      class="hidden bg-[#1F1916] text-[#FBF8F3] text-xs font-medium px-4 py-2.5 text-center border-b border-[#362C26]"
+    >
+      📲 <%= t('pwa.ios_install_hint') %>
     </div>
 
     <%= render 'shared/navbar' %>

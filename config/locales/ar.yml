@@ -46,6 +46,10 @@ ar:
     French: "فرنسي"
     Japanese: "ياباني"
     Levantine: "شامي"
+    Indian: "هندي"
+    Mexican: "مكسيكي"
+    American: "أمريكي"
+    Dessert: "حلويات حرفية"
   difficulties:
     Easy: "سهل"
     Medium: "متوسط"
@@ -87,6 +91,8 @@ ar:
     form:
       name: "عنوان الوصفة"
       cuisine: "المطبخ"
+      add_custom_cuisine: "+ إضافة مطبخ جديد..."
+      custom_cuisine_placeholder: "اكتب اسم المطبخ (مثال: كوري، بيروفي، يمني)..."
       difficulty: "مستوى الصعوبة"
       servings: "عدد الحصص"
       preparation_time: "وقت التحضير (دقائق)"
@@ -272,3 +278,4 @@ ar:
     pending_sync: "بانتظار المزامنة (%{count})"
     synced_toast: "تمت مزامنة التعديلات بنجاح!"
     ai_offline_note: "يتطلب مساعد الشيف الذكي اتصالاً بالإنترنت"
+    ios_install_hint: "على آيفون/آيباد: اضغط على مشاركة ثم «إضافة إلى الشاشة الرئيسية» لتثبيت Recipe Atelier."
