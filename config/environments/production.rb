@@ -48,9 +48,9 @@ Rails.application.configure do
   # Assume all access to the app is happening through a SSL-terminating reverse proxy (e.g., Render).
   config.assume_ssl = true
 
-  # Force all access to the app over SSL, excluding the internal /up healthcheck.
+  # Force all access to the app over SSL, excluding the internal /up and /health checks.
   config.force_ssl = true
-  config.ssl_options = { redirect: { exclude: ->(request) { request.path == '/up' } } }
+  config.ssl_options = { redirect: { exclude: ->(request) { %w[/up /health].include?(request.path) } } }
 
   # Log to STDOUT by default
   config.logger = ActiveSupport::Logger.new(STDOUT)

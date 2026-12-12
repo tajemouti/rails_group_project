@@ -3,7 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 // Turbo 8 Safe Branded Loader with Render Cold-Start UX
 // IMPORTANT: Never listens to turbo:before-fetch-request (prevents stuck overlays on hover prefetches).
 export default class extends Controller {
-  static targets = ["overlay", "coldStart", "dismissBtn"]
+  static targets = ["pill", "overlay", "coldStart", "dismissBtn"]
 
   connect() {
     this.showTimer = null
@@ -55,6 +55,11 @@ export default class extends Controller {
 
   scheduleShow(debounceMs = 250) {
     this.clearTimers()
+    if (this.hasPillTarget) {
+      this.pillTarget.hidden = false
+      this.pillTarget.setAttribute("aria-hidden", "false")
+    }
+
     this.showTimer = window.setTimeout(() => {
       if (!this.hasOverlayTarget) return
       this.overlayTarget.hidden = false
@@ -72,6 +77,10 @@ export default class extends Controller {
 
   hide() {
     this.clearTimers()
+    if (this.hasPillTarget) {
+      this.pillTarget.hidden = true
+      this.pillTarget.setAttribute("aria-hidden", "true")
+    }
     if (this.hasOverlayTarget) {
       this.overlayTarget.hidden = true
       this.overlayTarget.setAttribute("aria-hidden", "true")
