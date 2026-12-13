@@ -77,7 +77,7 @@ RSpec.describe 'Trilingual & Arabic RTL Localization', type: :request do
     )
 
     expect(custom_food.localized_name(:ar)).to eq('Custom Sumac')
-    expect(custom_food.localized_measurement_unit(:ar)).to eq('tsp')
+    expect(custom_food.localized_measurement_unit(:ar)).to eq('ملعقة صغيرة')
     expect(custom_recipe.localized_name(:ar)).to eq('Custom Family Stew')
     expect(custom_recipe.localized_description(:fr)).to eq('Warm homemade stew.')
     expect(custom_recipe.localized_steps(:ar)).to eq('Simmer gently.')

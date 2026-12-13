@@ -59,7 +59,7 @@
       <%= f.hidden_field :image_key, data: { image_picker_target: 'keyInput' } %>
       <%= f.hidden_field :image_url, data: { image_picker_target: 'urlInput' } %>
 
-      <!-- 3 Photo Mode Tabs: Upload / Paste URL / Preset Gallery -->
+      <!-- 2 Photo Mode Tabs: Upload / Paste URL -->
       <div class="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-1 mb-4 text-xs font-semibold">
         <button type="button" data-image-picker-target="tabBtn" data-tab="upload" data-action="click->image-picker#switchTab"
                 class="px-3.5 py-1.5 rounded-xl cursor-pointer transition-colors">
@@ -68,10 +68,6 @@
         <button type="button" data-image-picker-target="tabBtn" data-tab="url" data-action="click->image-picker#switchTab"
                 class="px-3.5 py-1.5 rounded-xl cursor-pointer transition-colors">
           🔗 <%= t('recipes.form.tab_url') %>
-        </button>
-        <button type="button" data-image-picker-target="tabBtn" data-tab="gallery" data-action="click->image-picker#switchTab"
-                class="px-3.5 py-1.5 rounded-xl cursor-pointer transition-colors">
-          🖼 <%= t('recipes.form.tab_gallery') %>
         </button>
       </div>
 
@@ -82,13 +78,13 @@
             alt=""
             onerror="this.onerror=null;this.src='/images/recipes/default-dish.jpg';"
             data-image-picker-target="preview"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-cover object-center"
           >
         </div>
 
         <div class="flex-1 min-w-0 w-full">
           <!-- Tab 1: Upload from Device -->
-          <div data-image-picker-target="tabPanel" data-tab="upload" class="hidden rounded-2xl border border-dashed border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-4">
+          <div data-image-picker-target="tabPanel" data-tab="upload" class="rounded-2xl border border-dashed border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-4">
             <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors">
               <span>⬆</span>
               <span><%= t('recipes.form.upload_photo') %></span>
@@ -110,35 +106,6 @@
             >
             <p class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('recipes.form.url_hint') %></p>
           </div>
-
-          <!-- Tab 3: Preset Gallery -->
-          <div data-image-picker-target="tabPanel" data-tab="gallery" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
-            <button
-              type="button"
-              data-image-picker-target="option"
-              data-image-key=""
-              data-image-path="<%= RecipesHelper::DEFAULT_RECIPE_IMAGE %>"
-              data-action="click->image-picker#select"
-              class="group relative aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all <%= recipe.image_key.blank? && recipe.image_url.blank? ? 'border-[#C2410C] ring-2 ring-[#C2410C]' : 'border-[#E8DFD1] dark:border-[#362C26]' %>"
-              title="<%= t('recipes.form.image_default') %>"
-            >
-              <img src="<%= RecipesHelper::DEFAULT_RECIPE_IMAGE %>" alt="<%= t('recipes.form.image_default') %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
-            </button>
-
-            <% recipe_gallery_options.each do |opt| %>
-              <button
-                type="button"
-                data-image-picker-target="option"
-                data-image-key="<%= opt[:key] %>"
-                data-image-path="<%= opt[:path] %>"
-                data-action="click->image-picker#select"
-                class="group relative aspect-[4/3] rounded-xl overflow-hidden border cursor-pointer transition-all <%= recipe.image_key == opt[:key] && recipe.image_url.blank? ? 'border-[#C2410C] ring-2 ring-[#C2410C]' : 'border-[#E8DFD1] dark:border-[#362C26]' %>"
-                title="<%= opt[:label] %>"
-              >
-                <img src="<%= opt[:path] %>" alt="<%= opt[:label] %>" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
-              </button>
-            <% end %>
-          </div>
         </div>
       </div>
     </div>
@@ -153,6 +120,86 @@
       <%= f.label :steps, t('recipes.form.steps'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1.5" %>
       <%= f.text_area :steps, rows: 5,
           class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+    </div>
+
+    <!-- Dynamic Ingredients & Quantities Builder -->
+    <div class="sm:col-span-2 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3]/70 dark:bg-[#161210]/70 p-4 sm:p-5 space-y-3" data-controller="recipe-ingredients-form">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#C2410C] dark:text-[#FB923C]">
+            <%= t('recipes.ingredients_heading') %>
+          </h3>
+          <p class="text-[11px] text-[#5C4F46] dark:text-[#9A8E82]"><%= t('recipes.form.ingredients_hint') %></p>
+        </div>
+        <button
+          type="button"
+          data-action="click->recipe-ingredients-form#addRow"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white cursor-pointer transition-colors"
+        >
+          + <%= t('recipes.add_ingredient') %>
+        </button>
+      </div>
+
+      <% unit_options = Food::MEASUREMENT_UNITS.map { |u| [Food.translate_unit(u), u] } %>
+      <div data-recipe-ingredients-form-target="container" class="space-y-2.5">
+        <%= f.fields_for :recipe_foods do |rf| %>
+          <div data-ingredient-row class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <%= rf.hidden_field :id if rf.object.persisted? %>
+            <%= rf.hidden_field :_destroy, value: '0', data: { destroy_field: true } if rf.object.persisted? %>
+            <div class="sm:col-span-5 min-w-0">
+              <%= rf.text_field :ingredient_name, placeholder: t('foods.name'),
+                  class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-3 py-2 text-sm" %>
+            </div>
+            <div class="sm:col-span-2">
+              <%= rf.number_field :quantity, min: 1, placeholder: t('foods.quantity'),
+                  class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-3 py-2 text-sm font-mono tabular-nums" %>
+            </div>
+            <div class="sm:col-span-2 min-w-0">
+              <%= rf.select :measurement_unit, options_for_select(unit_options, rf.object.measurement_unit || 'pcs'), {},
+                  class: "w-full min-w-0 truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-2.5 py-2 text-sm" %>
+            </div>
+            <div class="sm:col-span-2">
+              <%= rf.number_field :unit_price, min: 0, step: 1, placeholder: 'DH',
+                  class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-3 py-2 text-sm font-mono tabular-nums" %>
+            </div>
+            <div class="sm:col-span-1 flex justify-end">
+              <button type="button" data-action="click->recipe-ingredients-form#removeRow"
+                      aria-label="<%= t('recipes.remove_btn') %>"
+                      class="w-8 h-8 rounded-full border border-[#E8DFD1] dark:border-[#362C26] text-[#C2410C] hover:bg-[#C2410C]/10 cursor-pointer">×</button>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <template data-recipe-ingredients-form-target="template">
+        <div data-ingredient-row class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+          <div class="sm:col-span-5 min-w-0">
+            <input type="text" name="recipe[recipe_foods_attributes][NEW_RECORD][ingredient_name]" placeholder="<%= t('foods.name') %>"
+                   class="w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-3 py-2 text-sm">
+          </div>
+          <div class="sm:col-span-2">
+            <input type="number" min="1" value="1" name="recipe[recipe_foods_attributes][NEW_RECORD][quantity]" placeholder="<%= t('foods.quantity') %>"
+                   class="w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-3 py-2 text-sm font-mono tabular-nums">
+          </div>
+          <div class="sm:col-span-2 min-w-0">
+            <select name="recipe[recipe_foods_attributes][NEW_RECORD][measurement_unit]"
+                    class="w-full min-w-0 truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-2.5 py-2 text-sm">
+              <% unit_options.each do |label, val| %>
+                <option value="<%= val %>"><%= label %></option>
+              <% end %>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <input type="number" min="0" value="5" name="recipe[recipe_foods_attributes][NEW_RECORD][unit_price]" placeholder="DH"
+                   class="w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-3 py-2 text-sm font-mono tabular-nums">
+          </div>
+          <div class="sm:col-span-1 flex justify-end">
+            <button type="button" data-action="click->recipe-ingredients-form#removeRow"
+                    aria-label="<%= t('recipes.remove_btn') %>"
+                    class="w-8 h-8 rounded-full border border-[#E8DFD1] dark:border-[#362C26] text-[#C2410C] hover:bg-[#C2410C]/10 cursor-pointer">×</button>
+          </div>
+        </div>
+      </template>
     </div>
 
     <div class="sm:col-span-2 flex items-center gap-3">

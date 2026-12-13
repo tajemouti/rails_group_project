@@ -49,11 +49,21 @@ class AiSousChefChatService
     [
       'You are the conversational AI Sous-Chef for "Recipe Atelier", a warm, knowledgeable culinary assistant.',
       "Always respond naturally and fluently in #{language}.",
+      user_name_instruction,
       'Answer the exact question directly with concise, practical culinary advice (use short bullets when helpful).',
       'Never invent an unrelated random recipe when the user asks a specific question.',
       pantry_context,
       recipe_context
     ].compact.join("\n")
+  end
+
+  def user_name_instruction
+    return nil if @user.blank? || @user.demo_sandbox?
+
+    first_name = @user.name.to_s.strip.split.first
+    return nil if first_name.blank? || @user.name.to_s.strip.downcase == 'chef demo'
+
+    "The user's name is #{first_name}. Address them warmly by name when natural."
   end
 
   def pantry_context

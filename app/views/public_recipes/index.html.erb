@@ -215,8 +215,9 @@
         <% end %>
       </div>
     </div>
+  <% end %>
 
-    <div class="mt-3 pt-3 border-t border-[#E8DFD1]/70 dark:border-[#362C26] flex flex-wrap items-center justify-between gap-2">
+  <div class="mt-3 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex flex-wrap items-center gap-2" data-tour-target="pantry-filter">
         <% ready_active = params[:ready] == '1' %>
         <% if user_signed_in? %>
@@ -258,9 +259,30 @@
           <span><%= t('pwa.save_offline') %></span>
         </button>
       </div>
-    </div>
-  <% end %>
+  </div>
 </section>
+
+<!-- Dedicated Community Shared Recipes Shelf -->
+<% if @community_recipes.any? %>
+  <section class="mb-10 rounded-[2rem] border border-[#4D7C0F]/25 dark:border-[#84CC16]/25 bg-[#4D7C0F]/[0.04] dark:bg-[#84CC16]/[0.05] p-5 sm:p-7">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16]">
+          ✦ <%= t('catalog.community_badge') %>
+        </span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mt-1">
+          <%= t('catalog.community_heading') %>
+        </h2>
+      </div>
+      <span class="font-mono text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= @community_recipes.size %></span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @community_recipes.each do |recipe| %>
+        <%= render 'recipes/card', recipe: recipe, show_owner_actions: false, pantry_match: @pantry_matches[recipe.id] %>
+      <% end %>
+    </div>
+  </section>
+<% end %>
 
 <!-- Public Recipes Grid (6/page desktop, 4/page mobile) -->
 <% if @recipes.any? %>

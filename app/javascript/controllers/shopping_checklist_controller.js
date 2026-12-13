@@ -5,12 +5,13 @@ export default class extends Controller {
     storageKey: { type: String, default: "recipe_atelier_shopping_checked" },
     title: { type: String, default: "Shopping List" },
     totalLabel: { type: String, default: "Estimated Total" },
-    totalCost: { type: String, default: "$0" },
+    totalCost: { type: String, default: "0 DH" },
     purchasedTemplate: { type: String, default: "%{done} / %{total}" },
-    copiedMessage: { type: String, default: "Copied!" }
+    copiedMessage: { type: String, default: "Copied!" },
+    restockUrl: { type: String, default: "/foods/restock" }
   }
 
-  static targets = ["checkbox", "progressText", "progressBar", "remainingCost", "toast"]
+  static targets = ["checkbox", "progressText", "progressBar", "remainingCost", "missingCount", "toast"]
 
   connect() {
     this.restoreState()
@@ -30,6 +31,49 @@ export default class extends Controller {
     })
     this.saveState()
     this.update()
+  }
+
+  async restockPantry(event) {
+    event.preventDefault()
+    const btn = event.currentTarget
+    const checked = this.checkboxTargets.filter((cb) => cb.checked)
+    const selected = checked.length > 0 ? checked : this.checkboxTargets
+    if (selected.length === 0) return
+
+    const items = selected.map((cb) => {
+      let translations = {}
+      try { translations = JSON.parse(cb.dataset.itemTranslations || "{}") } catch (_) {}
+      return {
+        name: cb.dataset.itemBaseName || cb.dataset.itemName,
+        quantity: parseInt(cb.dataset.itemMissingQty || "1", 10),
+        measurement_unit: cb.dataset.itemBaseUnit || "pcs",
+        unit_price: parseInt(cb.dataset.itemUnitPrice || "0", 10),
+        translations
+      }
+    })
+
+    btn.disabled = true
+    try {
+      const csrf = document.querySelector("meta[name='csrf-token']")?.content || ""
+      const res = await fetch(this.restockUrlValue, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "X-CSRF-Token": csrf
+        },
+        body: JSON.stringify({ items }),
+        credentials: "same-origin"
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok) {
+        try { localStorage.removeItem(this.storageKeyValue) } catch (_) {}
+        this.showToast(data.message || "Added purchased items to Pantry!")
+        window.setTimeout(() => window.location.reload(), 900)
+      }
+    } finally {
+      btn.disabled = false
+    }
   }
 
   async copyList() {
@@ -62,7 +106,8 @@ export default class extends Controller {
       const cost = cb.dataset.itemCost || ""
       lines.push(`${mark} ${name} — ${qty} (${cost})`)
     })
-    lines.push("", `💰 ${this.totalLabelValue}: ${this.totalCostValue}`)
+    const liveTotal = this.hasRemainingCostTarget ? this.remainingCostTarget.textContent.trim() : this.totalCostValue
+    lines.push("", `💰 ${this.totalLabelValue}: ${liveTotal}`)
     return lines.join("\n")
   }
 
@@ -96,8 +141,12 @@ export default class extends Controller {
   update() {
     const total = this.checkboxTargets.length
     const checked = this.checkboxTargets.filter((cb) => cb.checked).length
+    const remaining = Math.max(0, total - checked)
     const pct = total > 0 ? Math.round((checked / total) * 100) : 100
 
+    if (this.hasMissingCountTarget) {
+      this.missingCountTarget.textContent = String(remaining)
+    }
     if (this.hasProgressTextTarget) {
       this.progressTextTarget.textContent = this.purchasedTemplateValue
         .replace("%{done}", checked)
@@ -129,6 +178,6 @@ export default class extends Controller {
     if (!this.hasToastTarget) return
     this.toastTarget.textContent = message
     this.toastTarget.classList.remove("hidden")
-    window.setTimeout(() => this.toastTarget.classList.add("hidden"), 2400)
+    window.setTimeout(() => this.toastTarget.classList.add("hidden"), 2800)
   }
 }

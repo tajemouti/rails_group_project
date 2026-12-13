@@ -1,6 +1,6 @@
 class RecipesController < ApplicationController
-  skip_before_action :authenticate_user!, only: [:show]
-  before_action :set_recipe, only: %i[show edit update destroy toggle_public cook]
+  skip_before_action :authenticate_user!, only: %i[show shopping_list]
+  before_action :set_recipe, only: %i[show edit update destroy toggle_public cook shopping_list]
 
   def index
     @recipes = current_user.recipes.with_summary_stats.recent.to_a
@@ -21,14 +21,31 @@ class RecipesController < ApplicationController
     @recipe_food = RecipeFood.new
   end
 
+  def shopping_list
+    authorize! :read, @recipe
+    @multiplier = params[:servings_multiplier].to_f
+    @multiplier = 1.0 unless @multiplier.positive?
+    calc = RecipeShoppingListCalculator.new(
+      recipe: @recipe,
+      user: current_user,
+      servings_multiplier: @multiplier,
+      locale: I18n.locale
+    )
+    @items = calc.items
+    @total_items_count = calc.total_items_count
+    @total_cost = calc.total_cost
+  end
+
   def new
     @recipe = current_user.recipes.new(servings: 4, cuisine: 'Mediterranean', difficulty: 'Medium', public: true)
+    2.times { @recipe.recipe_foods.build(quantity: 1, measurement_unit: 'pcs', unit_price: 5) }
   end
 
   def create
     @recipe = current_user.recipes.new(resolved_recipe_params)
     sync_custom_cuisine_translation!(@recipe)
     if @recipe.save
+      RecipeTranslationService.new(recipe: @recipe, source_locale: I18n.locale).call
       redirect_to recipe_path(@recipe), notice: t('flash.recipe_created')
     else
       render :new, status: :unprocessable_entity
@@ -37,6 +54,7 @@ class RecipesController < ApplicationController
 
   def edit
     authorize! :update, @recipe
+    @recipe.recipe_foods.build(quantity: 1, measurement_unit: 'pcs', unit_price: 5) if @recipe.recipe_foods.empty?
   end
 
   def update
@@ -44,6 +62,7 @@ class RecipesController < ApplicationController
     @recipe.assign_attributes(resolved_recipe_params)
     sync_custom_cuisine_translation!(@recipe)
     if @recipe.save
+      RecipeTranslationService.new(recipe: @recipe, source_locale: I18n.locale).call
       redirect_to recipe_path(@recipe), notice: t('flash.recipe_updated')
     else
       render :edit, status: :unprocessable_entity
@@ -93,7 +112,8 @@ class RecipesController < ApplicationController
   def recipe_params
     params.require(:recipe).permit(
       :name, :preparation_time, :cooking_time, :description,
-      :public, :cuisine, :custom_cuisine, :difficulty, :servings, :image_key, :image_url, :steps
+      :public, :cuisine, :custom_cuisine, :difficulty, :servings, :image_key, :image_url, :steps,
+      recipe_foods_attributes: %i[id ingredient_name quantity measurement_unit unit_price _destroy]
     )
   end
 

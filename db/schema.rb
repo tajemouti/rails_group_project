@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_13_120500) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_13_174000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -63,9 +63,13 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_13_120500) do
   create_table "recipe_foods", force: :cascade do |t|
     t.integer "quantity"
     t.bigint "recipe_id", null: false
-    t.bigint "food_id", null: false
+    t.bigint "food_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "ingredient_name"
+    t.string "measurement_unit", default: "pcs", null: false
+    t.decimal "unit_price", precision: 10, scale: 2, default: "0.0", null: false
+    t.jsonb "translations", default: {}, null: false
     t.index ["food_id"], name: "index_recipe_foods_on_food_id"
     t.index ["recipe_id", "food_id"], name: "index_recipe_foods_on_recipe_id_and_food_id", unique: true
     t.index ["recipe_id"], name: "index_recipe_foods_on_recipe_id"
@@ -121,7 +125,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_13_120500) do
   add_foreign_key "inventory_foods", "inventories"
   add_foreign_key "meal_plan_entries", "recipes"
   add_foreign_key "meal_plan_entries", "users"
-  add_foreign_key "recipe_foods", "foods"
+  add_foreign_key "recipe_foods", "foods", on_delete: :nullify
   add_foreign_key "recipe_foods", "recipes"
   add_foreign_key "recipes", "users"
 end

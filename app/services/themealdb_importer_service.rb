@@ -101,31 +101,36 @@ class ThemealdbImporterService
 
   def translate_meal(parsed)
     en_entry = { 'name' => parsed[:name], 'description' => parsed[:description], 'steps' => parsed[:steps] }
-    ing_trans = parsed[:ingredients].each_with_object({}) do |ing, acc|
-      u_map = UNIT_TRANSLATIONS[ing[:measurement_unit]] || { fr: ing[:measurement_unit], ar: ing[:measurement_unit] }
+    fr_entry, fr_ings = translate_bundle(parsed, 'fr')
+    ar_entry, ar_ings = translate_bundle(parsed, 'ar')
+
+    ing_trans = parsed[:ingredients].each_with_index.with_object({}) do |(ing, idx), acc|
+      u_map = Food::UNIT_TRANSLATIONS[ing[:measurement_unit].to_s.downcase] || {}
+      fr_unit = u_map['fr'] || ing[:measurement_unit]
+      ar_unit = u_map['ar'] || ing[:measurement_unit]
       acc[ing[:name]] = {
         'en' => { 'name' => ing[:name], 'measurement_unit' => ing[:measurement_unit] },
-        'fr' => { 'name' => translate_text(ing[:name], 'fr'), 'measurement_unit' => u_map[:fr] },
-        'ar' => { 'name' => translate_text(ing[:name], 'ar'), 'measurement_unit' => u_map[:ar] }
+        'fr' => { 'name' => fr_ings[idx].presence || ing[:name], 'measurement_unit' => fr_unit },
+        'ar' => { 'name' => ar_ings[idx].presence || ing[:name], 'measurement_unit' => ar_unit }
       }
     end
 
     {
-      recipe_translations: {
-        'en' => en_entry,
-        'fr' => translate_locale_entry(parsed, 'fr'),
-        'ar' => translate_locale_entry(parsed, 'ar')
-      },
+      recipe_translations: { 'en' => en_entry, 'fr' => fr_entry, 'ar' => ar_entry },
       ingredient_translations: ing_trans
     }
   end
 
-  def translate_locale_entry(parsed, lang)
-    {
-      'name' => translate_text(parsed[:name], lang),
-      'description' => translate_text(parsed[:description], lang),
+  def translate_bundle(parsed, lang)
+    ing_names = parsed[:ingredients].map { |i| i[:name] }
+    joined_meta = ([parsed[:name], parsed[:description]] + ing_names).join("\n")
+    translated_meta = translate_text(joined_meta, lang).split("\n")
+    entry = {
+      'name' => translated_meta[0].presence || parsed[:name],
+      'description' => translated_meta[1].presence || parsed[:description],
       'steps' => translate_text(parsed[:steps], lang)
     }
+    [entry, translated_meta.drop(2)]
   end
 
   def translate_text(text, lang)

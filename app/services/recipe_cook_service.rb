@@ -8,11 +8,13 @@ class RecipeCookService
 
   def call
     updated_count = 0
-    user_foods = @user.foods.index_by { |f| f.food.to_s.strip.downcase }
+    foods = @user.foods.to_a
+    foods_by_name = foods.index_by { |f| f.food.to_s.strip.downcase }
+    foods_by_id = foods.index_by(&:id)
 
     ActiveRecord::Base.transaction do
       @recipe.recipe_foods.includes(:food).each do |rf|
-        pantry_food = user_foods[rf.food.food.to_s.strip.downcase]
+        pantry_food = (rf.food_id && foods_by_id[rf.food_id]) || foods_by_name[rf.normalized_name]
         next unless pantry_food
 
         deduction = (rf.quantity.to_f * @multiplier).ceil

@@ -34,7 +34,7 @@ export default class extends Controller {
 
   connect() {
     const hasCustomUrl = this.hasUrlInputTarget && this.urlInputTarget.value.trim().length > 0
-    const initialTab = hasCustomUrl && !this.urlInputTarget.value.startsWith("data:image/") ? "url" : "gallery"
+    const initialTab = hasCustomUrl && !this.urlInputTarget.value.startsWith("data:image/") ? "url" : "upload"
     this.activateTab(initialTab)
   }
 

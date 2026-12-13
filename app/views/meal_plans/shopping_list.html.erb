@@ -8,6 +8,7 @@
   data-shopping-checklist-total-cost-value="<%= format_currency_amount(@total_cost) %>"
   data-shopping-checklist-purchased-template-value="<%= t('shopping.purchased_progress') %>"
   data-shopping-checklist-copied-message-value="<%= t('shopping.copied_toast') %>"
+  data-shopping-checklist-restock-url-value="<%= restock_foods_path %>"
   class="space-y-8"
 >
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -24,6 +25,12 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-2" data-no-print>
+      <% if @items.any? %>
+        <button type="button" data-action="click->shopping-checklist#restockPantry"
+                class="px-4 py-2 rounded-full text-xs font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm cursor-pointer transition-colors">
+          📦 <%= t('shopping.restock_pantry_btn') %>
+        </button>
+      <% end %>
       <button type="button" data-action="click->shopping-checklist#copyList"
               class="px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer">
         📋 <%= t('shopping.copy_list') %>
@@ -44,7 +51,7 @@
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
     <div class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5">
       <p class="text-xs uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]"><%= t('shopping.missing_items') %></p>
-      <p class="mt-2 font-mono tabular-nums text-3xl font-bold text-[#C2410C] dark:text-[#FB923C]"><%= @total_items_count %></p>
+      <p data-shopping-checklist-target="missingCount" class="mt-2 font-mono tabular-nums text-3xl font-bold text-[#C2410C] dark:text-[#FB923C]"><%= @total_items_count %></p>
     </div>
     <div class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5">
       <p class="text-xs uppercase tracking-wider text-[#5C4F46] dark:text-[#9A8E82]"><%= t('shopping.estimated_total') %></p>
@@ -84,6 +91,11 @@
                          data-action="change->shopping-checklist#toggle"
                          data-item-key="week-<%= item.food_id %>"
                          data-item-name="<%= item.name %>"
+                         data-item-base-name="<%= item.base_name %>"
+                         data-item-base-unit="<%= item.base_unit %>"
+                         data-item-missing-qty="<%= item.missing_quantity %>"
+                         data-item-unit-price="<%= item.unit_price %>"
+                         data-item-translations="<%= item.translations.to_json %>"
                          data-item-qty="<%= item.missing_quantity %> <%= item.measurement_unit %>"
                          data-item-cost="<%= format_currency_amount(item.total_price) %>"
                          data-item-price-mad="<%= item.total_price %>"

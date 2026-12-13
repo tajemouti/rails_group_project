@@ -35,7 +35,11 @@
 
   <div class="flex-1 flex flex-col p-5">
     <div class="flex items-center justify-between gap-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0] mb-2">
-      <span><%= t('recipes.by_chef', name: recipe.user.name) %></span>
+      <% if recipe.catalog_recipe? %>
+        <span class="font-medium text-[#5C4F46]/80 dark:text-[#9A8E82]"><%= recipe.localized_cuisine %></span>
+      <% else %>
+        <span><%= t('recipes.by_chef', name: recipe.user.name) %></span>
+      <% end %>
       <span class="font-mono tabular-nums font-medium text-[#C2410C] dark:text-[#FB923C]">
         <%= recipe.total_time %> <%= t('hero.stats.minutes') %>
       </span>

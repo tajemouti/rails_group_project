@@ -1,3 +1,9 @@
+<%
+  personal_name = if user_signed_in? && !current_user.demo_sandbox? && current_user.name.to_s.strip.downcase != 'chef demo'
+                    current_user.name.to_s.strip.split.first
+                  end
+  greeting_text = personal_name.present? ? t('ai_sous_chef.chat_greeting_named', name: personal_name) : t('ai_sous_chef.chat_greeting')
+%>
 <section
   id="ai_sous_chef_panel"
   data-controller="sous-chef-preview sous-chef-avatar sous-chef-chat"
@@ -5,7 +11,7 @@
   data-sous-chef-chat-chat-url-value="<%= chat_ai_sous_chef_path %>"
   data-sous-chef-chat-generate-url-value="<%= generate_recipe_ai_sous_chef_path %>"
   data-sous-chef-chat-recipe-id-value="<%= recipe&.id %>"
-  data-sous-chef-chat-greeting-value="<%= t('ai_sous_chef.chat_greeting') %>"
+  data-sous-chef-chat-greeting-value="<%= greeting_text %>"
   data-sous-chef-chat-chef-label-value="<%= t('ai_sous_chef.title') %>"
   data-sous-chef-chat-empty-error-value="<%= t('ai_sous_chef.empty_prompt_error') %>"
   class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-5 sm:p-7 shadow-sm overflow-hidden"
@@ -62,7 +68,7 @@
         <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#4D7C0F] dark:text-[#84CC16] mb-1">
           <%= t('ai_sous_chef.title') %>
         </span>
-        <p><%= t('ai_sous_chef.chat_greeting') %></p>
+        <p><%= greeting_text %></p>
       </div>
     </div>
   </div>

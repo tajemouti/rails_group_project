@@ -21,6 +21,7 @@ Rails.application.routes.draw do
   resources :foods, only: %i[index new create update destroy] do
     collection do
       delete :bulk_destroy
+      post :restock
     end
   end
 
@@ -28,6 +29,7 @@ Rails.application.routes.draw do
     member do
       patch :toggle_public
       post :cook
+      get :shopping_list
     end
     resources :recipe_foods, only: %i[create update destroy]
   end

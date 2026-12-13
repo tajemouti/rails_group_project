@@ -15,18 +15,18 @@
           </div>
         <% end %>
 
-        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium whitespace-nowrap">
+        <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs xl:text-sm font-medium whitespace-nowrap">
           <%= link_to t('nav.discover'), public_recipes_path,
-              class: "px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{current_page?(root_path) || current_page?(public_recipes_path) ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
+              class: "px-2.5 xl:px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{current_page?(root_path) || current_page?(public_recipes_path) ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
           <% if user_signed_in? %>
             <%= link_to t('nav.my_recipes'), recipes_path,
-                class: "px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'recipes' ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
+                class: "px-2.5 xl:px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'recipes' ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
             <%= link_to t('nav.pantry'), foods_path,
-                class: "px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'foods' ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
+                class: "px-2.5 xl:px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'foods' ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
             <%= link_to t('nav.meal_plan'), meal_plan_path,
-                class: "px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'meal_plans' ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
+                class: "px-2.5 xl:px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'meal_plans' ? 'bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
             <%= link_to t('nav.shopping_list'), general_shopping_list_path,
-                class: "px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'general_shopping_lists' ? 'bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
+                class: "px-2.5 xl:px-3.5 py-2 rounded-full transition-colors whitespace-nowrap #{controller_name == 'general_shopping_lists' ? 'bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] font-semibold' : 'text-[#5C4F46] dark:text-[#D6CCC2] hover:bg-[#E8DFD1]/60 dark:hover:bg-[#221C18]'}" %>
           <% end %>
         </nav>
       </div>

@@ -6,15 +6,12 @@ class PublicRecipesController < ApplicationController
 
   def index
     base_scope = Recipe.visible_public_for(current_user)
-    @total_public_recipes = base_scope.count
-    @average_prep_time = base_scope.average(:preparation_time)&.round || 0
-    @cuisines_count = base_scope.distinct.count(:cuisine)
-    @available_cuisines = Recipe.available_cuisines
-    @featured_recipes = curated_featured_recipes(base_scope)
-    @featured_recipe = @featured_recipes.first
+    load_hero_stats(base_scope)
+    @community_recipes = load_community_recipes(base_scope)
 
-    all_matching = filtered_public_recipes(base_scope).to_a
-    @pantry_matches = user_signed_in? ? PantryMatcherService.new(current_user).match_all(all_matching) : {}
+    catalog_scope = active_filters? ? base_scope : base_scope.catalog_only
+    all_matching = filtered_public_recipes(catalog_scope).to_a
+    @pantry_matches = compute_pantry_matches(all_matching + @community_recipes)
     sort_by_pantry_readiness!(all_matching) if user_signed_in? && params[:ready] == '1'
 
     @per_page = resolved_per_page
@@ -34,6 +31,29 @@ class PublicRecipesController < ApplicationController
   end
 
   private
+
+  def load_hero_stats(base_scope)
+    @total_public_recipes = base_scope.count
+    @average_prep_time = base_scope.average(:preparation_time)&.round || 0
+    @cuisines_count = base_scope.distinct.count(:cuisine)
+    @available_cuisines = Recipe.available_cuisines
+    @featured_recipes = curated_featured_recipes(base_scope)
+    @featured_recipe = @featured_recipes.first
+  end
+
+  def active_filters?
+    %i[q cuisine difficulty max_time].any? { |k| params[k].present? }
+  end
+
+  def load_community_recipes(base_scope)
+    return [] if active_filters?
+
+    base_scope.community_shared.includes(:user).with_summary_stats.recent.limit(12).to_a
+  end
+
+  def compute_pantry_matches(recipes)
+    user_signed_in? ? PantryMatcherService.new(current_user).match_all(recipes) : {}
+  end
 
   def resolved_per_page
     return MOBILE_PER_PAGE if params[:per_page].to_s == '4'

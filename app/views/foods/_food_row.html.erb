@@ -1,5 +1,9 @@
+<%
+  form_id = "edit_food_form_#{food.id}"
+  unit_options = Food::MEASUREMENT_UNITS.map { |u| [Food.translate_unit(u), u] }
+%>
 <tr id="food_row_<%= food.id %>" class="hover:bg-[#FBF8F3]/70 dark:hover:bg-[#161210]/50 transition-colors <%= local_assigns[:just_saved] ? 'pantry-row-saved' : '' %>">
-  <td class="px-5 py-3.5">
+  <td class="px-4 py-3">
     <input
       type="checkbox"
       value="<%= food.id %>"
@@ -9,27 +13,72 @@
       class="w-4 h-4 rounded accent-[#C2410C] cursor-pointer"
     >
   </td>
-  <td class="px-5 py-3.5">
-    <div class="flex items-center gap-2.5">
-      <span data-stock-dot class="w-2.5 h-2.5 rounded-full transition-colors <%= food.in_stock? ? 'bg-[#65A30D] shadow-[0_0_8px_rgba(101,163,13,0.45)]' : 'bg-[#EA580C] shadow-[0_0_8px_rgba(234,88,12,0.45)]' %>"></span>
-      <span class="text-sm font-semibold text-[#1F1916] dark:text-[#F7F3EC]"><%= food.localized_name %></span>
+  <td class="px-4 py-3">
+    <div class="flex items-center gap-2 min-w-[150px]">
+      <span data-stock-dot class="w-2.5 h-2.5 shrink-0 rounded-full transition-colors <%= food.in_stock? ? 'bg-[#65A30D] shadow-[0_0_8px_rgba(101,163,13,0.45)]' : 'bg-[#EA580C] shadow-[0_0_8px_rgba(234,88,12,0.45)]' %>"></span>
+      <input
+        type="text"
+        name="food[food]"
+        form="<%= form_id %>"
+        value="<%= food.food %>"
+        aria-label="<%= food.localized_name %>"
+        class="w-full min-w-0 rounded-lg border border-transparent hover:border-[#E8DFD1] focus:border-[#C2410C] dark:hover:border-[#362C26] bg-transparent focus:bg-[#FBF8F3] dark:focus:bg-[#161210] px-2 py-1 text-sm font-semibold text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none"
+      >
+      <% if I18n.locale != :en && food.localized_name != food.food %>
+        <span class="text-[11px] text-[#5C4F46] dark:text-[#9A8E82] shrink-0">(<%= food.localized_name %>)</span>
+      <% end %>
     </div>
   </td>
-  <td class="px-5 py-3.5 text-sm text-[#5C4F46] dark:text-[#B8ACA0] font-mono">
-    <%= food.localized_measurement_unit %>
+  <td class="px-4 py-3 text-sm font-mono">
+    <select
+      name="food[measurement_unit]"
+      form="<%= form_id %>"
+      aria-label="<%= t('foods.unit') %>"
+      class="rounded-lg border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-2 py-1 text-xs text-[#1F1916] dark:text-[#F7F3EC]"
+    >
+      <% unit_options.each do |label, val| %>
+        <option value="<%= val %>" <%= 'selected' if food.measurement_unit.to_s.downcase == val %>><%= label %></option>
+      <% end %>
+      <% unless Food::MEASUREMENT_UNITS.include?(food.measurement_unit.to_s.downcase) %>
+        <option value="<%= food.measurement_unit %>" selected><%= food.localized_measurement_unit %></option>
+      <% end %>
+    </select>
   </td>
-  <td class="px-5 py-3.5 text-sm font-mono tabular-nums font-medium text-[#1F1916] dark:text-[#F7F3EC]">
-    <%= format_currency_amount(food.price) %>
+  <td class="px-4 py-3 text-sm font-mono tabular-nums font-medium text-[#1F1916] dark:text-[#F7F3EC]">
+    <div class="inline-flex items-center gap-1.5">
+      <input
+        type="number"
+        name="food[price]"
+        form="<%= form_id %>"
+        min="0"
+        value="<%= food.price %>"
+        aria-label="<%= t('foods.price') %>"
+        class="w-16 rounded-lg border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-2 py-1 text-xs font-mono tabular-nums"
+      >
+      <span class="text-[11px] text-[#4D7C0F] dark:text-[#84CC16] whitespace-nowrap"><%= format_currency_amount(food.price) %></span>
+    </div>
   </td>
-  <td class="px-5 py-3.5">
-    <%= form_with model: food, method: :patch, data: { action: 'submit->pwa-install#handlePantrySubmit' }, class: "inline-flex items-center gap-2" do |f| %>
+  <td class="px-4 py-3">
+    <%= form_with model: food, id: form_id, method: :patch, data: { action: 'submit->pwa-install#handlePantrySubmit' }, class: "inline-flex items-center gap-1.5" do |f| %>
+      <button
+        type="button"
+        onclick="const i=this.nextElementSibling; i.value=Math.max(0,(parseInt(i.value||0,10)-1));"
+        aria-label="-"
+        class="w-7 h-7 rounded-lg border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] font-bold text-xs hover:border-[#C2410C] cursor-pointer"
+      >−</button>
       <%= f.number_field :quantity, min: 0, value: food.quantity,
-          class: "w-20 rounded-lg border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-2.5 py-1 text-sm font-mono tabular-nums" %>
+          class: "w-16 rounded-lg border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-2 py-1 text-sm text-center font-mono tabular-nums" %>
+      <button
+        type="button"
+        onclick="const i=this.previousElementSibling; i.value=(parseInt(i.value||0,10)+1);"
+        aria-label="+"
+        class="w-7 h-7 rounded-lg border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] font-bold text-xs hover:border-[#4D7C0F] cursor-pointer"
+      >+</button>
       <%= f.submit t('foods.update_qty'),
-          class: "px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] hover:border-[#4D7C0F] hover:text-[#4D7C0F] cursor-pointer" %>
+          class: "ms-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] hover:border-[#4D7C0F] hover:text-[#4D7C0F] cursor-pointer" %>
     <% end %>
   </td>
-  <td class="px-5 py-3.5 text-end">
+  <td class="px-4 py-3 text-end">
     <%= button_to t('foods.delete_btn'), food_path(food), method: :delete,
         form: { class: 'inline', data: { turbo_confirm: t('foods.delete_confirm') } },
         class: "px-3 py-1 rounded-full text-xs font-semibold text-[#C2410C] dark:text-[#FB923C] hover:bg-[#C2410C]/10 cursor-pointer" %>

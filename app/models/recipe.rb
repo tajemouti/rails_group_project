@@ -10,9 +10,13 @@ class Recipe < ApplicationRecord
   ].freeze
 
   belongs_to :user
-  has_many :recipe_foods, foreign_key: :recipe_id, dependent: :destroy
+  has_many :recipe_foods, foreign_key: :recipe_id, dependent: :destroy, inverse_of: :recipe
   has_many :foods, through: :recipe_foods
   has_many :meal_plan_entries, dependent: :destroy
+
+  accepts_nested_attributes_for :recipe_foods,
+                                allow_destroy: true,
+                                reject_if: ->(attrs) { attrs['ingredient_name'].blank? && attrs['food_id'].blank? }
 
   validates :name, :preparation_time, :cooking_time, :description, presence: true
   validates :preparation_time, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
@@ -41,10 +45,13 @@ class Recipe < ApplicationRecord
       .select(
         'recipes.*',
         'COUNT(recipe_foods.id) AS total_food_items_count',
-        'COALESCE(SUM(recipe_foods.quantity * foods.price), 0) AS total_food_price_sum'
+        'COALESCE(SUM(recipe_foods.quantity * COALESCE(NULLIF(recipe_foods.unit_price, 0), foods.price, 0)), 0) ' \
+        'AS total_food_price_sum'
       )
       .group('recipes.id')
   }
+  scope :community_shared, -> { where("external_source IS NULL OR external_source != 'themealdb'") }
+  scope :catalog_only, -> { where(external_source: 'themealdb') }
   scope :filter_by_query, lambda { |query|
     return all if query.blank?
 
@@ -95,11 +102,15 @@ class Recipe < ApplicationRecord
     end
   end
 
+  def catalog_recipe?
+    external_source == 'themealdb'
+  end
+
   def total_price
     if has_attribute?(:total_food_price_sum)
-      self[:total_food_price_sum].to_i
+      self[:total_food_price_sum].to_f.round
     else
-      recipe_foods.joins(:food).sum('recipe_foods.quantity * foods.price').to_i
+      recipe_foods.includes(:food).sum(&:line_total).round
     end
   end
 

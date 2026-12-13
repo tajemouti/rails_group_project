@@ -121,11 +121,11 @@
       <ul class="divide-y divide-[#E8DFD1] dark:divide-[#362C26] text-sm">
         <% recipe_foods.each do |rf| %>
           <li class="py-2.5 flex items-center justify-between gap-2">
-            <span class="font-medium"><%= rf.food.localized_name %></span>
+            <span class="font-medium"><%= rf.display_name %></span>
             <div class="text-end shrink-0">
               <span class="block font-mono tabular-nums font-semibold text-[#C2410C] dark:text-[#FB923C]">
                 <span data-recipe-scaler-target="quantity" data-base-quantity="<%= rf.quantity %>"><%= rf.quantity %></span>
-                <%= rf.food.localized_measurement_unit %>
+                <%= rf.display_unit %>
               </span>
               <span
                 data-recipe-scaler-target="linePrice"

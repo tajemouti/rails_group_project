@@ -34,7 +34,7 @@
       </div>
       <div class="lg:col-span-2 min-w-0">
         <%= f.label :measurement_unit, t('foods.unit'), class: "block text-xs font-medium text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
-        <%= f.select :measurement_unit, Food::MEASUREMENT_UNITS, {},
+        <%= f.select :measurement_unit, Food::MEASUREMENT_UNITS.map { |u| [Food.translate_unit(u), u] }, {},
             class: "w-full min-w-0 max-w-full truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2 text-sm" %>
       </div>
       <div class="lg:col-span-2">
@@ -54,14 +54,24 @@
     <% end %>
   </section>
 
-  <!-- Search Pantry -->
-  <div class="flex items-center justify-between gap-3">
+  <!-- Search & Stock Filter Pills -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
     <%= form_with url: foods_path, method: :get, local: true, class: "flex-1 min-w-0 max-w-md flex gap-2" do |f| %>
+      <%= hidden_field_tag :stock, params[:stock] if params[:stock].present? %>
       <%= f.text_field :q, value: params[:q], placeholder: t('foods.search_placeholder'),
           class: "flex-1 min-w-0 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-4 py-2 text-sm focus:outline-none focus:border-[#C2410C]" %>
       <%= f.submit t('filters.apply'),
           class: "shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] text-white cursor-pointer" %>
     <% end %>
+
+    <div class="inline-flex items-center gap-1.5 rounded-full border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-1 text-xs font-semibold">
+      <%= link_to t('foods.filter_all'), foods_path(q: params[:q].presence),
+          class: "px-3 py-1 rounded-full transition-colors #{params[:stock].blank? ? 'bg-[#C2410C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA] hover:text-[#1F1916]'}" %>
+      <%= link_to t('foods.filter_in_stock'), foods_path(q: params[:q].presence, stock: 'in'),
+          class: "px-3 py-1 rounded-full transition-colors #{params[:stock] == 'in' ? 'bg-[#4D7C0F] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA] hover:text-[#1F1916]'}" %>
+      <%= link_to t('foods.filter_out_of_stock'), foods_path(q: params[:q].presence, stock: 'out'),
+          class: "px-3 py-1 rounded-full transition-colors #{params[:stock] == 'out' ? 'bg-[#EA580C] text-white' : 'text-[#5C4F46] dark:text-[#C4B7AA] hover:text-[#1F1916]'}" %>
+    </div>
   </div>
 
   <!-- Pantry Inventory Table with Select All & Bulk Delete -->
