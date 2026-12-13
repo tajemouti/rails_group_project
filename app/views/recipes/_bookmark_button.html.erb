@@ -1,0 +1,34 @@
+<%
+  is_bookmarked = !local_assigns[:bookmarked].nil? ? bookmarked : (user_signed_in? && current_user.bookmarked?(recipe))
+  pill_base = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer"
+  pill_style = is_bookmarked ? "bg-amber-500/15 text-amber-700 dark:bg-amber-400/20 dark:text-amber-300 border border-amber-500/40" : "border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#5C4F46] dark:text-[#C4B7AA] hover:border-amber-500 hover:text-amber-700"
+%>
+<span id="recipe_bookmark_<%= recipe.id %>" class="inline-flex">
+  <% if user_signed_in? %>
+    <%= button_to recipe_bookmark_path(recipe),
+        method: (is_bookmarked ? :delete : :post),
+        form: { class: 'inline' },
+        title: is_bookmarked ? t('social.saved') : t('social.save'),
+        aria: { label: is_bookmarked ? t('social.saved') : t('social.save') },
+        class: "#{pill_base} #{pill_style}" do %>
+      <span aria-hidden="true"><%= is_bookmarked ? '★' : '☆' %></span>
+      <% if local_assigns[:show_label] %>
+        <span><%= is_bookmarked ? t('social.saved') : t('social.save') %></span>
+      <% end %>
+    <% end %>
+  <% else %>
+    <button
+      type="button"
+      data-auth-gate="true"
+      data-auth-gate-message="<%= t('auth_gate.social_message') %>"
+      title="<%= t('social.save') %>"
+      aria-label="<%= t('social.save') %>"
+      class="<%= pill_base %> <%= pill_style %>"
+    >
+      <span aria-hidden="true">☆</span>
+      <% if local_assigns[:show_label] %>
+        <span><%= t('social.save') %></span>
+      <% end %>
+    </button>
+  <% end %>
+</span>

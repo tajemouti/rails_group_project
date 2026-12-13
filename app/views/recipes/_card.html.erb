@@ -38,7 +38,10 @@
       <% if recipe.catalog_recipe? %>
         <span class="font-medium text-[#5C4F46]/80 dark:text-[#9A8E82]"><%= recipe.localized_cuisine %></span>
       <% else %>
-        <span><%= t('recipes.by_chef', name: recipe.user.name) %></span>
+        <%= link_to chef_path(recipe.user), class: "inline-flex items-center gap-1.5 hover:text-[#C2410C] dark:hover:text-[#FB923C] transition-colors font-medium" do %>
+          <%= render 'shared/chef_avatar', user: recipe.user, size_class: 'w-5 h-5 text-[9px]' %>
+          <span class="truncate"><%= t('recipes.by_chef', name: recipe.user.name) %></span>
+        <% end %>
       <% end %>
       <span class="font-mono tabular-nums font-medium text-[#C2410C] dark:text-[#FB923C]">
         <%= recipe.total_time %> <%= t('hero.stats.minutes') %>
@@ -53,13 +56,15 @@
       <%= recipe.localized_description %>
     </p>
 
-    <div class="mt-4 pt-4 border-t border-[#E8DFD1] dark:border-[#362C26] flex items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-3 font-mono tabular-nums text-[#5C4F46] dark:text-[#B8ACA0]">
+    <div class="mt-4 pt-4 border-t border-[#E8DFD1] dark:border-[#362C26] flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2.5 font-mono tabular-nums text-[#5C4F46] dark:text-[#B8ACA0]">
         <span><%= t('recipes.ingredients_count', count: recipe.total_food_items) %></span>
         <span class="font-semibold text-[#4D7C0F] dark:text-[#84CC16]"><%= format_currency_amount(recipe.total_price) %></span>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5">
+        <%= render 'recipes/like_button', recipe: recipe, liked: (@liked_recipe_ids ? @liked_recipe_ids.include?(recipe.id) : nil) %>
+        <%= render 'recipes/bookmark_button', recipe: recipe, bookmarked: (@bookmarked_recipe_ids ? @bookmarked_recipe_ids.include?(recipe.id) : nil) %>
         <% if show_owner_actions && can?(:destroy, recipe) %>
           <%= button_to t('recipes.delete_recipe'), recipe_path(recipe), method: :delete,
               form: { data: { turbo_confirm: t('recipes.delete_confirm') } },

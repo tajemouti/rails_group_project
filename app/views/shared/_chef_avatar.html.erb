@@ -1,0 +1,12 @@
+<% size_class = local_assigns[:size_class] || 'w-9 h-9 text-xs' %>
+<% if user.safe_avatar_url.present? %>
+  <img
+    src="<%= user.safe_avatar_url %>"
+    alt="<%= user.name %>"
+    class="<%= size_class %> rounded-full object-cover object-center border border-[#E8DFD1] dark:border-[#362C26] shrink-0"
+  >
+<% else %>
+  <span class="<%= size_class %> rounded-full bg-gradient-to-br from-[#C2410C] to-[#EA580C] text-white font-bold inline-flex items-center justify-center shrink-0 select-none">
+    <%= user.initials %>
+  </span>
+<% end %>

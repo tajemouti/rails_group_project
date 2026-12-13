@@ -1,0 +1,79 @@
+<% content_for(:title, @chef.name) %>
+
+<div class="space-y-8">
+  <section class="rounded-[2rem] border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="flex items-start sm:items-center gap-4 min-w-0">
+        <%= render 'shared/chef_avatar', user: @chef, size_class: 'w-16 h-16 sm:w-20 sm:h-20 text-xl' %>
+        <div class="min-w-0 space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+              <%= @chef.name %>
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold <%= @chef.super_admin? ? 'bg-[#C2410C] text-white' : 'bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16]' %>">
+              <%= @chef.super_admin? ? '★ ' : '' %><%= t("ranks.#{@chef.chef_rank}") %>
+            </span>
+          </div>
+
+          <% if @chef.culinary_specialty.present? || @chef.location.present? %>
+            <p class="text-xs font-medium text-[#C2410C] dark:text-[#FB923C]">
+              <%= [@chef.culinary_specialty, @chef.location].compact_blank.join(' · ') %>
+            </p>
+          <% end %>
+
+          <% if @chef.bio.present? %>
+            <p class="text-sm text-[#5C4F46] dark:text-[#C4B7AA] max-w-2xl leading-relaxed">
+              <%= @chef.bio %>
+            </p>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="shrink-0">
+        <% if user_signed_in? && current_user.id == @chef.id %>
+          <%= link_to t('account.edit_profile_heading'), account_path(tab: 'profile'),
+              class: "px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] hover:border-[#C2410C]" %>
+        <% else %>
+          <%= render 'chefs/follow_button', chef: @chef %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="mt-6 pt-5 border-t border-[#E8DFD1] dark:border-[#362C26] grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+      <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-3">
+        <span class="block font-mono text-xl font-bold"><%= @recipes.size %></span>
+        <span class="text-[11px] text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('chefs.published_recipes') %></span>
+      </div>
+      <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-3">
+        <span class="block font-mono text-xl font-bold text-[#C2410C] dark:text-[#FB923C]"><%= @likes_received %></span>
+        <span class="text-[11px] text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.stats.likes_received') %></span>
+      </div>
+      <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-3">
+        <span class="block font-mono text-xl font-bold"><%= @followers_count %></span>
+        <span class="text-[11px] text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.stats.followers') %></span>
+      </div>
+      <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-3">
+        <span class="block font-mono text-xl font-bold"><%= @following_count %></span>
+        <span class="text-[11px] text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.stats.following') %></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+      <%= t('chefs.recipes_by', name: @chef.name) %>
+    </h2>
+
+    <% if @recipes.any? %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @recipes.each do |recipe| %>
+          <%= render 'recipes/card', recipe: recipe, show_owner_actions: false %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="rounded-3xl border border-dashed border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-12 text-center">
+        <p class="text-sm text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('chefs.no_public_recipes') %></p>
+      </div>
+    <% end %>
+  </section>
+</div>

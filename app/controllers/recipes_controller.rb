@@ -1,17 +1,12 @@
 class RecipesController < ApplicationController
-  skip_before_action :authenticate_user!, only: %i[show shopping_list]
+  skip_before_action :authenticate_user!, only: %i[show]
   before_action :set_recipe, only: %i[show edit update destroy toggle_public cook shopping_list]
 
   def index
     @recipes = current_user.recipes.with_summary_stats.recent.to_a
     @pantry_matches = PantryMatcherService.new(current_user).match_all(@recipes)
-    return unless params[:ready] == '1'
-
-    @recipes.sort_by! do |recipe|
-      match = @pantry_matches[recipe.id]
-      has_items = match&.total_count.to_i.positive? ? 0 : 1
-      [has_items, -(match&.readiness_percent || 0), match&.missing_count || 999, -(match&.matched_count || 0)]
-    end
+    preload_social_ids(@recipes)
+    sort_recipes_by_readiness!(@recipes) if params[:ready] == '1'
   end
 
   def show
@@ -19,6 +14,8 @@ class RecipesController < ApplicationController
     @recipe_foods = @recipe.recipe_foods.includes(:food).order(created_at: :asc)
     @available_foods = current_user ? current_user.foods.alphabetical : Food.none
     @recipe_food = RecipeFood.new
+    @comments = @recipe.recipe_comments.includes(:user).recent
+    @new_comment = RecipeComment.new
   end
 
   def shopping_list
@@ -104,6 +101,20 @@ class RecipesController < ApplicationController
   end
 
   private
+
+  def preload_social_ids(recipes)
+    ids = recipes.map(&:id)
+    @liked_recipe_ids = current_user.recipe_likes.where(recipe_id: ids).pluck(:recipe_id).to_set
+    @bookmarked_recipe_ids = current_user.recipe_bookmarks.where(recipe_id: ids).pluck(:recipe_id).to_set
+  end
+
+  def sort_recipes_by_readiness!(recipes)
+    recipes.sort_by! do |recipe|
+      match = @pantry_matches[recipe.id]
+      has_items = match&.total_count.to_i.positive? ? 0 : 1
+      [has_items, -(match&.readiness_percent || 0), match&.missing_count || 999, -(match&.matched_count || 0)]
+    end
+  end
 
   def set_recipe
     @recipe = Recipe.includes(:user).find(params[:id])

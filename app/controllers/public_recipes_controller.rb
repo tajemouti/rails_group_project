@@ -1,5 +1,6 @@
 class PublicRecipesController < ApplicationController
   skip_before_action :authenticate_user!
+  before_action :authorize_super_admin!, only: %i[import_more import_single]
 
   DESKTOP_PER_PAGE = 6
   MOBILE_PER_PAGE = 4
@@ -10,6 +11,7 @@ class PublicRecipesController < ApplicationController
     @community_recipes = load_community_recipes(base_scope)
 
     catalog_scope = active_filters? ? base_scope : base_scope.catalog_only
+    catalog_scope = apply_following_filter(catalog_scope)
     all_matching = filtered_public_recipes(catalog_scope).to_a
     @pantry_matches = compute_pantry_matches(all_matching + @community_recipes)
     sort_by_pantry_readiness!(all_matching) if user_signed_in? && params[:ready] == '1'
@@ -17,10 +19,11 @@ class PublicRecipesController < ApplicationController
     @per_page = resolved_per_page
     @viewport_mode = @per_page == MOBILE_PER_PAGE ? 'mobile' : 'desktop'
     paginate_recipes(all_matching)
+    preload_social_state(@recipes + @community_recipes)
   end
 
   def import_more
-    owner = user_signed_in? ? current_user : DemoAccountSeeder.ensure_catalog_chef!
+    owner = DemoAccountSeeder.ensure_catalog_chef!
     imported = ThemealdbImporterService.new(owner: owner, count: 4).call
 
     if imported.any?
@@ -34,7 +37,7 @@ class PublicRecipesController < ApplicationController
     query = params[:q].to_s.strip
     base_scope = Recipe.visible_public_for(current_user)
     local_recipes = filtered_public_recipes(base_scope).limit(6).to_a
-    remote_meals = fetch_remote_search_matches(query)
+    remote_meals = current_user&.super_admin? ? fetch_remote_search_matches(query) : []
 
     render json: {
       local: local_recipes.map { |r| serialize_local_recipe(r) },
@@ -43,7 +46,7 @@ class PublicRecipesController < ApplicationController
   end
 
   def import_single
-    owner = user_signed_in? ? current_user : DemoAccountSeeder.ensure_catalog_chef!
+    owner = DemoAccountSeeder.ensure_catalog_chef!
     recipe = ThemealdbImporterService.new(owner: owner, count: 1).import_by_id(params[:id_meal])
     return render json: { error: t('catalog.imported_none') }, status: :unprocessable_entity unless recipe
 
@@ -55,10 +58,33 @@ class PublicRecipesController < ApplicationController
 
   private
 
+  def authorize_super_admin!
+    return if current_user&.super_admin?
+
+    respond_to do |format|
+      format.json { render json: { error: t('flash.unauthorized') }, status: :forbidden }
+      format.html { redirect_to public_recipes_path, alert: t('flash.unauthorized') }
+    end
+  end
+
+  def apply_following_filter(scope)
+    return scope unless user_signed_in? && params[:following] == '1'
+
+    scope.from_chefs(current_user.following_chefs.select(:id))
+  end
+
+  def preload_social_state(recipes)
+    return unless user_signed_in?
+
+    ids = recipes.map(&:id).uniq
+    @liked_recipe_ids = current_user.recipe_likes.where(recipe_id: ids).pluck(:recipe_id).to_set
+    @bookmarked_recipe_ids = current_user.recipe_bookmarks.where(recipe_id: ids).pluck(:recipe_id).to_set
+  end
+
   def fetch_remote_search_matches(query)
     return [] if query.length < 2
 
-    owner = user_signed_in? ? current_user : DemoAccountSeeder.ensure_catalog_chef!
+    owner = DemoAccountSeeder.ensure_catalog_chef!
     ThemealdbImporterService.new(owner: owner).search_remote(query, locale: I18n.locale, limit: 5)
   end
 
@@ -83,7 +109,7 @@ class PublicRecipesController < ApplicationController
   end
 
   def active_filters?
-    %i[q cuisine difficulty max_time].any? { |k| params[k].present? }
+    %i[q cuisine difficulty max_time following].any? { |k| params[k].present? }
   end
 
   def load_community_recipes(base_scope)

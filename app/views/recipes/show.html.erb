@@ -44,15 +44,23 @@
                 <%= t("difficulties.#{@recipe.difficulty}", default: @recipe.difficulty) %>
               </span>
               <% unless @recipe.catalog_recipe? %>
-                <span class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
-                  <%= t('recipes.by_chef', name: @recipe.user.name) %>
-                </span>
+                <div class="inline-flex items-center gap-2">
+                  <%= link_to chef_path(@recipe.user), class: "inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F1916] dark:text-[#F7F3EC] hover:text-[#C2410C] dark:hover:text-[#FB923C] transition-colors" do %>
+                    <%= render 'shared/chef_avatar', user: @recipe.user, size_class: 'w-6 h-6 text-[10px]' %>
+                    <span><%= t('recipes.by_chef', name: @recipe.user.name) %></span>
+                  <% end %>
+                  <%= render 'chefs/follow_button', chef: @recipe.user, compact: true %>
+                </div>
               <% end %>
             </div>
 
-            <% if can?(:update, @recipe) %>
-              <%= render 'recipes/visibility_toggle', recipe: @recipe %>
-            <% end %>
+            <div class="flex flex-wrap items-center gap-2">
+              <%= render 'recipes/like_button', recipe: @recipe %>
+              <%= render 'recipes/bookmark_button', recipe: @recipe, show_label: true %>
+              <% if can?(:update, @recipe) %>
+                <%= render 'recipes/visibility_toggle', recipe: @recipe %>
+              <% end %>
+            </div>
           </div>
 
           <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1916] dark:text-[#F7F3EC] leading-tight">
@@ -110,10 +118,22 @@
               <% end %>
 
               <!-- Generate Single-Recipe Shopping List (respects live servings_multiplier) -->
-              <%= form_with url: shopping_list_recipe_path(@recipe), method: :get, local: true, class: 'inline' do %>
-                <%= hidden_field_tag :servings_multiplier, '1.0', data: { multiplier_input: true } %>
+              <% if user_signed_in? %>
+                <%= form_with url: shopping_list_recipe_path(@recipe), method: :get, local: true, class: 'inline' do %>
+                  <%= hidden_field_tag :servings_multiplier, '1.0', data: { multiplier_input: true } %>
+                  <button
+                    type="submit"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border border-[#4D7C0F]/40 bg-[#4D7C0F]/10 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#4D7C0F] hover:text-white cursor-pointer transition-colors"
+                  >
+                    <span>🛒</span>
+                    <span><%= t('shopping.generate_recipe_list') %></span>
+                  </button>
+                <% end %>
+              <% else %>
                 <button
-                  type="submit"
+                  type="button"
+                  data-auth-gate="true"
+                  data-auth-gate-message="<%= t('auth_gate.shopping_list_message') %>"
                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border border-[#4D7C0F]/40 bg-[#4D7C0F]/10 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#4D7C0F] hover:text-white cursor-pointer transition-colors"
                 >
                   <span>🛒</span>
@@ -133,6 +153,16 @@
                     <span><%= t('cook_mode.mark_cooked') %></span>
                   </button>
                 <% end %>
+              <% else %>
+                <button
+                  type="button"
+                  data-auth-gate="true"
+                  data-auth-gate-message="<%= t('auth_gate.cook_message') %>"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm cursor-pointer transition-colors"
+                >
+                  <span>✓</span>
+                  <span><%= t('cook_mode.mark_cooked') %></span>
+                </button>
               <% end %>
 
               <span data-recipe-scaler-target="progressDisplay"
@@ -218,6 +248,11 @@
         <p class="text-sm text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('recipes.no_steps') %></p>
       <% end %>
     </section>
+  </div>
+
+  <!-- Community Comments & "I Made It" Notes -->
+  <div data-cook-hide>
+    <%= render 'recipes/comments_section', recipe: @recipe, comments: @comments, new_comment: @new_comment %>
   </div>
 
   <!-- Contextual AI Sous-Chef for this Recipe -->

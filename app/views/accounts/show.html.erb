@@ -1,0 +1,314 @@
+<% content_for(:title, t('account.title')) %>
+
+<div class="space-y-8">
+  <!-- Editorial Chef Studio Header -->
+  <section class="rounded-[2rem] border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-4 min-w-0">
+        <%= render 'shared/chef_avatar', user: current_user, size_class: 'w-16 h-16 sm:w-20 sm:h-20 text-xl' %>
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC] truncate">
+              <%= current_user.name %>
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold <%= current_user.super_admin? ? 'bg-[#C2410C] text-white' : 'bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16]' %>">
+              <%= current_user.super_admin? ? '★ ' : '' %><%= t("ranks.#{current_user.chef_rank}") %>
+            </span>
+          </div>
+          <p class="text-xs text-[#5C4F46] dark:text-[#B8ACA0] truncate"><%= current_user.email %></p>
+          <% if current_user.culinary_specialty.present? || current_user.location.present? %>
+            <p class="text-xs text-[#786B61] dark:text-[#A3968A]">
+              <%= [current_user.culinary_specialty, current_user.location].compact_blank.join(' · ') %>
+            </p>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <%= link_to chef_path(current_user),
+            class: "px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] hover:border-[#C2410C] transition-colors" do %>
+          <%= t('account.view_public_profile') %>
+        <% end %>
+        <%= link_to edit_user_registration_path,
+            class: "px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] hover:border-[#C2410C] transition-colors" do %>
+          <%= t('account.security_settings') %>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="mt-6 pt-5 border-t border-[#E8DFD1] dark:border-[#362C26] grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+      <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-3">
+        <span class="block font-mono text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC]"><%= @recipes_count %></span>
+        <span class="text-[11px] text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.stats.recipes') %></span>
+      </div>
+      <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-3">
+        <span class="block font-mono text-xl font-bold text-[#C2410C] dark:text-[#FB923C]"><%= @likes_received %></span>
+        <span class="text-[11px] text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.stats.likes_received') %></span>
+      </div>
+      <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-3">
+        <span class="block font-mono text-xl font-bold text-[#4D7C0F] dark:text-[#84CC16]"><%= @saved_count %></span>
+        <span class="text-[11px] text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.stats.saved') %></span>
+      </div>
+      <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-3">
+        <span class="block font-mono text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC]"><%= @followers_count %></span>
+        <span class="text-[11px] text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.stats.followers') %></span>
+      </div>
+      <div class="col-span-2 sm:col-span-1 rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-3">
+        <span class="block font-mono text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC]"><%= @following_count %></span>
+        <span class="text-[11px] text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.stats.following') %></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio Navigation Tabs -->
+  <nav class="flex flex-wrap items-center gap-2" aria-label="Account Studio Tabs">
+    <%
+      tabs = [
+        ['profile', t('account.tabs.profile')],
+        ['cookbook', t('account.tabs.cookbook')],
+        ['liked', t('account.tabs.liked')],
+        ['network', t('account.tabs.network')]
+      ]
+      tabs << ['admin', "★ #{t('account.tabs.admin')}"] if current_user.super_admin?
+    %>
+    <% tabs.each do |key, label| %>
+      <%= link_to label, account_path(tab: key),
+          class: "px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors #{@tab == key ? 'bg-[#C2410C] text-white shadow-sm' : 'border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#5C4F46] dark:text-[#D6CCC2] hover:border-[#C2410C]'}" %>
+    <% end %>
+  </nav>
+
+  <!-- Active Tab Content -->
+  <% case @tab %>
+  <% when 'profile' %>
+    <section
+      data-controller="avatar-upload"
+      class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm max-w-2xl"
+    >
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mb-5">
+        <%= t('account.edit_profile_heading') %>
+      </h2>
+
+      <%= form_with model: current_user, url: account_path, method: :patch, class: "space-y-5" do |f| %>
+        <% if current_user.errors.any? %>
+          <div class="rounded-2xl bg-[#C2410C]/10 border border-[#C2410C]/30 p-3 text-xs font-semibold text-[#C2410C]">
+            <%= current_user.errors.full_messages.to_sentence %>
+          </div>
+        <% end %>
+
+        <!-- Avatar Upload + URL -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] border border-[#E8DFD1] dark:border-[#362C26]">
+          <div class="shrink-0">
+            <img
+              src="<%= current_user.safe_avatar_url %>"
+              alt="<%= current_user.name %>"
+              data-avatar-upload-target="previewImg"
+              class="w-16 h-16 rounded-full object-cover border border-[#E8DFD1] dark:border-[#362C26] <%= current_user.safe_avatar_url.present? ? '' : 'hidden' %>"
+            >
+            <span
+              data-avatar-upload-target="fallbackInitials"
+              class="w-16 h-16 rounded-full bg-gradient-to-br from-[#C2410C] to-[#EA580C] text-white font-bold text-xl inline-flex items-center justify-center <%= current_user.safe_avatar_url.present? ? 'hidden' : '' %>"
+            >
+              <%= current_user.initials %>
+            </span>
+          </div>
+
+          <div class="flex-1 min-w-0 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] hover:bg-[#C2410C] hover:text-white cursor-pointer transition-colors">
+                <span>📷 <%= t('account.upload_avatar') %></span>
+                <input type="file" accept="image/*" class="hidden" data-action="change->avatar-upload#handleFile">
+              </label>
+              <span data-avatar-upload-target="status" class="text-xs font-bold text-[#4D7C0F]"></span>
+            </div>
+            <%= f.text_field :avatar_url,
+                data: { avatar_upload_target: 'urlInput', action: 'input->avatar-upload#handleUrlInput' },
+                placeholder: t('account.avatar_url_placeholder'),
+                class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-3 py-2 text-xs" %>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <%= f.label :name, t('auth.name'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+            <%= f.text_field :name, required: true,
+                class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+          </div>
+          <div>
+            <%= f.label :culinary_specialty, t('account.specialty_label'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+            <%= f.text_field :culinary_specialty, placeholder: t('account.specialty_placeholder'),
+                class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :location, t('account.location_label'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+          <%= f.text_field :location, placeholder: t('account.location_placeholder'),
+              class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+        </div>
+
+        <div>
+          <%= f.label :bio, t('account.bio_label'), class: "block text-xs font-semibold uppercase tracking-wider text-[#5C4F46] dark:text-[#C4B7AA] mb-1" %>
+          <%= f.text_area :bio, rows: 4, maxlength: 500, placeholder: t('account.bio_placeholder'),
+              class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm" %>
+        </div>
+
+        <%= f.submit t('account.save_profile_btn'),
+            class: "px-6 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors" %>
+      <% end %>
+    </section>
+
+  <% when 'cookbook' %>
+    <% if @saved_recipes.any? %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @saved_recipes.each do |recipe| %>
+          <%= render 'recipes/card', recipe: recipe, show_owner_actions: false %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="rounded-3xl border border-dashed border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-12 text-center">
+        <p class="text-sm text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.empty_cookbook') %></p>
+        <%= link_to t('nav.discover'), public_recipes_path, class: "inline-block mt-4 px-5 py-2 rounded-full text-xs font-semibold bg-[#C2410C] text-white" %>
+      </div>
+    <% end %>
+
+  <% when 'liked' %>
+    <% if @liked_recipes.any? %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @liked_recipes.each do |recipe| %>
+          <%= render 'recipes/card', recipe: recipe, show_owner_actions: false %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="rounded-3xl border border-dashed border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-12 text-center">
+        <p class="text-sm text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.empty_liked') %></p>
+        <%= link_to t('nav.discover'), public_recipes_path, class: "inline-block mt-4 px-5 py-2 rounded-full text-xs font-semibold bg-[#C2410C] text-white" %>
+      </div>
+    <% end %>
+
+  <% when 'network' %>
+    <div class="grid md:grid-cols-2 gap-6">
+      <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 space-y-4">
+        <h2 class="font-editorial text-xl font-bold"><%= t('account.stats.following') %> (<%= @following_chefs.size %>)</h2>
+        <% if @following_chefs.any? %>
+          <div class="space-y-3">
+            <% @following_chefs.each do |chef| %>
+              <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FBF8F3] dark:bg-[#161210]">
+                <%= link_to chef_path(chef), class: "flex items-center gap-2.5 min-w-0 group" do %>
+                  <%= render 'shared/chef_avatar', user: chef, size_class: 'w-9 h-9 text-xs' %>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-semibold group-hover:text-[#C2410C] truncate"><%= chef.name %></span>
+                    <span class="block text-[11px] text-[#786B61] truncate"><%= chef.culinary_specialty.presence || t("ranks.#{chef.chef_rank}") %></span>
+                  </div>
+                <% end %>
+                <%= render 'chefs/follow_button', chef: chef, compact: true %>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-sm text-[#786B61]"><%= t('account.empty_following') %></p>
+        <% end %>
+      </section>
+
+      <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 space-y-4">
+        <h2 class="font-editorial text-xl font-bold"><%= t('account.stats.followers') %> (<%= @follower_chefs.size %>)</h2>
+        <% if @follower_chefs.any? %>
+          <div class="space-y-3">
+            <% @follower_chefs.each do |chef| %>
+              <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FBF8F3] dark:bg-[#161210]">
+                <%= link_to chef_path(chef), class: "flex items-center gap-2.5 min-w-0 group" do %>
+                  <%= render 'shared/chef_avatar', user: chef, size_class: 'w-9 h-9 text-xs' %>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-semibold group-hover:text-[#C2410C] truncate"><%= chef.name %></span>
+                    <span class="block text-[11px] text-[#786B61] truncate"><%= chef.culinary_specialty.presence || t("ranks.#{chef.chef_rank}") %></span>
+                  </div>
+                <% end %>
+                <%= render 'chefs/follow_button', chef: chef, compact: true %>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-sm text-[#786B61]"><%= t('account.empty_followers') %></p>
+        <% end %>
+      </section>
+    </div>
+
+  <% when 'admin' %>
+    <% if current_user.super_admin? %>
+      <div class="space-y-6">
+        <section class="rounded-3xl border border-[#C2410C]/35 bg-[#FFFDF9] dark:bg-[#221C18] p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C2410C]">★ <%= t('ranks.super_admin') %></p>
+              <h2 class="font-editorial text-2xl font-bold"><%= t('account.admin_heading') %></h2>
+            </div>
+            <%= button_to import_more_public_recipes_path, method: :post,
+                form: { class: 'inline', data: { action: 'submit->loader#triggerImmediate' } },
+                class: "px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors" do %>
+              ✦ <%= t('catalog.import_more_btn') %>
+            <% end %>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-4">
+              <span class="block font-mono text-2xl font-bold"><%= @admin_stats[:users] %></span>
+              <span class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.admin_users') %></span>
+            </div>
+            <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-4">
+              <span class="block font-mono text-2xl font-bold"><%= @admin_stats[:recipes] %></span>
+              <span class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.admin_recipes') %></span>
+            </div>
+            <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-4">
+              <span class="block font-mono text-2xl font-bold text-[#4D7C0F]"><%= @admin_stats[:public_recipes] %></span>
+              <span class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.admin_public_recipes') %></span>
+            </div>
+            <div class="rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] p-4">
+              <span class="block font-mono text-2xl font-bold text-[#C2410C]"><%= @admin_stats[:comments] %></span>
+              <span class="text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('account.admin_comments') %></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 space-y-3">
+            <h3 class="font-editorial text-xl font-bold"><%= t('account.admin_recent_comments') %></h3>
+            <% if @recent_comments.any? %>
+              <% @recent_comments.each do |comment| %>
+                <div class="p-3 rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold"><%= comment.user.name %> · <%= link_to comment.recipe.localized_name, recipe_path(comment.recipe), class: "text-[#C2410C] hover:underline" %></p>
+                    <p class="text-xs text-[#5C4F46] dark:text-[#C4B7AA] mt-1 line-clamp-2"><%= comment.body %></p>
+                  </div>
+                  <%= button_to t('recipes.delete_recipe'), recipe_comment_path(comment.recipe, comment), method: :delete,
+                      form: { class: 'shrink-0', data: { turbo_confirm: t('social.delete_comment_confirm') } },
+                      class: "px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#C2410C] hover:bg-[#C2410C]/10 cursor-pointer" %>
+                </div>
+              <% end %>
+            <% else %>
+              <p class="text-xs text-[#786B61]"><%= t('social.no_comments_yet') %></p>
+            <% end %>
+          </section>
+
+          <section class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 space-y-3">
+            <h3 class="font-editorial text-xl font-bold"><%= t('account.admin_recent_community') %></h3>
+            <% if @recent_community_recipes.any? %>
+              <% @recent_community_recipes.each do |recipe| %>
+                <div class="p-3 rounded-2xl bg-[#FBF8F3] dark:bg-[#161210] flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <%= link_to recipe.localized_name, recipe_path(recipe), class: "text-sm font-semibold hover:text-[#C2410C] truncate block" %>
+                    <span class="text-[11px] text-[#786B61]"><%= recipe.user.name %></span>
+                  </div>
+                  <%= button_to t('recipes.delete_recipe'), recipe_path(recipe), method: :delete,
+                      form: { class: 'shrink-0', data: { turbo_confirm: t('recipes.delete_confirm') } },
+                      class: "px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#C2410C] hover:bg-[#C2410C]/10 cursor-pointer" %>
+                </div>
+              <% end %>
+            <% else %>
+              <p class="text-xs text-[#786B61]"><%= t('filters.empty_body') %></p>
+            <% end %>
+          </section>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

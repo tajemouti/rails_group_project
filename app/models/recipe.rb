@@ -13,6 +13,9 @@ class Recipe < ApplicationRecord
   has_many :recipe_foods, foreign_key: :recipe_id, dependent: :destroy, inverse_of: :recipe
   has_many :foods, through: :recipe_foods
   has_many :meal_plan_entries, dependent: :destroy
+  has_many :recipe_likes, dependent: :destroy
+  has_many :recipe_comments, dependent: :destroy
+  has_many :recipe_bookmarks, dependent: :destroy
 
   accepts_nested_attributes_for :recipe_foods,
                                 allow_destroy: true,
@@ -60,6 +63,7 @@ class Recipe < ApplicationRecord
   }
   scope :community_shared, -> { where("external_source IS NULL OR external_source != 'themealdb'") }
   scope :catalog_only, -> { where(external_source: 'themealdb') }
+  scope :from_chefs, ->(user_ids) { where(user_id: user_ids) }
   scope :filter_by_query, lambda { |query|
     return all if query.blank?
 

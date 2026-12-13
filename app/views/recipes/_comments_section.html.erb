@@ -1,0 +1,57 @@
+<section id="recipe_comments_<%= recipe.id %>" class="rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-8 shadow-sm space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C2410C] dark:text-[#FB923C]">
+        <%= t('social.community_notes') %>
+      </p>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+        <%= t('social.comments_heading') %>
+        <span class="ms-1.5 font-mono text-sm font-semibold text-[#5C4F46] dark:text-[#B8ACA0]">(<%= recipe.comments_count %>)</span>
+      </h2>
+    </div>
+  </div>
+
+  <% if user_signed_in? %>
+    <%= form_with model: [recipe, new_comment], url: recipe_comments_path(recipe), class: "space-y-3" do |f| %>
+      <% if new_comment.errors.any? %>
+        <p class="text-xs font-semibold text-[#C2410C]"><%= new_comment.errors.full_messages.to_sentence %></p>
+      <% end %>
+
+      <%= f.text_area :body, rows: 3, maxlength: 1000, required: true,
+          placeholder: t('social.comment_placeholder'),
+          class: "w-full rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-3 text-sm text-[#1F1916] dark:text-[#F7F3EC] placeholder:text-[#5C4F46]/70 focus:outline-none focus:border-[#C2410C]" %>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#4D7C0F] dark:text-[#84CC16] cursor-pointer">
+          <%= f.check_box :made_it, class: "w-4 h-4 rounded accent-[#4D7C0F]" %>
+          <span>✓ <%= t('social.made_it_checkbox') %></span>
+        </label>
+
+        <%= f.submit t('social.post_comment'),
+            class: "px-5 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="rounded-2xl border border-dashed border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-4 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-sm text-[#5C4F46] dark:text-[#C4B7AA]"><%= t('social.guest_comment_prompt') %></p>
+      <button
+        type="button"
+        data-auth-gate="true"
+        data-auth-gate-message="<%= t('auth_gate.social_message') %>"
+        class="px-4 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors"
+      >
+        <%= t('social.sign_in_to_comment') %>
+      </button>
+    </div>
+  <% end %>
+
+  <% if comments.any? %>
+    <div class="space-y-3 pt-2">
+      <% comments.each do |comment| %>
+        <%= render 'recipes/comment', recipe: recipe, comment: comment %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-sm text-[#786B61] dark:text-[#A3968A] italic"><%= t('social.no_comments_yet') %></p>
+  <% end %>
+</section>

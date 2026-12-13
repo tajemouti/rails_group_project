@@ -138,10 +138,14 @@
 
     <% if user_signed_in? %>
       <div class="flex items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] text-xs font-semibold truncate">
-          <span class="w-2 h-2 rounded-full bg-[#65A30D] shrink-0"></span>
+        <%= link_to account_path,
+            class: "inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#4D7C0F]/20 text-xs font-semibold truncate transition-colors" do %>
+          <%= render 'shared/chef_avatar', user: current_user, size_class: 'w-5 h-5 text-[9px]' %>
           <span class="truncate"><%= current_user.name %></span>
-        </span>
+          <% if current_user.super_admin? %>
+            <span class="text-[#C2410C] dark:text-[#FB923C] shrink-0">★</span>
+          <% end %>
+        <% end %>
         <%= button_to t('nav.sign_out'), destroy_user_session_path, method: :delete,
             form: { class: 'inline shrink-0' },
             class: "px-4 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] text-[#C2410C] dark:text-[#FB923C] hover:border-[#C2410C] cursor-pointer transition-colors" %>

@@ -161,13 +161,25 @@
           <span><%= t('ai_sous_chef.publish_public') %></span>
         </label>
 
-        <button
-          type="submit"
-          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm cursor-pointer transition-colors whitespace-nowrap"
-        >
-          <span>✓</span>
-          <span><%= user_signed_in? ? t('ai_sous_chef.approve_save_btn') : t('ai_sous_chef.demo_approve_save_btn') %></span>
-        </button>
+        <% if user_signed_in? %>
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm cursor-pointer transition-colors whitespace-nowrap"
+          >
+            <span>✓</span>
+            <span><%= t('ai_sous_chef.approve_save_btn') %></span>
+          </button>
+        <% else %>
+          <button
+            type="button"
+            data-auth-gate="true"
+            data-auth-gate-message="<%= t('auth_gate.save_recipe_message') %>"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#4D7C0F] hover:bg-[#3F6212] text-white shadow-sm cursor-pointer transition-colors whitespace-nowrap"
+          >
+            <span>✓</span>
+            <span><%= t('ai_sous_chef.approve_save_btn') %></span>
+          </button>
+        <% end %>
       <% end %>
 
       <div class="flex items-center gap-2 shrink-0">

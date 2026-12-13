@@ -1,0 +1,38 @@
+<article id="recipe_comment_<%= comment.id %>" class="rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-4 space-y-2">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <%= link_to chef_path(comment.user), class: "inline-flex items-center gap-2 min-w-0 group" do %>
+        <%= render 'shared/chef_avatar', user: comment.user, size_class: 'w-8 h-8 text-[11px]' %>
+        <div class="min-w-0">
+          <span class="text-xs font-bold text-[#1F1916] dark:text-[#F7F3EC] group-hover:text-[#C2410C] dark:group-hover:text-[#FB923C] truncate block">
+            <%= comment.user.name %>
+          </span>
+          <span class="text-[11px] text-[#786B61] dark:text-[#A3968A]">
+            <%= time_ago_in_words(comment.created_at) %>
+          </span>
+        </div>
+      <% end %>
+
+      <% if comment.made_it? %>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16]">
+          ✓ <%= t('social.made_it_badge') %>
+        </span>
+      <% end %>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <% if user_signed_in? && comment.user_id != current_user.id %>
+        <%= render 'chefs/follow_button', chef: comment.user, compact: true %>
+      <% end %>
+      <% if can?(:destroy, comment) %>
+        <%= button_to t('recipes.delete_recipe'), recipe_comment_path(recipe, comment), method: :delete,
+            form: { class: 'inline', data: { turbo_confirm: t('social.delete_comment_confirm') } },
+            class: "px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#C2410C] dark:text-[#FB923C] hover:bg-[#C2410C]/10 cursor-pointer" %>
+      <% end %>
+    </div>
+  </div>
+
+  <p class="text-sm leading-relaxed text-[#1F1916] dark:text-[#F7F3EC] whitespace-pre-line">
+    <%= comment.body %>
+  </p>
+</article>

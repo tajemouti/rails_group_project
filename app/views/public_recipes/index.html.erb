@@ -181,6 +181,7 @@
   <%= form_with url: public_recipes_path, method: :get, local: true,
       class: "rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-4 shadow-sm" do |f| %>
     <%= hidden_field_tag :ready, '1' if params[:ready] == '1' %>
+    <%= hidden_field_tag :following, '1' if params[:following] == '1' %>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
       <div class="lg:col-span-4 relative">
         <%= f.text_field :q, value: params[:q], placeholder: t('filters.search_placeholder'),
@@ -233,7 +234,7 @@
       <div class="lg:col-span-2 flex items-center gap-2">
         <%= f.submit t('filters.apply'),
             class: "flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white cursor-pointer transition-colors" %>
-        <% if params[:q].present? || params[:cuisine].present? || params[:difficulty].present? || params[:max_time].present? || params[:ready].present? %>
+        <% if params[:q].present? || params[:cuisine].present? || params[:difficulty].present? || params[:max_time].present? || params[:ready].present? || params[:following].present? %>
           <%= link_to t('filters.reset'), public_recipes_path,
               class: "px-3 py-2.5 rounded-xl text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] text-[#5C4F46] dark:text-[#C4B7AA] hover:border-[#C2410C]" %>
         <% end %>
@@ -250,24 +251,37 @@
             <span>🍳</span>
             <span><%= t('pantry_match.filter_btn') %></span>
           <% end %>
+
+          <% if current_user.active_follows.exists? || params[:following] == '1' %>
+            <% following_active = params[:following] == '1' %>
+            <%= link_to public_recipes_path(request.query_parameters.except('page').merge(following: following_active ? nil : '1')),
+                class: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors #{following_active ? 'bg-[#C2410C] text-white shadow-sm' : 'border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#1F1916] dark:text-[#F7F3EC] hover:border-[#C2410C]'}" do %>
+              <span>👨‍🍳</span>
+              <span><%= t('social.from_chefs_i_follow') %></span>
+            <% end %>
+          <% end %>
         <% else %>
-          <%= button_to demo_session_path(redirect_to: public_recipes_path(ready: '1')), method: :post,
-              form: { class: 'inline', data: { action: 'submit->loader#triggerImmediate' } },
-              title: t('pantry_match.guest_hint'),
-              class: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#1F1916] dark:text-[#F7F3EC] hover:border-emerald-600 cursor-pointer transition-colors" do %>
+          <button
+            type="button"
+            data-auth-gate="true"
+            data-auth-gate-message="<%= t('pantry_match.guest_hint') %>"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#1F1916] dark:text-[#F7F3EC] hover:border-emerald-600 cursor-pointer transition-colors"
+          >
             <span>🍳</span>
             <span><%= t('pantry_match.filter_btn') %></span>
-          <% end %>
+          </button>
         <% end %>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <%= button_to import_more_public_recipes_path, method: :post,
-            form: { class: 'inline', data: { action: 'submit->loader#triggerImmediate' } },
-            data: { ai_requires_online: true },
-            class: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#C2410C]/40 bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] hover:bg-[#C2410C] hover:text-white cursor-pointer transition-colors" do %>
-          <span>✦</span>
-          <span><%= t('catalog.import_more_btn') %></span>
+        <% if current_user&.super_admin? %>
+          <%= button_to import_more_public_recipes_path, method: :post,
+              form: { class: 'inline', data: { action: 'submit->loader#triggerImmediate' } },
+              data: { ai_requires_online: true },
+              class: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#C2410C]/40 bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] hover:bg-[#C2410C] hover:text-white cursor-pointer transition-colors" do %>
+            <span>✦</span>
+            <span><%= t('catalog.import_more_btn') %></span>
+          <% end %>
         <% end %>
 
         <button

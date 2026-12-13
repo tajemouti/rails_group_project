@@ -1,0 +1,66 @@
+<div
+  id="ra-auth-gate-modal"
+  data-controller="auth-gate"
+  data-auth-gate-default-message-value="<%= t('auth_gate.default_message') %>"
+  hidden
+  style="display: none;"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="ra-auth-gate-title"
+  class="fixed inset-0 z-[160] flex items-center justify-center p-4"
+>
+  <div
+    data-action="click->auth-gate#close"
+    class="fixed inset-0 bg-black/55 backdrop-blur-sm transition-opacity"
+  ></div>
+
+  <div
+    data-auth-gate-target="dialog"
+    class="relative z-10 w-full max-w-md rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 sm:p-7 shadow-2xl space-y-5"
+  >
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <%= render 'shared/brand_logo', css_class: 'w-11 h-11 rounded-2xl shadow-sm shrink-0' %>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C2410C] dark:text-[#FB923C]">
+            <%= t('auth_gate.eyebrow') %>
+          </p>
+          <h3 id="ra-auth-gate-title" class="font-editorial text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+            <%= t('auth_gate.title') %>
+          </h3>
+        </div>
+      </div>
+      <button
+        type="button"
+        data-action="click->auth-gate#close"
+        aria-label="<%= t('modal.cancel') %>"
+        class="w-8 h-8 rounded-full border border-[#E8DFD1] dark:border-[#362C26] text-[#786B61] hover:border-[#C2410C] hover:text-[#C2410C] flex items-center justify-center cursor-pointer transition-colors"
+      >
+        ✕
+      </button>
+    </div>
+
+    <p data-auth-gate-target="message" class="text-sm leading-relaxed text-[#5C4F46] dark:text-[#C4B7AA]">
+      <%= t('auth_gate.default_message') %>
+    </p>
+
+    <div class="space-y-2.5 pt-1">
+      <%= link_to new_user_session_path,
+          class: "w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm transition-colors" do %>
+        <span><%= t('auth_gate.sign_in_cta') %></span>
+      <% end %>
+
+      <%= button_to demo_session_path, method: :post,
+          form: { class: 'w-full' },
+          class: "w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border border-[#C2410C]/40 bg-[#C2410C]/8 dark:bg-[#FB923C]/12 text-[#C2410C] dark:text-[#FB923C] hover:bg-[#C2410C] hover:text-white cursor-pointer transition-colors" do %>
+        <span>🧪</span>
+        <span><%= t('auth_gate.demo_cta') %></span>
+      <% end %>
+    </div>
+
+    <p class="text-[11px] text-center text-[#786B61] dark:text-[#A3968A]">
+      <%= t('auth_gate.footer_note') %>
+    </p>
+  </div>
+</div>

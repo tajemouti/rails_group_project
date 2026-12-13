@@ -10,9 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_13_174000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_13_201000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "chef_follows", force: :cascade do |t|
+    t.bigint "follower_id", null: false
+    t.bigint "followed_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["followed_id"], name: "index_chef_follows_on_followed_id"
+    t.index ["follower_id", "followed_id"], name: "index_chef_follows_on_follower_id_and_followed_id", unique: true
+    t.index ["follower_id"], name: "index_chef_follows_on_follower_id"
+  end
 
   create_table "foods", force: :cascade do |t|
     t.string "food"
@@ -60,6 +70,28 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_13_174000) do
     t.index ["user_id"], name: "index_meal_plan_entries_on_user_id"
   end
 
+  create_table "recipe_bookmarks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "recipe_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipe_id"], name: "index_recipe_bookmarks_on_recipe_id"
+    t.index ["user_id", "recipe_id"], name: "index_recipe_bookmarks_on_user_id_and_recipe_id", unique: true
+    t.index ["user_id"], name: "index_recipe_bookmarks_on_user_id"
+  end
+
+  create_table "recipe_comments", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "recipe_id", null: false
+    t.text "body", null: false
+    t.boolean "made_it", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipe_id", "created_at"], name: "index_recipe_comments_on_recipe_id_and_created_at"
+    t.index ["recipe_id"], name: "index_recipe_comments_on_recipe_id"
+    t.index ["user_id"], name: "index_recipe_comments_on_user_id"
+  end
+
   create_table "recipe_foods", force: :cascade do |t|
     t.integer "quantity"
     t.bigint "recipe_id", null: false
@@ -73,6 +105,16 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_13_174000) do
     t.index ["food_id"], name: "index_recipe_foods_on_food_id"
     t.index ["recipe_id", "food_id"], name: "index_recipe_foods_on_recipe_id_and_food_id", unique: true
     t.index ["recipe_id"], name: "index_recipe_foods_on_recipe_id"
+  end
+
+  create_table "recipe_likes", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "recipe_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipe_id"], name: "index_recipe_likes_on_recipe_id"
+    t.index ["user_id", "recipe_id"], name: "index_recipe_likes_on_user_id_and_recipe_id", unique: true
+    t.index ["user_id"], name: "index_recipe_likes_on_user_id"
   end
 
   create_table "recipes", force: :cascade do |t|
@@ -93,6 +135,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_13_174000) do
     t.text "image_url"
     t.string "external_source"
     t.string "external_id"
+    t.integer "likes_count", default: 0, null: false
+    t.integer "comments_count", default: 0, null: false
     t.index ["cuisine"], name: "index_recipes_on_cuisine"
     t.index ["difficulty"], name: "index_recipes_on_difficulty"
     t.index ["external_source", "external_id"], name: "index_recipes_on_external_source_and_external_id", unique: true, where: "((external_source IS NOT NULL) AND (external_id IS NOT NULL))"
@@ -113,19 +157,33 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_13_174000) do
     t.datetime "remember_created_at"
     t.boolean "demo_sandbox", default: false, null: false
     t.datetime "demo_expires_at"
+    t.string "role", default: "user", null: false
+    t.text "bio"
+    t.text "avatar_url"
+    t.string "culinary_specialty"
+    t.string "location"
     t.index ["demo_expires_at"], name: "index_users_on_demo_expires_at"
     t.index ["demo_sandbox"], name: "index_users_on_demo_sandbox"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["role"], name: "index_users_on_role"
   end
 
+  add_foreign_key "chef_follows", "users", column: "followed_id", on_delete: :cascade
+  add_foreign_key "chef_follows", "users", column: "follower_id", on_delete: :cascade
   add_foreign_key "foods", "users"
   add_foreign_key "inventories", "users"
   add_foreign_key "inventory_foods", "foods"
   add_foreign_key "inventory_foods", "inventories"
   add_foreign_key "meal_plan_entries", "recipes"
   add_foreign_key "meal_plan_entries", "users"
+  add_foreign_key "recipe_bookmarks", "recipes", on_delete: :cascade
+  add_foreign_key "recipe_bookmarks", "users", on_delete: :cascade
+  add_foreign_key "recipe_comments", "recipes", on_delete: :cascade
+  add_foreign_key "recipe_comments", "users", on_delete: :cascade
   add_foreign_key "recipe_foods", "foods", on_delete: :nullify
   add_foreign_key "recipe_foods", "recipes"
+  add_foreign_key "recipe_likes", "recipes", on_delete: :cascade
+  add_foreign_key "recipe_likes", "users", on_delete: :cascade
   add_foreign_key "recipes", "users"
 end

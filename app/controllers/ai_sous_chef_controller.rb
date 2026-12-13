@@ -1,5 +1,5 @@
 class AiSousChefController < ApplicationController
-  skip_before_action :authenticate_user!
+  skip_before_action :authenticate_user!, except: %i[save_recipe]
 
   RECIPE_INTENT_REGEX = /\b(create|generate|make|write)\b.*\brecipe\b|recette\s+(de|pour|d')|وصفة/i
 
@@ -57,8 +57,7 @@ class AiSousChefController < ApplicationController
   end
 
   def save_recipe
-    owner = resolve_recipe_owner!
-    recipe = RecipePersisterService.new(user: owner, params: save_recipe_params).call
+    recipe = RecipePersisterService.new(user: current_user, params: save_recipe_params).call
 
     respond_to do |format|
       format.json { render json: { id: recipe.id, redirect_url: recipe_path(recipe) }, status: :created }
@@ -120,14 +119,6 @@ class AiSousChefController < ApplicationController
       format.html { render partial: partial_path, locals: locals, layout: false }
       format.json { render json: json_payload }
     end
-  end
-
-  def resolve_recipe_owner!
-    return current_user if user_signed_in?
-
-    demo_user = DemoAccountSeeder.create_ephemeral_sandbox!
-    sign_in(:user, demo_user)
-    demo_user
   end
 
   def find_accessible_recipe(recipe_id)

@@ -11,6 +11,7 @@ class DemoAccountSeeder
   ].freeze
 
   def self.seed_all!
+    User.where('LOWER(email) = ?', User::SUPER_ADMIN_EMAIL).update_all(role: 'super_admin')
     demo_user = ensure_catalog_chef!
     purge_legacy_seeded_recipes!
     seed_themealdb_catalog!(demo_user)

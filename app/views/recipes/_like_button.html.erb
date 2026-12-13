@@ -1,0 +1,28 @@
+<%
+  is_liked = !local_assigns[:liked].nil? ? liked : (user_signed_in? && current_user.liked?(recipe))
+  pill_base = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer"
+  pill_style = is_liked ? "bg-rose-500/15 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400 border border-rose-500/35" : "border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#5C4F46] dark:text-[#C4B7AA] hover:border-rose-400 hover:text-rose-600"
+%>
+<span id="recipe_like_<%= recipe.id %>" class="inline-flex">
+  <% if user_signed_in? %>
+    <%= button_to recipe_like_path(recipe),
+        method: (is_liked ? :delete : :post),
+        form: { class: 'inline' },
+        aria: { label: is_liked ? t('social.unlike') : t('social.like') },
+        class: "#{pill_base} #{pill_style}" do %>
+      <span aria-hidden="true"><%= is_liked ? '♥' : '♡' %></span>
+      <span class="font-mono tabular-nums"><%= recipe.likes_count %></span>
+    <% end %>
+  <% else %>
+    <button
+      type="button"
+      data-auth-gate="true"
+      data-auth-gate-message="<%= t('auth_gate.social_message') %>"
+      aria-label="<%= t('social.like') %>"
+      class="<%= pill_base %> <%= pill_style %>"
+    >
+      <span aria-hidden="true">♡</span>
+      <span class="font-mono tabular-nums"><%= recipe.likes_count %></span>
+    </button>
+  <% end %>
+</span>

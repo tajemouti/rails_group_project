@@ -40,7 +40,10 @@ RSpec.describe 'Live Search, Trilingual Import, Branded Modals & >=10 Dishes Per
       }.to_json
     end
 
-    it 'translates newly fetched meals into EN, FR, and AR via GeminiClient' do
+    it 'translates newly fetched meals into EN, FR, and AR via GeminiClient for super_admin' do
+      admin = User.create!(name: 'Ajrass Admin', email: 'tajemouti@gmail.com', password: 'password123')
+      sign_in admin
+
       allow(GeminiClient).to receive(:configured?).and_return(true)
       allow(GeminiClient).to receive(:generate_text).and_return(gemini_trans)
       allow_any_instance_of(ThemealdbImporterService).to receive(:fetch_json).and_return({ 'meals' => [sample_meal] })
@@ -56,7 +59,10 @@ RSpec.describe 'Live Search, Trilingual Import, Branded Modals & >=10 Dishes Per
   end
 
   describe 'GET /public_recipes/live_search (Local + TheMealDB API)' do
-    it 'returns grouped local DB matches and stubbed remote TheMealDB results' do
+    it 'returns grouped local DB matches and stubbed remote TheMealDB results for super_admin' do
+      admin = User.create!(name: 'Ajrass Admin', email: 'tajemouti@gmail.com', password: 'password123')
+      sign_in admin
+
       remote_stub = [{
         id_meal: '888888', name: 'Global Paella', cuisine: 'Mediterranean',
         localized_cuisine: 'Mediterranean', image_url: 'https://www.themealdb.com/images/media/meals/paella.jpg'

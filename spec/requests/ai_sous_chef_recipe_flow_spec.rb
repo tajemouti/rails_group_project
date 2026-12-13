@@ -27,7 +27,7 @@ RSpec.describe 'AI Sous-Chef Generate & Save Recipe Flow', type: :request do
     expect(response.media_type).to eq('text/vnd.turbo-stream.html')
     expect(response.body).to include('https://example.com/dish.jpg')
     expect(response.body).to include('EN · FR · AR')
-    expect(response.body).to include('Connexion Démo &amp; Enregistrer')
+    expect(response.body).to include('data-auth-gate="true"')
 
     post generate_recipe_ai_sous_chef_path(locale: 'fr'),
          params: {
@@ -42,6 +42,8 @@ RSpec.describe 'AI Sous-Chef Generate & Save Recipe Flow', type: :request do
   end
 
   it 'persists trilingual translations and base64 custom photo and switches cleanly across EN/FR/AR' do
+    chef = User.create!(name: 'AI Chef', email: 'aichef@example.com', password: 'password123')
+    sign_in chef
     data_uri = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRof'
     translations = {
       en: { name: 'AI Spiced Shakshuka', description: 'Rich skillet.', steps: "Simmer\nPoach" },
@@ -77,6 +79,8 @@ RSpec.describe 'AI Sous-Chef Generate & Save Recipe Flow', type: :request do
   end
 
   it 'returns 422 JSON when saving an invalid recipe payload' do
+    chef = User.create!(name: 'AI Chef Invalid', email: 'aichef_invalid@example.com', password: 'password123')
+    sign_in chef
     post save_recipe_ai_sous_chef_path(format: :json), params: { recipe: { name: '' } }
 
     expect(response).to have_http_status(:unprocessable_entity)

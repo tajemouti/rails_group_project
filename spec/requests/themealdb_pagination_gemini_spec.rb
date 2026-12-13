@@ -28,7 +28,10 @@ RSpec.describe 'TheMealDB Catalog, Live Import, 6/4 Responsive Pagination & Gemi
   end
 
   describe 'POST /public_recipes/import_more & ThemealdbImporterService' do
-    it 'imports new recipes via ThemealdbImporterService and redirects with notice' do
+    it 'imports new recipes via ThemealdbImporterService when signed in as super_admin' do
+      admin = User.create!(name: 'Ajrass Admin', email: 'tajemouti@gmail.com', password: 'password123')
+      sign_in admin
+
       fake_recipe = demo_user.recipes.first
       importer = instance_double(ThemealdbImporterService, call: [fake_recipe])
       allow(ThemealdbImporterService).to receive(:new).and_return(importer)

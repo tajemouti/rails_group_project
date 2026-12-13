@@ -34,7 +34,16 @@ Rails.application.routes.draw do
       get :shopping_list
     end
     resources :recipe_foods, only: %i[create update destroy]
+    resource :like, only: %i[create destroy], controller: 'recipe_likes'
+    resource :bookmark, only: %i[create destroy], controller: 'recipe_bookmarks'
+    resources :comments, only: %i[create destroy], controller: 'recipe_comments'
   end
+
+  resources :chefs, only: [:show] do
+    resource :follow, only: %i[create destroy], controller: 'chef_follows'
+  end
+
+  resource :account, only: %i[show update]
 
   resource :meal_plan, only: [:show] do
     post 'entries', to: 'meal_plans#create_entry', as: :entries

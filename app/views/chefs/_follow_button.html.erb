@@ -1,0 +1,27 @@
+<%
+  is_following = local_assigns.key?(:following) ? following : (user_signed_in? && current_user.following?(chef))
+  compact_mode = local_assigns[:compact]
+  size_cls = compact_mode ? 'px-2.5 py-1 text-[11px]' : 'px-4 py-1.5 text-xs'
+  btn_style = is_following ? 'border border-[#4D7C0F]/40 bg-[#4D7C0F]/12 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16] hover:bg-[#C2410C]/10 hover:text-[#C2410C] hover:border-[#C2410C]/40' : 'bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm'
+%>
+<% unless user_signed_in? && current_user.id == chef.id %>
+  <span id="chef_follow_<%= chef.id %>" class="inline-flex">
+    <% if user_signed_in? %>
+      <%= button_to chef_follow_path(chef),
+          method: (is_following ? :delete : :post),
+          form: { class: 'inline' },
+          class: "inline-flex items-center gap-1 rounded-full font-semibold transition-colors cursor-pointer whitespace-nowrap #{size_cls} #{btn_style}" do %>
+        <span><%= is_following ? "✓ #{t('social.following')}" : "+ #{t('social.follow')}" %></span>
+      <% end %>
+    <% else %>
+      <button
+        type="button"
+        data-auth-gate="true"
+        data-auth-gate-message="<%= t('auth_gate.social_message') %>"
+        class="inline-flex items-center gap-1 rounded-full font-semibold transition-colors cursor-pointer whitespace-nowrap <%= size_cls %> <%= btn_style %>"
+      >
+        + <%= t('social.follow') %>
+      </button>
+    <% end %>
+  </span>
+<% end %>
