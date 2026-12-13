@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   get 'up' => 'rails/health#show', as: :rails_health_check
   get '/health', to: 'health#show'
   match '/health', to: 'health#preflight', via: :options
+  get '/tts', to: 'tts#show', as: :tts
 
   devise_for :users, controllers: { sessions: 'users/sessions' }
 

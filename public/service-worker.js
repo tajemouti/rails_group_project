@@ -1,11 +1,11 @@
-const CACHE_NAME = 'recipe-atelier-offline-v3';
+const CACHE_NAME = 'recipe-atelier-offline-v4';
 const COLD_START_TIMEOUT_MS = 2500;
 const PRECACHE_ASSETS = [
   '/offline.html',
-  '/favicon.svg',
-  '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  '/favicon.svg?v=3',
+  '/manifest.webmanifest?v=3',
+  '/icon-192.png?v=3',
+  '/icon-512.png?v=3',
   '/images/recipes/default-dish.jpg'
 ];
 
@@ -101,6 +101,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/ai_sous_chef') ||
     url.pathname.startsWith('/locale') ||
     url.pathname.startsWith('/currency') ||
+    url.pathname.startsWith('/tts') ||
     url.pathname.startsWith('/health') ||
     url.pathname.endsWith('.csv') ||
     url.pathname.endsWith('.txt')

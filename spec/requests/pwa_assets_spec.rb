@@ -14,7 +14,7 @@ RSpec.describe 'PWA Manifest & Offline Assets', type: :request do
 
     expect(File.exist?(sw_path)).to be(true)
     sw_body = File.read(sw_path)
-    expect(sw_body).to include('recipe-atelier-offline-v3')
+    expect(sw_body).to include('recipe-atelier-offline-v4')
     expect(sw_body).to include('COLD_START_TIMEOUT_MS')
     expect(sw_body).to include('SW_RENDER_WAKING')
     expect(File.exist?(offline_path)).to be(true)

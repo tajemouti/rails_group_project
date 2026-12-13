@@ -1,13 +1,5 @@
-require 'json'
-require 'net/http'
-require 'uri'
-
 class AiSousChefChatService
-  GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models'.freeze
-  OPEN_TIMEOUT = 6
-  READ_TIMEOUT = 20
   MAX_HISTORY = 10
-
   LOCALE_LANGUAGES = { en: 'English', fr: 'French', ar: 'Arabic' }.freeze
 
   def initialize(message:, history: [], user: nil, recipe: nil, locale: :en)
@@ -20,15 +12,17 @@ class AiSousChefChatService
   end
 
   def call
-    api_key = ENV.fetch('GEMINI_API_KEY', '').strip
-    return unavailable_response(reason: :unconfigured) if api_key.empty?
+    return unavailable_response(reason: :unconfigured) unless GeminiClient.configured?
 
-    reply = request_gemini(api_key)
+    reply = GeminiClient.generate_text(
+      contents: build_contents,
+      system_instruction: system_instruction,
+      temperature: 0.65,
+      max_output_tokens: 1400,
+      json_mode: false
+    )
     return { reply: reply, source: 'ai', locale: @locale.to_s } if reply.present?
 
-    unavailable_response(reason: :unreachable)
-  rescue StandardError => e
-    Rails.logger.warn("[AiSousChefChatService] Gemini request failed: #{e.class}: #{e.message}")
     unavailable_response(reason: :unreachable)
   end
 
@@ -44,54 +38,22 @@ class AiSousChefChatService
     end
   end
 
-  def request_gemini(api_key)
-    model = ENV.fetch('GEMINI_MODEL', 'gemini-2.5-flash')
-    uri = URI("#{GEMINI_BASE_URL}/#{model}:generateContent")
-
-    http = Net::HTTP.new(uri.host, uri.port)
-    http.use_ssl = true
-    http.open_timeout = OPEN_TIMEOUT
-    http.read_timeout = READ_TIMEOUT
-
-    request = Net::HTTP::Post.new(uri)
-    request['Content-Type'] = 'application/json'
-    request['x-goog-api-key'] = api_key
-    request.body = gemini_body.to_json
-
-    response = http.request(request)
-    unless response.is_a?(Net::HTTPSuccess)
-      Rails.logger.warn("[AiSousChefChatService] Gemini HTTP #{response.code}: #{response.body.to_s.slice(0, 200)}")
-      return nil
-    end
-
-    JSON.parse(response.body).dig('candidates', 0, 'content', 'parts', 0, 'text').to_s.strip
-  end
-
-  def gemini_body
-    contents = @history.map { |t| { role: t[:role], parts: [{ text: t[:content] }] } }
-    contents << { role: 'user', parts: [{ text: @message }] }
-
-    {
-      systemInstruction: { parts: [{ text: system_instruction }] },
-      contents: contents,
-      generationConfig: {
-        temperature: 0.65,
-        maxOutputTokens: 700
-      }
-    }
+  def build_contents
+    turns = @history.map { |t| { role: t[:role], parts: [{ text: t[:content] }] } }
+    turns << { role: 'user', parts: [{ text: @message }] }
+    turns
   end
 
   def system_instruction
     language = LOCALE_LANGUAGES.fetch(@locale, 'English')
-    parts = [
+    [
       'You are the conversational AI Sous-Chef for "Recipe Atelier", a warm, knowledgeable culinary assistant.',
       "Always respond naturally and fluently in #{language}.",
       'Answer the exact question directly with concise, practical culinary advice (use short bullets when helpful).',
       'Never invent an unrelated random recipe when the user asks a specific question.',
       pantry_context,
       recipe_context
-    ].compact
-    parts.join("\n")
+    ].compact.join("\n")
   end
 
   def pantry_context

@@ -105,6 +105,15 @@
   animation: etherealFloat 4.6s ease-in-out infinite;
 }
 
+.ethereal-toque-layer {
+  animation: etherealHatFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes etherealHatFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
 .ethereal-orbit {
   transform-style: preserve-3d;
   transform: translateZ(26px);

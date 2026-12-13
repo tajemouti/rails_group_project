@@ -57,7 +57,7 @@
     class="rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] p-4 max-h-[380px] overflow-y-auto space-y-3 mb-4"
   >
     <div class="flex items-start gap-2.5">
-      <img src="/favicon.svg?v=2" alt="" class="w-7 h-7 rounded-full shrink-0 mt-0.5 shadow-sm">
+      <%= render 'shared/brand_logo', css_class: 'w-7 h-7 rounded-full shrink-0 mt-0.5 shadow-sm' %>
       <div class="max-w-[88%] rounded-2xl rounded-es-sm border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] px-4 py-3 text-sm leading-relaxed text-[#1F1916] dark:text-[#F7F3EC] shadow-sm">
         <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#4D7C0F] dark:text-[#84CC16] mb-1">
           <%= t('ai_sous_chef.title') %>
@@ -69,7 +69,7 @@
 
   <!-- Animated 3-Dot Typing Indicator -->
   <div data-sous-chef-chat-target="typing" class="hidden mb-3 flex items-center gap-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
-    <img src="/favicon.svg?v=2" alt="" class="w-5 h-5 rounded-full">
+    <%= render 'shared/brand_logo', css_class: 'w-5 h-5 rounded-full shrink-0' %>
     <span><%= t('ai_sous_chef.thinking') %></span>
     <span class="inline-flex gap-1">
       <span class="w-1.5 h-1.5 rounded-full bg-[#C2410C] animate-bounce"></span>

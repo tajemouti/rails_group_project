@@ -62,7 +62,8 @@ export default class extends Controller {
     readLabel: { type: String, default: "Read Step" },
     pauseReadLabel: { type: String, default: "Pause" },
     readingStatusTemplate: { type: String, default: "Reading %{count}/3" },
-    repeatingStatusTemplate: { type: String, default: "Repeating in %{seconds}s…" }
+    repeatingStatusTemplate: { type: String, default: "Repeating in %{seconds}s…" },
+    pausedLabel: { type: String, default: "Paused" }
   }
 
   static targets = [
@@ -79,11 +80,19 @@ export default class extends Controller {
     this.timers = []
     this.timerCounter = 0
 
-    // Voice narration state
+    // Hybrid voice narration state
     this.isReading = false
     this.readCycle = 0
     this.repeatCountdown = 0
     this.repeatTimer = null
+    this.activeAudio = null
+    this.speechSessionId = 0
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices()
+      this.onVoicesChanged = () => { window.speechSynthesis.getVoices() }
+      window.speechSynthesis.addEventListener?.("voiceschanged", this.onVoicesChanged)
+    }
 
     this.onKeydown = (event) => this.handleKeydown(event)
     this.onVisibility = () => {
@@ -99,6 +108,9 @@ export default class extends Controller {
     this.close()
     document.removeEventListener("keydown", this.onKeydown)
     document.removeEventListener("visibilitychange", this.onVisibility)
+    if ("speechSynthesis" in window && this.onVoicesChanged) {
+      window.speechSynthesis.removeEventListener?.("voiceschanged", this.onVoicesChanged)
+    }
     if (this.tickInterval) window.clearInterval(this.tickInterval)
   }
 
@@ -111,6 +123,7 @@ export default class extends Controller {
     this.overlayTarget.setAttribute("aria-hidden", "false")
     this.renderStep()
     this.requestWakeLock()
+    this.startReadingCycle()
   }
 
   close() {
@@ -132,6 +145,7 @@ export default class extends Controller {
       this.stopReading()
       this.currentIndex += 1
       this.renderStep()
+      this.startReadingCycle()
     }
   }
 
@@ -140,6 +154,7 @@ export default class extends Controller {
       this.stopReading()
       this.currentIndex -= 1
       this.renderStep()
+      this.startReadingCycle()
     }
   }
 
@@ -157,53 +172,44 @@ export default class extends Controller {
     if (event.key === "ArrowLeft") isRtl ? this.next() : this.prev()
   }
 
-  // --- 3x Trilingual Step Narration with 10s Interval ---
+  // --- Hybrid Trilingual TTS (Native Phone + /tts Desktop/Tablet Fallback) ---
 
   toggleReadAloud() {
     if (this.isReading) {
-      this.stopReading()
+      this.stopReading(true)
     } else {
       this.startReadingCycle()
     }
   }
 
   startReadingCycle() {
-    if (!("speechSynthesis" in window)) return
     const text = this.stepsValue[this.currentIndex] || ""
     if (!text) return
 
-    this.stopReading()
+    this.stopReading(false)
     this.isReading = true
     this.readCycle = 1
-    this.updateReadUI(this.readingStatusTemplateValue.replace("%{count}", "1"))
-    this.speakStep(text)
+    this.speechSessionId += 1
+    const session = this.speechSessionId
+    this.updateReadUI(`${this.readCycle}/${REPEAT_MAX}`)
+    this.speakViaHybrid(text, session, () => this.handleStepFinished(text, session))
   }
 
-  speakStep(text) {
-    if (!this.isReading || !("speechSynthesis" in window)) return
-
-    window.speechSynthesis.cancel()
-    const utterance = this.buildUtterance(text)
-    utterance.onend = () => {
-      if (!this.isReading) return
-      if (this.readCycle < REPEAT_MAX) {
-        this.startRepeatCountdown(text)
-      } else {
-        this.stopReading()
-      }
+  handleStepFinished(text, session) {
+    if (!this.isReading || session !== this.speechSessionId) return
+    if (this.readCycle < REPEAT_MAX) {
+      this.startRepeatCountdown(text, session)
+    } else {
+      this.stopReading(false)
     }
-    utterance.onerror = () => {
-      if (this.isReading) this.stopReading()
-    }
-    window.speechSynthesis.speak(utterance)
   }
 
-  startRepeatCountdown(text) {
+  startRepeatCountdown(text, session) {
     this.repeatCountdown = REPEAT_PAUSE_SECONDS
-    this.updateReadUI(this.repeatingStatusTemplateValue.replace("%{seconds}", String(this.repeatCountdown)))
+    this.updateReadUI(`${this.repeatCountdown}s`)
 
     this.repeatTimer = window.setInterval(() => {
-      if (!this.isReading) {
+      if (!this.isReading || session !== this.speechSessionId) {
         this.clearRepeatTimer()
         return
       }
@@ -211,23 +217,35 @@ export default class extends Controller {
       if (this.repeatCountdown <= 0) {
         this.clearRepeatTimer()
         this.readCycle += 1
-        this.updateReadUI(this.readingStatusTemplateValue.replace("%{count}", String(this.readCycle)))
-        this.speakStep(text)
+        this.updateReadUI(`${this.readCycle}/${REPEAT_MAX}`)
+        this.speakViaHybrid(text, session, () => this.handleStepFinished(text, session))
       } else {
-        this.updateReadUI(this.repeatingStatusTemplateValue.replace("%{seconds}", String(this.repeatCountdown)))
+        this.updateReadUI(`${this.repeatCountdown}s`)
       }
     }, 1000)
   }
 
-  stopReading() {
+  stopReading(showPaused = false) {
     this.isReading = false
     this.readCycle = 0
     this.repeatCountdown = 0
+    this.speechSessionId += 1
     this.clearRepeatTimer()
+    this.stopActiveAudio()
     if ("speechSynthesis" in window) {
       try { window.speechSynthesis.cancel() } catch (_) {}
     }
-    this.updateReadUI(null)
+    this.updateReadUI(showPaused ? this.pausedLabelValue : null)
+  }
+
+  stopActiveAudio() {
+    if (this.activeAudio) {
+      try {
+        this.activeAudio.pause()
+        this.activeAudio.src = ""
+      } catch (_) {}
+      this.activeAudio = null
+    }
   }
 
   clearRepeatTimer() {
@@ -237,14 +255,14 @@ export default class extends Controller {
     }
   }
 
-  updateReadUI(statusText) {
+  updateReadUI(badgeText) {
     if (this.hasReadIconTarget) this.readIconTarget.textContent = this.isReading ? "⏸" : "▶"
     if (this.hasReadLabelTarget) {
       this.readLabelTarget.textContent = this.isReading ? this.pauseReadLabelValue : this.readLabelValue
     }
     if (this.hasReadStatusTarget) {
-      if (statusText) {
-        this.readStatusTarget.textContent = statusText
+      if (badgeText) {
+        this.readStatusTarget.textContent = badgeText
         this.readStatusTarget.classList.remove("hidden")
       } else {
         this.readStatusTarget.textContent = ""
@@ -253,24 +271,61 @@ export default class extends Controller {
     }
   }
 
-  buildUtterance(text) {
+  findNativeVoice() {
+    if (!("speechSynthesis" in window)) return null
     const langTag = LOCALE_LANG_MAP[this.localeValue] || "en-US"
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = langTag
-    utterance.rate = 0.96
     const voices = window.speechSynthesis.getVoices() || []
     const exact = voices.find((v) => v.lang?.toLowerCase() === langTag.toLowerCase())
-    const prefix = voices.find((v) => v.lang?.toLowerCase().startsWith(this.localeValue.toLowerCase()))
-    if (exact || prefix) utterance.voice = exact || prefix
-    return utterance
+    if (exact) return exact
+    return voices.find((v) => v.lang?.toLowerCase().startsWith(this.localeValue.toLowerCase())) || null
+  }
+
+  speakViaHybrid(text, session, onDone) {
+    const voice = this.findNativeVoice()
+    if (voice && "speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel()
+        const utterance = new SpeechSynthesisUtterance(text)
+        utterance.lang = LOCALE_LANG_MAP[this.localeValue] || "en-US"
+        utterance.voice = voice
+        utterance.rate = 0.96
+        utterance.onend = () => { if (onDone) onDone() }
+        utterance.onerror = (ev) => {
+          if (ev?.error === "canceled" || ev?.error === "interrupted") return
+          if (session === null || session === this.speechSessionId) {
+            this.playServerTts(text, session, onDone)
+          }
+        }
+        window.speechSynthesis.speak(utterance)
+        return
+      } catch (_) {}
+    }
+
+    this.playServerTts(text, session, onDone)
+  }
+
+  playServerTts(text, session, onDone) {
+    if (session !== null && session !== this.speechSessionId) return
+    this.stopActiveAudio()
+    const clean = text.slice(0, 500)
+    const url = `/tts?lang=${encodeURIComponent(this.localeValue)}&text=${encodeURIComponent(clean)}`
+    const audio = new Audio(url)
+    this.activeAudio = audio
+    audio.onended = () => {
+      if (this.activeAudio === audio) this.activeAudio = null
+      if (onDone) onDone()
+    }
+    audio.onerror = () => {
+      if (this.activeAudio === audio) this.activeAudio = null
+      if (session !== null && session === this.speechSessionId) this.stopReading(true)
+    }
+    audio.play().catch(() => {
+      if (session !== null && session === this.speechSessionId) this.stopReading(true)
+    })
   }
 
   speakTimerAlert() {
-    if (!("speechSynthesis" in window)) return
-    try {
-      const utterance = this.buildUtterance(this.timerDoneSpeechValue)
-      window.speechSynthesis.speak(utterance)
-    } catch (_) {}
+    this.speakViaHybrid(this.timerDoneSpeechValue, null, null)
   }
 
   renderStep() {

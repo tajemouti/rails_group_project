@@ -33,45 +33,30 @@ class AiRecipeGeneratorService
   private
 
   def fetch_recipe_payload
-    api_key = ENV.fetch('GEMINI_API_KEY', '').strip
-    return [fallback_recipe, 'engine'] if api_key.empty?
+    return [fallback_recipe, 'engine'] unless GeminiClient.configured?
 
-    payload = request_gemini(api_key)
+    payload = request_gemini
     return [payload, 'ai'] if valid_payload?(payload)
 
     [fallback_recipe, 'engine']
-  rescue StandardError
+  rescue StandardError => e
+    GeminiClient.log_failure('recipe_error', e.message)
     [fallback_recipe, 'engine']
   end
 
-  def request_gemini(api_key)
-    model = ENV.fetch('GEMINI_MODEL', 'gemini-2.5-flash')
-    uri = URI("#{GEMINI_BASE_URL}/#{model}:generateContent")
-
-    http = Net::HTTP.new(uri.host, uri.port)
-    http.use_ssl = true
-    http.open_timeout = OPEN_TIMEOUT
-    http.read_timeout = READ_TIMEOUT
-
-    request = Net::HTTP::Post.new(uri)
-    request['Content-Type'] = 'application/json'
-    request['x-goog-api-key'] = api_key
-    request.body = gemini_body.to_json
-
-    response = http.request(request)
-    return nil unless response.is_a?(Net::HTTPSuccess)
-
-    text = JSON.parse(response.body).dig('candidates', 0, 'content', 'parts', 0, 'text')
+  def request_gemini
+    text = GeminiClient.generate_text(
+      contents: [{ role: 'user', parts: [{ text: build_prompt }] }],
+      temperature: @variation.positive? ? 0.9 : 0.65,
+      max_output_tokens: 2400,
+      json_mode: true
+    )
     return nil if text.blank?
 
     JSON.parse(text.gsub(/\A```json\s*|\s*```\z/, '').strip)
-  end
-
-  def gemini_body
-    {
-      contents: [{ parts: [{ text: build_prompt }] }],
-      generationConfig: { temperature: @variation.positive? ? 0.95 : 0.7, responseMimeType: 'application/json' }
-    }
+  rescue JSON::ParserError => e
+    GeminiClient.log_failure('json_error', e.message)
+    nil
   end
 
   def build_prompt

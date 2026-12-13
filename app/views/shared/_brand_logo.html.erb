@@ -1,0 +1,39 @@
+<%
+  css_class = local_assigns.fetch(:css_class, 'w-9 h-9 rounded-xl shadow-sm shrink-0')
+  uid = SecureRandom.hex(3)
+%>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" aria-hidden="true" data-brand-logo="floating-chef" class="<%= css_class %>">
+  <defs>
+    <radialGradient id="bg_<%= uid %>" cx="35%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="55%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
+    </radialGradient>
+    <radialGradient id="orb_<%= uid %>" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="52%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </radialGradient>
+    <linearGradient id="hat_<%= uid %>" x1="18%" y1="8%" x2="86%" y2="95%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg_<%= uid %>)"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" stroke="#FFFDF9" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Head Orb (top edge y=66) -->
+  <circle cx="64" cy="90" r="24" fill="url(#orb_<%= uid %>)" stroke="#FFFDF9" stroke-opacity="0.85" stroke-width="2"/>
+  <ellipse cx="55" cy="81" rx="8" ry="4" fill="#FFFFFF" fill-opacity="0.6" transform="rotate(-22 55 81)"/>
+  <circle cx="56" cy="91" r="2.8" fill="#1F1916"/>
+  <circle cx="72" cy="91" r="2.8" fill="#1F1916"/>
+  <path d="M58 98c3.5 3 8.5 3 12 0" stroke="#9A3412" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Floating Gap Glow (y=60) -->
+  <ellipse cx="64" cy="60.5" rx="18" ry="3.2" fill="#FDE68A" fill-opacity="0.45"/>
+  <!-- Floating Chef Toque (bottom edge y=54 -> clear 12px gap above head!) -->
+  <path d="M43 44c-5.5-1.6-9-6.2-8.4-11.8.6-5.6 5.4-9.8 11.4-9.4 2.5-5.4 8.2-9 15-9h6c6.8 0 12.5 3.6 15 9 6-.4 10.8 3.8 11.4 9.4.6 5.6-2.9 10.2-8.4 11.8v6.2c0 2.2-1.8 4-4 4H47c-2.2 0-4-1.8-4-4V44z" fill="url(#hat_<%= uid %>)" stroke="#FFFDF9" stroke-opacity="0.9" stroke-width="2"/>
+  <path d="M48 48.5h32" stroke="#C2410C" stroke-opacity="0.48" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Sparkles -->
+  <circle cx="24" cy="30" r="4" fill="#FDE68A"/>
+  <circle cx="105" cy="98" r="4.5" fill="#84CC16"/>
+</svg>

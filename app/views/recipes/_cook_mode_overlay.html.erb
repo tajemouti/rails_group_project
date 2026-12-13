@@ -73,21 +73,21 @@
   <!-- Main Stage + Slide-Out Ingredients Drawer -->
   <div class="relative z-10 flex-1 overflow-y-auto flex items-center justify-center p-5 sm:p-10">
     <div class="max-w-3xl w-full rounded-[2rem] border border-[#E8DFD1]/90 dark:border-[#362C26] bg-[#FFFDF9]/92 dark:bg-[#1A1512]/92 backdrop-blur-md shadow-xl p-6 sm:p-10 space-y-6 text-center">
-      <!-- Voice Narration Controls (Play/Pause 3x with 10s Interval) -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
+      <!-- Single Large Dual Play/Pause Voice Narration Button -->
+      <div class="flex items-center justify-center">
         <button
           type="button"
           data-cook-mode-target="readBtn"
           data-action="click->cook-mode#toggleReadAloud"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-[#C2410C]/35 bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] hover:bg-[#C2410C] hover:text-white cursor-pointer transition-colors"
+          class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-sm sm:text-base font-bold border-2 border-[#C2410C]/40 bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] hover:bg-[#C2410C] hover:text-white shadow-md cursor-pointer transition-all"
         >
-          <span data-cook-mode-target="readIcon">▶</span>
+          <span data-cook-mode-target="readIcon" class="text-xl leading-none">▶</span>
           <span data-cook-mode-target="readLabel"><%= t('cook_mode.read_step') %></span>
+          <span
+            data-cook-mode-target="readStatus"
+            class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FFFDF9]/90 dark:bg-[#161210]/80 text-[#4D7C0F] dark:text-[#84CC16]"
+          ></span>
         </button>
-        <span
-          data-cook-mode-target="readStatus"
-          class="hidden px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16]"
-        ></span>
       </div>
 
       <p data-cook-mode-target="stepText" class="font-editorial text-2xl sm:text-4xl font-semibold leading-relaxed text-[#1F1916] dark:text-[#F7F3EC]"></p>

@@ -260,6 +260,7 @@ ar:
     pause_reading: "إيقاف مؤقت"
     reading_status: "قراءة %{count}/3"
     repeating_in: "إعادة خلال %{seconds}ث…"
+    paused_status: "متوقف مؤقتاً"
     prev: "السابق"
     next: "التالي"
     mark_cooked: "أتممتُ الطهي!"

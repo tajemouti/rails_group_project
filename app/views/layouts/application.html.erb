@@ -13,10 +13,10 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-    <link rel="manifest" href="/manifest.webmanifest?v=2">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+    <link rel="manifest" href="/manifest.webmanifest?v=3">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +73,7 @@
       class="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#FBF8F3] dark:bg-[#161210] transition-opacity duration-500"
     >
       <div class="flex flex-col items-center gap-4 px-6 text-center">
-        <img src="/favicon.svg" alt="" class="w-20 h-20 rounded-3xl shadow-xl animate-pulse">
+        <%= render 'shared/brand_logo', css_class: 'w-20 h-20 rounded-3xl shadow-xl animate-pulse' %>
         <div>
           <p dir="ltr" class="font-editorial text-3xl font-bold tracking-tight text-[#1F1916] dark:text-[#F7F3EC]">
             <%= t('app.name') %>

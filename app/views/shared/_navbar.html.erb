@@ -4,7 +4,7 @@
       <!-- Brand + Desktop Navigation -->
       <div class="flex items-center gap-5 min-w-0">
         <%= link_to root_path, class: "flex items-center gap-2.5 group shrink-0" do %>
-          <img src="/favicon.svg" alt="" class="w-9 h-9 rounded-xl shadow-sm group-hover:scale-105 transition-transform">
+          <%= render 'shared/brand_logo', css_class: 'w-9 h-9 rounded-xl shadow-sm group-hover:scale-105 transition-transform shrink-0' %>
           <div>
             <span dir="ltr" class="font-editorial text-lg sm:text-xl font-bold tracking-tight text-[#1F1916] dark:text-[#F7F3EC] block leading-none whitespace-nowrap">
               <%= t('app.name') %>

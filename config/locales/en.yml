@@ -260,6 +260,7 @@ en:
     pause_reading: "Pause"
     reading_status: "Reading %{count}/3"
     repeating_in: "Repeating in %{seconds}s…"
+    paused_status: "Paused"
     prev: "Previous"
     next: "Next"
     mark_cooked: "Mark as Cooked"

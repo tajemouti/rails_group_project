@@ -183,7 +183,7 @@ export default class extends Controller {
     const div = document.createElement("div")
     div.className = "flex items-start gap-2.5"
     div.innerHTML = `
-      <img src="/favicon.svg?v=2" alt="" class="w-7 h-7 rounded-full shrink-0 mt-0.5 shadow-sm">
+      <img src="/favicon.svg?v=3" alt="" class="w-7 h-7 rounded-full shrink-0 mt-0.5 shadow-sm">
       <div class="max-w-[88%] rounded-2xl rounded-es-sm border px-4 py-3 text-sm leading-relaxed shadow-sm ${tone}">
         <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#4D7C0F] dark:text-[#84CC16] mb-1">${escapeHtml(this.chefLabelValue)}</span>
         <div class="prose-sm">${formatMessageMarkdown(text)}</div>

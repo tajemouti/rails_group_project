@@ -21,33 +21,30 @@
     </linearGradient>
   </defs>
 
-  <!-- Warm Terracotta Squircle Badge -->
   <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bgGlow)"/>
   <rect x="6" y="6" width="116" height="116" rx="28" stroke="#FFFDF9" stroke-opacity="0.22" stroke-width="2"/>
 
-  <!-- Soft Volumetric Aura -->
-  <circle cx="64" cy="70" r="42" fill="#FDBA74" fill-opacity="0.18"/>
+  <!-- Head Orb (top edge y=66) -->
+  <circle cx="64" cy="90" r="24" fill="url(#chefOrb)" stroke="url(#rimLight)" stroke-width="2"/>
+  <ellipse cx="55" cy="81" rx="8" ry="4" fill="#FFFFFF" fill-opacity="0.6" transform="rotate(-22 55 81)"/>
+  <circle cx="56" cy="91" r="2.8" fill="#1F1916"/>
+  <circle cx="72" cy="91" r="2.8" fill="#1F1916"/>
+  <path d="M58 98c3.5 3 8.5 3 12 0" stroke="#9A3412" stroke-width="2.4" stroke-linecap="round"/>
 
-  <!-- 3D Ethereal Simmering Chef Orb -->
-  <circle cx="64" cy="78" r="30" fill="url(#chefOrb)" stroke="url(#rimLight)" stroke-width="2.2"/>
-  <ellipse cx="54" cy="67" rx="10" ry="5.5" fill="#FFFFFF" fill-opacity="0.65" transform="rotate(-22 54 67)"/>
+  <!-- Luminous Floating Gap Glow (y=60.5) -->
+  <ellipse cx="64" cy="60.5" rx="18" ry="3.2" fill="#FDE68A" fill-opacity="0.48"/>
 
-  <!-- Friendly Minimal Eyes & Smile -->
-  <circle cx="54" cy="79" r="3.2" fill="#1F1916"/>
-  <circle cx="74" cy="79" r="3.2" fill="#1F1916"/>
-  <path d="M57 88c4 3.6 10 3.6 14 0" stroke="#9A3412" stroke-width="2.6" stroke-linecap="round"/>
-
-  <!-- Floating 3D Chef Toque -->
+  <!-- Floating 3D Chef Toque (bottom edge y=54 -> clear 12px gap above head!) -->
   <path
-    d="M42 52c-6-1.8-10-7-9.4-13.2.6-6.2 6-10.8 12.4-10.4 2.8-6 9-10.2 16.4-10.2h5.2c7.4 0 13.6 4.2 16.4 10.2 6.4-.4 11.8 4.2 12.4 10.4.6 6.2-3.4 11.4-9.4 13.2v8.2c0 2.6-2.2 4.8-4.8 4.8H46.8c-2.6 0-4.8-2.2-4.8-4.8V52z"
+    d="M43 44c-5.5-1.6-9-6.2-8.4-11.8.6-5.6 5.4-9.8 11.4-9.4 2.5-5.4 8.2-9 15-9h6c6.8 0 12.5 3.6 15 9 6-.4 10.8 3.8 11.4 9.4.6 5.6-2.9 10.2-8.4 11.8v6.2c0 2.2-1.8 4-4 4H47c-2.2 0-4-1.8-4-4V44z"
     fill="url(#chefToque)"
     stroke="url(#rimLight)"
-    stroke-width="2.2"
+    stroke-width="2"
   />
-  <path d="M47 57.5h34" stroke="#C2410C" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M48 48.5h32" stroke="#C2410C" stroke-opacity="0.48" stroke-width="2.2" stroke-linecap="round"/>
 
   <!-- Orbital Herb & Spice Sparkles -->
-  <circle cx="24" cy="30" r="4.5" fill="#FDE68A"/>
-  <circle cx="105" cy="96" r="5" fill="#84CC16"/>
-  <circle cx="106" cy="34" r="3.2" fill="#FFFDF9" fill-opacity="0.9"/>
+  <circle cx="24" cy="30" r="4" fill="#FDE68A"/>
+  <circle cx="105" cy="98" r="4.5" fill="#84CC16"/>
+  <circle cx="106" cy="32" r="3" fill="#FFFDF9" fill-opacity="0.9"/>
 </svg>

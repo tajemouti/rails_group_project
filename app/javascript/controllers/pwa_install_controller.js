@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 const SYNC_QUEUE_KEY = "recipe_atelier_sync_queue"
 const INSTALLED_KEY = "recipe_atelier_pwa_installed"
-const OFFLINE_CACHE = "recipe-atelier-offline-v3"
+const OFFLINE_CACHE = "recipe-atelier-offline-v4"
 
 export default class extends Controller {
   static targets = ["installBtn", "offlineBanner", "pendingBadge", "syncToast", "iosToast", "wakingBanner", "offlineBtn"]
