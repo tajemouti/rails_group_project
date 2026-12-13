@@ -36,7 +36,7 @@ class AiSousChefService
   end
 
   def request_gemini(api_key)
-    model = ENV.fetch('GEMINI_MODEL', 'gemini-2.5-flash')
+    model = ENV.fetch('GEMINI_MODEL', GeminiClient::DEFAULT_MODEL)
     uri = URI("#{GEMINI_BASE_URL}/#{model}:generateContent")
 
     http = Net::HTTP.new(uri.host, uri.port)

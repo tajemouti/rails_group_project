@@ -15,8 +15,8 @@ RSpec.describe RecipesHelper, type: :helper do
     expect(helper.recipe_image_path(unknown_recipe)).to eq('/images/recipes/default-dish.jpg')
   end
 
-  it 'ensures every seeded catalog image_key and default photo exists and is non-empty' do
-    all_keys = (DemoSeedCatalog.demo_recipes + DemoSeedCatalog.community_recipes).map { |r| r[:image_key] }.uniq
+  it 'ensures every preset gallery image_key and default photo exists and is non-empty' do
+    all_keys = Recipe::IMAGE_KEYS
     expect(all_keys).not_to be_empty
 
     all_keys.each do |key|

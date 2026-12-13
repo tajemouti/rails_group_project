@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Unified Gemini 2.5 Flash, Hybrid TTS & Floating-Hat 3D Chef Branding', type: :request do
-  describe 'GeminiClient unified gemini-2.5-flash integration' do
-    it 'uses gemini-2.5-flash for chat and logs structured error on upstream failure' do
+  describe 'GeminiClient unified gemini-3.5-flash-lite integration' do
+    it 'uses gemini-3.5-flash-lite for chat and logs structured error on upstream failure' do
       allow(GeminiClient).to receive(:api_key).and_return('test-key')
       failed_res = instance_double(Net::HTTPUnauthorized, code: '401', body: 'API key not valid')
       allow(failed_res).to receive(:is_a?).with(Net::HTTPSuccess).and_return(false)
@@ -12,7 +12,7 @@ RSpec.describe 'Unified Gemini 2.5 Flash, Hybrid TTS & Floating-Hat 3D Chef Bran
       result = AiSousChefChatService.new(message: 'Hello chef', locale: :ar).call
 
       expect(result[:source]).to eq('status')
-      expect(Rails.logger).to have_received(:error).with(/\[AI Sous-Chef\] model=gemini-2\.5-flash status=401/)
+      expect(Rails.logger).to have_received(:error).with(/\[AI Sous-Chef\] model=gemini-3\.5-flash-lite status=401/)
     end
 
     it 'routes full recipe generation through GeminiClient and parses trilingual JSON' do

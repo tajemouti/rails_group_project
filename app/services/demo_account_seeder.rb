@@ -1,19 +1,30 @@
 class DemoAccountSeeder
   DEMO_EMAIL = 'chef@recipeatelier.app'.freeze
   DEMO_PASSWORD = 'ChefAtelier2026!'.freeze
+  SEED_CHEF_EMAILS = [
+    DEMO_EMAIL,
+    'nadia@recipeatelier.app',
+    'elena@recipeatelier.app',
+    'karim@recipeatelier.app',
+    'marco@recipeatelier.app',
+    'youssef@recipeatelier.app'
+  ].freeze
 
   def self.seed_all!
-    demo_user = ensure_demo_chef!
-    seed_community_chefs!
-    seed_extended_catalog!
+    demo_user = ensure_catalog_chef!
+    purge_legacy_seeded_recipes!
+    seed_themealdb_catalog!(demo_user)
     demo_user
   end
 
-  def self.ensure_demo_chef!
+  def self.ensure_catalog_chef!
     user = find_or_create_user!(email: DEMO_EMAIL, name: 'Chef Ajrass')
-    foods_by_name = seed_demo_foods!(user)
-    seed_demo_recipes!(user, foods_by_name)
+    seed_demo_foods!(user)
     user
+  end
+
+  def self.ensure_demo_chef!
+    ensure_catalog_chef!
   end
 
   def self.create_ephemeral_sandbox!
@@ -28,30 +39,40 @@ class DemoAccountSeeder
       demo_sandbox: true,
       demo_expires_at: 2.hours.from_now
     )
-    foods_by_name = seed_demo_foods!(user)
-    seed_demo_recipes!(user, foods_by_name)
+    seed_demo_foods!(user)
+    seed_sandbox_starter_recipes!(user)
     user
   end
 
-  def self.seed_community_chefs!
-    DemoSeedCatalog.community_recipes.each do |entry|
-      chef = find_or_create_user!(email: entry[:chef_email], name: entry[:chef_name])
-      recipe = upsert_recipe!(chef, entry.merge(public: true))
-      attach_community_foods!(chef, recipe, entry[:foods])
-    end
+  def self.purge_legacy_seeded_recipes!
+    seed_user_ids = User.where(email: SEED_CHEF_EMAILS).pluck(:id)
+    return if seed_user_ids.empty?
+
+    Recipe.where(user_id: seed_user_ids)
+      .where("external_source IS NULL OR external_source != 'themealdb'")
+      .destroy_all
   end
 
-  def self.seed_extended_catalog!
+  def self.seed_themealdb_catalog!(demo_user)
     chefs = [
+      demo_user,
       find_or_create_user!(email: 'nadia@recipeatelier.app', name: 'Chef Nadia El-Mansouri'),
       find_or_create_user!(email: 'elena@recipeatelier.app', name: 'Chef Elena Moretti'),
       find_or_create_user!(email: 'karim@recipeatelier.app', name: 'Chef Karim Benali')
     ]
 
-    DemoSeedCatalog.extended_recipes.each_with_index do |entry, idx|
+    DemoSeedCatalog.themealdb_recipes.each_with_index do |entry, idx|
       chef = chefs[idx % chefs.length]
-      recipe = upsert_recipe!(chef, entry.merge(public: true))
-      attach_community_foods!(chef, recipe, entry[:foods])
+      recipe = upsert_themealdb_recipe!(chef, entry)
+      attach_foods!(chef, recipe, entry[:foods])
+    end
+  end
+
+  def self.seed_sandbox_starter_recipes!(user)
+    DemoSeedCatalog.themealdb_recipes.first(4).each do |entry|
+      sandbox_entry = entry.merge(external_id: "sandbox_#{user.id}_#{entry[:external_id]}")
+      recipe = upsert_themealdb_recipe!(user, sandbox_entry)
+      attach_foods!(user, recipe, entry[:foods])
     end
   end
 
@@ -70,20 +91,6 @@ class DemoAccountSeeder
     end
   end
 
-  def self.seed_demo_recipes!(user, foods_by_name)
-    DemoSeedCatalog.demo_recipes.each do |attrs|
-      recipe = upsert_recipe!(user, attrs)
-      attrs[:ingredients].each do |food_name, qty|
-        food = foods_by_name[food_name.to_s]
-        next unless food
-
-        rf = recipe.recipe_foods.find_or_initialize_by(food: food)
-        rf.quantity = qty
-        rf.save!
-      end
-    end
-  end
-
   def self.upsert_food!(user, attrs)
     food = user.foods.find_or_initialize_by(food: attrs[:food])
     calibrated_price = MoroccanPriceCalibrator.calibrate(
@@ -93,7 +100,7 @@ class DemoAccountSeeder
     )
     if food.new_record?
       food.measurement_unit = attrs[:measurement_unit]
-      food.quantity = attrs[:quantity]
+      food.quantity = attrs[:quantity] || 0
     end
     food.price = calibrated_price
     food.translations = normalize_translations(attrs[:translations])
@@ -101,16 +108,18 @@ class DemoAccountSeeder
     food
   end
 
-  def self.upsert_recipe!(user, attrs)
-    recipe = user.recipes.find_or_initialize_by(name: attrs[:name])
+  def self.upsert_themealdb_recipe!(user, attrs)
+    recipe = Recipe.find_or_initialize_by(external_source: 'themealdb', external_id: attrs[:external_id].to_s)
     recipe.assign_attributes(
+      user: user,
+      name: attrs[:name],
       cuisine: attrs[:cuisine],
       difficulty: attrs[:difficulty],
-      servings: attrs[:servings],
+      servings: attrs[:servings] || 4,
       preparation_time: attrs[:preparation_time],
       cooking_time: attrs[:cooking_time],
-      public: attrs[:public],
-      image_key: attrs[:image_key],
+      public: true,
+      image_key: nil,
       image_url: attrs[:image_url],
       description: attrs[:description],
       steps: attrs[:steps],
@@ -120,7 +129,7 @@ class DemoAccountSeeder
     recipe
   end
 
-  def self.attach_community_foods!(chef, recipe, foods)
+  def self.attach_foods!(chef, recipe, foods)
     Array(foods).each do |food_attrs|
       food = upsert_food!(chef, food_attrs)
       rf = recipe.recipe_foods.find_or_initialize_by(food: food)

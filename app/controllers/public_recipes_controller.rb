@@ -1,7 +1,8 @@
 class PublicRecipesController < ApplicationController
   skip_before_action :authenticate_user!
 
-  PER_PAGE = 12
+  DESKTOP_PER_PAGE = 6
+  MOBILE_PER_PAGE = 4
 
   def index
     base_scope = Recipe.visible_public_for(current_user)
@@ -16,10 +17,32 @@ class PublicRecipesController < ApplicationController
     @pantry_matches = user_signed_in? ? PantryMatcherService.new(current_user).match_all(all_matching) : {}
     sort_by_pantry_readiness!(all_matching) if user_signed_in? && params[:ready] == '1'
 
+    @per_page = resolved_per_page
+    @viewport_mode = @per_page == MOBILE_PER_PAGE ? 'mobile' : 'desktop'
     paginate_recipes(all_matching)
   end
 
+  def import_more
+    owner = user_signed_in? ? current_user : DemoAccountSeeder.ensure_catalog_chef!
+    imported = ThemealdbImporterService.new(owner: owner, count: 4).call
+
+    if imported.any?
+      redirect_to public_recipes_path, notice: t('catalog.imported_success', count: imported.size)
+    else
+      redirect_to public_recipes_path, alert: t('catalog.imported_none')
+    end
+  end
+
   private
+
+  def resolved_per_page
+    return MOBILE_PER_PAGE if params[:per_page].to_s == '4'
+    return DESKTOP_PER_PAGE if params[:per_page].to_s == '6'
+    return MOBILE_PER_PAGE if cookies[:ra_viewport] == 'mobile'
+    return DESKTOP_PER_PAGE if cookies[:ra_viewport] == 'desktop'
+
+    request.user_agent.to_s.match?(/Mobile|Android|iPhone|iPod/i) ? MOBILE_PER_PAGE : DESKTOP_PER_PAGE
+  end
 
   def sort_by_pantry_readiness!(list)
     list.sort_by! do |recipe|
@@ -37,10 +60,10 @@ class PublicRecipesController < ApplicationController
 
   def paginate_recipes(all_matching)
     @total_filtered = all_matching.size
-    @total_pages = [(@total_filtered.to_f / PER_PAGE).ceil, 1].max
+    @total_pages = [(@total_filtered.to_f / @per_page).ceil, 1].max
     @current_page = params[:page].to_i.clamp(1, @total_pages)
-    offset = (@current_page - 1) * PER_PAGE
-    @recipes = all_matching.slice(offset, PER_PAGE) || []
+    offset = (@current_page - 1) * @per_page
+    @recipes = all_matching.slice(offset, @per_page) || []
   end
 
   def filtered_public_recipes(base_scope)

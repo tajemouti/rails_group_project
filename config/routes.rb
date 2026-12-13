@@ -13,7 +13,11 @@ Rails.application.routes.draw do
   post 'locale', to: 'locales#update', as: :locale
   match 'currency', to: 'currencies#update', via: %i[post patch], as: :currency
 
-  resources :public_recipes, only: [:index]
+  resources :public_recipes, only: [:index] do
+    collection do
+      post :import_more
+    end
+  end
   resources :foods, only: %i[index new create update destroy] do
     collection do
       delete :bulk_destroy

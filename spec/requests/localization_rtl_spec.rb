@@ -22,14 +22,13 @@ RSpec.describe 'Trilingual & Arabic RTL Localization', type: :request do
   end
 
   it 'renders Arabic recipe steps, ingredients, and units on /recipes/:id' do
-    tagine = demo_user.recipes.find_by!(image_key: 'tagine')
-    get recipe_path(tagine, locale: 'ar')
+    recipe = demo_user.recipes.includes(recipe_foods: :food).first
+    get recipe_path(recipe, locale: 'ar')
 
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include('طاجين الدجاج المغربي بالزعفران والليمون المرقّد')
-    expect(response.body).to include('انقع خيوط الزعفران في ماء دافئ')
-    expect(response.body).to include('أفخاذ دجاج بلدي')
-    expect(response.body).to include('ملعقة كبيرة')
+    expect(response.body).to include(recipe.localized_name(:ar))
+    expect(response.body).to include(recipe.step_list(:ar).first)
+    expect(response.body).to include(recipe.recipe_foods.first.food.localized_name(:ar))
   end
 
   it 'renders Arabic food names and units on /foods and /general_shopping_list' do
@@ -40,24 +39,30 @@ RSpec.describe 'Trilingual & Arabic RTL Localization', type: :request do
     expect(response.body).to include('زيت زيتون بكر ممتاز')
     expect(response.body).to include('ملعقة كبيرة')
 
+    missing_item = ShoppingListCalculator.new(demo_user, locale: :ar).items.first
+    expect(missing_item).to be_present
+
     get general_shopping_list_path(locale: 'ar')
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include('خيوط الزعفران الحر')
-    expect(response.body).to include('ملعقة صغيرة')
+    expect(response.body).to include(missing_item.name)
 
     get general_shopping_list_path(locale: 'ar', format: :csv)
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include('خيوط الزعفران الحر')
+    expect(response.body).to include(missing_item.name)
   end
 
   it 'supports searching recipes and foods in Arabic and French' do
-    get public_recipes_path(locale: 'ar', q: 'طاجين')
-    expect(response).to have_http_status(:ok)
-    expect(response.body).to include('طاجين الدجاج المغربي بالزعفران والليمون المرقّد')
+    sample = Recipe.public_only.first
+    ar_word = sample.localized_name(:ar).split.first
+    fr_word = sample.localized_name(:fr).split.first
 
-    get public_recipes_path(locale: 'fr', q: 'Tajine')
+    get public_recipes_path(locale: 'ar', q: ar_word)
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include('Tajine Marocain au Safran et Citrons Confits')
+    expect(response.body).to include(sample.localized_name(:ar))
+
+    get public_recipes_path(locale: 'fr', q: fr_word)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(sample.localized_name(:fr))
   end
 
   it 'falls back cleanly to base attributes for custom user records without translations' do

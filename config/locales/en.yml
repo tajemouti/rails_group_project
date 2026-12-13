@@ -328,3 +328,7 @@ en:
       cook_body: "Open full-screen Cook Mode on any recipe with Screen Wake Lock and clickable timers auto-detected from step text."
       planner_title: "Weekly Meal Planner, WhatsApp List & Offline PWA"
       planner_body: "Plan your week's meals, share consolidated shopping lists via WhatsApp, and install the app to cook even offline."
+  catalog:
+    import_more_btn: "Fetch More Recipes"
+    imported_success: "Imported %{count} brand-new trilingual recipes from TheMealDB!"
+    imported_none: "No new recipes available right now — try again in a moment."

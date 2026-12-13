@@ -328,3 +328,7 @@ fr:
       cook_body: "Lancez le Mode Cuisine plein écran avec maintien d'écran allumé et minuteurs intelligents détectés dans chaque étape."
       planner_title: "Plan Semaine, WhatsApp & App Hors-Ligne"
       planner_body: "Planifiez vos repas, partagez vos courses sur WhatsApp et installez l'application pour cuisiner hors-ligne."
+  catalog:
+    import_more_btn: "Charger plus de recettes"
+    imported_success: "%{count} nouvelles recettes trilingues importées depuis TheMealDB !"
+    imported_none: "Aucune nouvelle recette disponible pour le moment — réessayez bientôt."

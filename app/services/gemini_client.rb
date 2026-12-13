@@ -3,10 +3,18 @@ require 'net/http'
 require 'uri'
 
 class GeminiClient
-  MODEL = 'gemini-2.5-flash'.freeze
-  ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/#{MODEL}:generateContent".freeze
+  DEFAULT_MODEL = 'gemini-3.5-flash-lite'.freeze
+  BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models'.freeze
   OPEN_TIMEOUT = 8
   READ_TIMEOUT = 28
+
+  def self.model
+    ENV.fetch('GEMINI_MODEL', DEFAULT_MODEL).to_s.strip.presence || DEFAULT_MODEL
+  end
+
+  def self.endpoint
+    "#{BASE_URL}/#{model}:generateContent"
+  end
 
   def self.configured?
     api_key.present?
@@ -49,8 +57,7 @@ class GeminiClient
   def self.build_body(contents:, system_instruction:, temperature:, max_output_tokens:, json_mode:)
     gen_config = {
       temperature: temperature,
-      maxOutputTokens: max_output_tokens,
-      thinkingConfig: { thinkingBudget: 0 }
+      maxOutputTokens: max_output_tokens
     }
     gen_config[:responseMimeType] = 'application/json' if json_mode
 
@@ -60,7 +67,7 @@ class GeminiClient
   end
 
   def self.post_request(key, body)
-    uri = URI(ENDPOINT)
+    uri = URI(endpoint)
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl = true
     http.open_timeout = OPEN_TIMEOUT
@@ -89,6 +96,6 @@ class GeminiClient
   end
 
   def self.log_failure(code, body)
-    Rails.logger.error("[AI Sous-Chef] model=#{MODEL} status=#{code} body=#{body.to_s.truncate(300)}")
+    Rails.logger.error("[AI Sous-Chef] model=#{model} status=#{code} body=#{body.to_s.truncate(300)}")
   end
 end

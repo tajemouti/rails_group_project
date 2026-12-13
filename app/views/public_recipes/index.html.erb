@@ -165,7 +165,12 @@
 </section>
 
 <!-- Search & Filter Bar -->
-<section id="recipe-catalog" class="mb-8">
+<section
+  id="recipe-catalog"
+  data-controller="viewport-pagination"
+  data-viewport-pagination-current-value="<%= @viewport_mode %>"
+  class="mb-8"
+>
   <%= form_with url: public_recipes_path, method: :get, local: true,
       class: "rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-4 shadow-sm" do |f| %>
     <%= hidden_field_tag :ready, '1' if params[:ready] == '1' %>
@@ -231,31 +236,45 @@
         <% end %>
       </div>
 
-      <button
-        type="button"
-        data-action="click->pwa-install#saveOffline"
-        data-pwa-install-target="offlineBtn"
-        data-urls="<%= @recipes.map { |r| recipe_path(r) }.to_json %>"
-        data-images="<%= @recipes.map { |r| recipe_image_path(r) }.uniq.to_json %>"
-        data-saved-label="<%= t('pwa.saved_offline') %>"
-        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#5C4F46] dark:text-[#D6CCC2] hover:border-[#C2410C] cursor-pointer transition-colors"
-      >
-        <span>⬇</span>
-        <span><%= t('pwa.save_offline') %></span>
-      </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <%= button_to import_more_public_recipes_path, method: :post,
+            form: { class: 'inline', data: { action: 'submit->loader#triggerImmediate' } },
+            data: { ai_requires_online: true },
+            class: "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#C2410C]/40 bg-[#C2410C]/10 text-[#C2410C] dark:bg-[#FB923C]/15 dark:text-[#FB923C] hover:bg-[#C2410C] hover:text-white cursor-pointer transition-colors" do %>
+          <span>✦</span>
+          <span><%= t('catalog.import_more_btn') %></span>
+        <% end %>
+
+        <button
+          type="button"
+          data-action="click->pwa-install#saveOffline"
+          data-pwa-install-target="offlineBtn"
+          data-urls="<%= @recipes.map { |r| recipe_path(r) }.to_json %>"
+          data-images="<%= @recipes.map { |r| recipe_image_path(r) }.uniq.to_json %>"
+          data-saved-label="<%= t('pwa.saved_offline') %>"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#5C4F46] dark:text-[#D6CCC2] hover:border-[#C2410C] cursor-pointer transition-colors"
+        >
+          <span>⬇</span>
+          <span><%= t('pwa.save_offline') %></span>
+        </button>
+      </div>
     </div>
   <% end %>
 </section>
 
-<!-- Public Recipes Grid -->
+<!-- Public Recipes Grid (6/page desktop, 4/page mobile) -->
 <% if @recipes.any? %>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
     <% @recipes.each do |recipe| %>
       <%= render 'recipes/card', recipe: recipe, show_owner_actions: false, pantry_match: @pantry_matches[recipe.id] %>
     <% end %>
   </div>
 
   <% if @total_pages > 1 %>
+    <%
+      window_pages = ([1, @total_pages] + ((@current_page - 1)..(@current_page + 1)).to_a)
+        .select { |p| p >= 1 && p <= @total_pages }.uniq.sort
+    %>
     <nav aria-label="Pagination" class="flex flex-wrap items-center justify-center gap-2 mb-12">
       <% if @current_page > 1 %>
         <%= link_to public_recipes_path(request.query_parameters.merge(page: @current_page - 1)),
@@ -264,10 +283,15 @@
         <% end %>
       <% end %>
 
-      <% (1..@total_pages).each do |page_num| %>
+      <% prev_shown = nil %>
+      <% window_pages.each do |page_num| %>
+        <% if prev_shown && (page_num - prev_shown) > 1 %>
+          <span class="px-1.5 text-xs text-[#5C4F46] dark:text-[#9A8E82]">…</span>
+        <% end %>
         <%= link_to page_num,
             public_recipes_path(request.query_parameters.merge(page: page_num)),
             class: "w-9 h-9 inline-flex items-center justify-center rounded-full text-xs font-mono font-semibold transition-colors #{page_num == @current_page ? 'bg-[#C2410C] text-white shadow-sm' : 'border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] hover:border-[#C2410C]'}" %>
+        <% prev_shown = page_num %>
       <% end %>
 
       <% if @current_page < @total_pages %>
