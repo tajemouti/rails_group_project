@@ -28,7 +28,7 @@ RSpec.describe 'Trilingual & Arabic RTL Localization', type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include(recipe.localized_name(:ar))
     expect(response.body).to include(recipe.step_list(:ar).first)
-    expect(response.body).to include(recipe.recipe_foods.first.food.localized_name(:ar))
+    expect(response.body).to include(recipe.recipe_foods.first.display_name(:ar))
   end
 
   it 'renders Arabic food names and units on /foods and /general_shopping_list' do

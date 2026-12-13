@@ -13,10 +13,10 @@ RSpec.describe 'TheMealDB Catalog, Live Import, 6/4 Responsive Pagination & Gemi
   end
 
   describe 'Seeded TheMealDB catalog & legacy purge' do
-    it 'seeds 72 real trilingual TheMealDB public recipes and purges legacy seeded recipes' do
+    it 'seeds 102 real trilingual TheMealDB public recipes (>=10 per cuisine) and purges legacy seeded recipes' do
       public_recipes = Recipe.where(public: true)
-      expect(public_recipes.count).to eq(72)
-      expect(public_recipes.where(external_source: 'themealdb').count).to eq(72)
+      expect(public_recipes.count).to eq(102)
+      expect(public_recipes.where(external_source: 'themealdb').count).to eq(102)
       expect(public_recipes.where(external_source: nil).count).to eq(0)
 
       sample = public_recipes.first

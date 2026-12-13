@@ -16,6 +16,8 @@ Rails.application.routes.draw do
   resources :public_recipes, only: [:index] do
     collection do
       post :import_more
+      get :live_search
+      post :import_single
     end
   end
   resources :foods, only: %i[index new create update destroy] do

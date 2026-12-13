@@ -1,0 +1,53 @@
+<div
+  id="ra-confirm-modal"
+  data-controller="confirm-modal"
+  hidden
+  style="display: none;"
+  aria-hidden="true"
+  role="alertdialog"
+  aria-modal="true"
+  aria-labelledby="ra-confirm-title"
+  aria-describedby="ra-confirm-message"
+  class="fixed inset-0 z-[150] flex items-center justify-center p-4"
+>
+  <div
+    data-action="click->confirm-modal#cancel"
+    class="fixed inset-0 bg-black/55 backdrop-blur-sm transition-opacity"
+  ></div>
+
+  <div
+    data-confirm-modal-target="dialog"
+    class="relative z-10 w-full max-w-md rounded-3xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-6 shadow-2xl space-y-4 transform transition-all"
+  >
+    <div class="flex items-start gap-3.5">
+      <div class="w-11 h-11 rounded-2xl bg-[#C2410C]/12 dark:bg-[#FB923C]/15 text-[#C2410C] dark:text-[#FB923C] flex items-center justify-center shrink-0 text-xl">
+        ⚠
+      </div>
+      <div class="min-w-0 flex-1">
+        <h3 id="ra-confirm-title" data-confirm-modal-target="title" class="font-editorial text-xl font-bold text-[#1F1916] dark:text-[#F7F3EC]">
+          <%= t('modal.confirm_title') %>
+        </h3>
+        <p id="ra-confirm-message" data-confirm-modal-target="message" class="mt-1.5 text-sm leading-relaxed text-[#5C4F46] dark:text-[#C4B7AA]"></p>
+      </div>
+    </div>
+
+    <div class="pt-3 border-t border-[#E8DFD1] dark:border-[#362C26] flex items-center justify-end gap-2.5">
+      <button
+        type="button"
+        data-confirm-modal-target="cancelBtn"
+        data-action="click->confirm-modal#cancel"
+        class="px-4 py-2 rounded-full text-xs font-semibold border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] text-[#5C4F46] dark:text-[#D6CCC2] hover:border-[#C2410C] cursor-pointer transition-colors"
+      >
+        <%= t('modal.cancel') %>
+      </button>
+      <button
+        type="button"
+        data-confirm-modal-target="confirmBtn"
+        data-action="click->confirm-modal#confirm"
+        class="px-5 py-2 rounded-full text-xs font-semibold bg-[#C2410C] hover:bg-[#EA580C] text-white shadow-sm cursor-pointer transition-colors"
+      >
+        <%= t('modal.confirm') %>
+      </button>
+    </div>
+  </div>
+</div>

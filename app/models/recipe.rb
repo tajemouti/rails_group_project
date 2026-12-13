@@ -33,6 +33,14 @@ class Recipe < ApplicationRecord
       .sort_by(&:downcase)
   end
 
+  def self.cuisines_in_scope(scope)
+    scope.distinct.where.not(cuisine: [nil, '']).pluck(:cuisine)
+      .map(&:strip)
+      .reject(&:blank?)
+      .uniq
+      .sort_by(&:downcase)
+  end
+
   scope :public_only, -> { where(public: true) }
   scope :visible_public_for, lambda { |viewer = nil|
     sandbox_ids = User.where(demo_sandbox: true)
@@ -56,10 +64,13 @@ class Recipe < ApplicationRecord
     return all if query.blank?
 
     pattern = "%#{sanitize_sql_like(query.strip)}%"
+    matching_rf_ids = RecipeFood.where(
+      'recipe_foods.ingredient_name ILIKE :q OR CAST(recipe_foods.translations AS TEXT) ILIKE :q', q: pattern
+    ).select(:recipe_id)
     where(
       'recipes.name ILIKE :q OR recipes.description ILIKE :q OR recipes.cuisine ILIKE :q ' \
-      'OR CAST(recipes.translations AS TEXT) ILIKE :q',
-      q: pattern
+      'OR CAST(recipes.translations AS TEXT) ILIKE :q OR recipes.id IN (:rf_ids)',
+      q: pattern, rf_ids: matching_rf_ids
     )
   }
   scope :filter_by_cuisine, ->(cuisine) { cuisine.present? ? where(cuisine: cuisine) : all }

@@ -352,3 +352,14 @@ fr:
     imported_none: "Aucune nouvelle recette disponible pour le moment — réessayez bientôt."
     community_badge: "Communauté"
     community_heading: "Recettes partagées par la communauté"
+  live_search:
+    local_heading: "Dans Recipe Atelier"
+    remote_heading: "Catalogue Mondial (TheMealDB)"
+    importing: "Importation et traduction…"
+    no_results: "Aucun plat correspondant"
+    import_cta: "Importer"
+  modal:
+    confirm_title: "Confirmation"
+    cancel: "Annuler"
+    confirm: "Confirmer"
+    cancel_account_confirm: "Supprimer définitivement votre compte et vos recettes ?"

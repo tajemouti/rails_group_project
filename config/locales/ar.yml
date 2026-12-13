@@ -352,3 +352,14 @@ ar:
     imported_none: "لا توجد وصفات جديدة متاحة حالياً — حاول مجدداً بعد قليل."
     community_badge: "مجتمع الطهاة"
     community_heading: "وصفات شاركها الطهاة"
+  live_search:
+    local_heading: "في Recipe Atelier"
+    remote_heading: "الموسوعة العالمية (TheMealDB)"
+    importing: "جارٍ الاستيراد والترجمة…"
+    no_results: "لم يتم العثور على أطباق مطابقة"
+    import_cta: "استيراد"
+  modal:
+    confirm_title: "تأكيد الإجراء"
+    cancel: "إلغاء"
+    confirm: "تأكيد"
+    cancel_account_confirm: "هل تريد حذف حسابك وجميع وصفاتك نهائياً؟"

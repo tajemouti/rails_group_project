@@ -352,3 +352,14 @@ en:
     imported_none: "No new recipes available right now — try again in a moment."
     community_badge: "Community"
     community_heading: "Community Shared Recipes"
+  live_search:
+    local_heading: "In Recipe Atelier"
+    remote_heading: "Global Catalog (TheMealDB)"
+    importing: "Importing & translating…"
+    no_results: "No matching dishes found"
+    import_cta: "Import"
+  modal:
+    confirm_title: "Please Confirm"
+    cancel: "Cancel"
+    confirm: "Confirm"
+    cancel_account_confirm: "Permanently cancel your account and all recipes?"

@@ -30,13 +30,54 @@ class PublicRecipesController < ApplicationController
     end
   end
 
+  def live_search
+    query = params[:q].to_s.strip
+    base_scope = Recipe.visible_public_for(current_user)
+    local_recipes = filtered_public_recipes(base_scope).limit(6).to_a
+    remote_meals = fetch_remote_search_matches(query)
+
+    render json: {
+      local: local_recipes.map { |r| serialize_local_recipe(r) },
+      remote: remote_meals
+    }
+  end
+
+  def import_single
+    owner = user_signed_in? ? current_user : DemoAccountSeeder.ensure_catalog_chef!
+    recipe = ThemealdbImporterService.new(owner: owner, count: 1).import_by_id(params[:id_meal])
+    return render json: { error: t('catalog.imported_none') }, status: :unprocessable_entity unless recipe
+
+    respond_to do |format|
+      format.json { render json: { id: recipe.id, url: recipe_path(recipe) }, status: :created }
+      format.html { redirect_to recipe_path(recipe), notice: t('catalog.imported_success', count: 1) }
+    end
+  end
+
   private
+
+  def fetch_remote_search_matches(query)
+    return [] if query.length < 2
+
+    owner = user_signed_in? ? current_user : DemoAccountSeeder.ensure_catalog_chef!
+    ThemealdbImporterService.new(owner: owner).search_remote(query, locale: I18n.locale, limit: 5)
+  end
+
+  def serialize_local_recipe(recipe)
+    {
+      id: recipe.id,
+      name: recipe.localized_name,
+      cuisine: recipe.localized_cuisine,
+      total_time: recipe.total_time,
+      image_url: helpers.recipe_image_path(recipe),
+      url: recipe_path(recipe)
+    }
+  end
 
   def load_hero_stats(base_scope)
     @total_public_recipes = base_scope.count
     @average_prep_time = base_scope.average(:preparation_time)&.round || 0
     @cuisines_count = base_scope.distinct.count(:cuisine)
-    @available_cuisines = Recipe.available_cuisines
+    @available_cuisines = Recipe.cuisines_in_scope(base_scope)
     @featured_recipes = curated_featured_recipes(base_scope)
     @featured_recipe = @featured_recipes.first
   end

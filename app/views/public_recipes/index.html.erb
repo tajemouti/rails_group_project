@@ -164,26 +164,48 @@
   </div>
 </section>
 
-<!-- Search & Filter Bar -->
+<!-- Search & Filter Bar with Instant Local + TheMealDB API Live Search -->
 <section
   id="recipe-catalog"
-  data-controller="viewport-pagination"
+  data-controller="viewport-pagination live-search"
   data-viewport-pagination-current-value="<%= @viewport_mode %>"
-  class="mb-8"
+  data-live-search-search-url-value="<%= live_search_public_recipes_path %>"
+  data-live-search-import-url-value="<%= import_single_public_recipes_path %>"
+  data-live-search-local-heading-value="<%= t('live_search.local_heading') %>"
+  data-live-search-remote-heading-value="<%= t('live_search.remote_heading') %>"
+  data-live-search-importing-label-value="<%= t('live_search.importing') %>"
+  data-live-search-no-results-label-value="<%= t('live_search.no_results') %>"
+  data-live-search-import-cta-value="<%= t('live_search.import_cta') %>"
+  class="mb-8 relative"
 >
   <%= form_with url: public_recipes_path, method: :get, local: true,
       class: "rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] p-4 shadow-sm" do |f| %>
     <%= hidden_field_tag :ready, '1' if params[:ready] == '1' %>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
-      <div class="lg:col-span-4">
+      <div class="lg:col-span-4 relative">
         <%= f.text_field :q, value: params[:q], placeholder: t('filters.search_placeholder'),
+            autocomplete: 'off',
+            data: { live_search_target: 'input', action: 'input->live-search#onInput keydown->live-search#onKeydown' },
             class: "w-full rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-4 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] placeholder:text-[#5C4F46]/70 focus:outline-none focus:border-[#C2410C]" %>
+
+        <!-- Floating Live Search Dropdown -->
+        <div
+          data-live-search-target="dropdown"
+          class="hidden absolute top-full start-0 end-0 mt-2 z-50 rounded-2xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FFFDF9] dark:bg-[#221C18] shadow-2xl overflow-hidden max-h-[420px] overflow-y-auto"
+        >
+          <div data-live-search-target="spinner" class="hidden px-4 py-3 flex items-center gap-2 text-xs text-[#5C4F46] dark:text-[#B8ACA0]">
+            <span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-[#C2410C] border-t-transparent animate-spin"></span>
+            <span><%= t('loader.loading') %></span>
+          </div>
+          <div data-live-search-target="results"></div>
+        </div>
       </div>
 
       <div class="lg:col-span-2 min-w-0">
         <%= f.select :cuisine,
             options_for_select([[t('filters.all_cuisines'), '']] + @available_cuisines.map { |c| [t("cuisines.#{c}", default: c), c] }, params[:cuisine]),
             {},
+            data: { live_search_target: 'cuisine', action: 'change->live-search#onInput' },
             class: "w-full min-w-0 max-w-full truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
       </div>
 
@@ -191,6 +213,7 @@
         <%= f.select :difficulty,
             options_for_select([[t('filters.all_difficulties'), '']] + Recipe::DIFFICULTIES.map { |d| [t("difficulties.#{d}", default: d), d] }, params[:difficulty]),
             {},
+            data: { live_search_target: 'difficulty', action: 'change->live-search#onInput' },
             class: "w-full min-w-0 max-w-full truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
       </div>
 
@@ -203,6 +226,7 @@
               [t('filters.under_60'), 60]
             ], params[:max_time]),
             {},
+            data: { live_search_target: 'maxTime', action: 'change->live-search#onInput' },
             class: "w-full min-w-0 max-w-full truncate rounded-xl border border-[#E8DFD1] dark:border-[#362C26] bg-[#FBF8F3] dark:bg-[#161210] px-3 py-2.5 text-sm text-[#1F1916] dark:text-[#F7F3EC] focus:outline-none focus:border-[#C2410C]" %>
       </div>
 
@@ -262,28 +286,6 @@
   </div>
 </section>
 
-<!-- Dedicated Community Shared Recipes Shelf -->
-<% if @community_recipes.any? %>
-  <section class="mb-10 rounded-[2rem] border border-[#4D7C0F]/25 dark:border-[#84CC16]/25 bg-[#4D7C0F]/[0.04] dark:bg-[#84CC16]/[0.05] p-5 sm:p-7">
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-      <div>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16]">
-          ✦ <%= t('catalog.community_badge') %>
-        </span>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mt-1">
-          <%= t('catalog.community_heading') %>
-        </h2>
-      </div>
-      <span class="font-mono text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= @community_recipes.size %></span>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <% @community_recipes.each do |recipe| %>
-        <%= render 'recipes/card', recipe: recipe, show_owner_actions: false, pantry_match: @pantry_matches[recipe.id] %>
-      <% end %>
-    </div>
-  </section>
-<% end %>
-
 <!-- Public Recipes Grid (6/page desktop, 4/page mobile) -->
 <% if @recipes.any? %>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
@@ -330,6 +332,28 @@
     <p class="mt-2 text-sm text-[#5C4F46] dark:text-[#B8ACA0]"><%= t('filters.empty_body') %></p>
     <%= link_to t('filters.reset'), public_recipes_path, class: "inline-block mt-5 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#C2410C] text-white hover:bg-[#EA580C]" %>
   </div>
+<% end %>
+
+<!-- Dedicated Community Shared Recipes Shelf (Directly Above AI Sous-Chef) -->
+<% if @community_recipes.any? %>
+  <section id="community-recipes-shelf" class="mb-10 rounded-[2rem] border border-[#4D7C0F]/25 dark:border-[#84CC16]/25 bg-[#4D7C0F]/[0.04] dark:bg-[#84CC16]/[0.05] p-5 sm:p-7">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#4D7C0F]/15 text-[#4D7C0F] dark:bg-[#84CC16]/15 dark:text-[#84CC16]">
+          ✦ <%= t('catalog.community_badge') %>
+        </span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1916] dark:text-[#F7F3EC] mt-1">
+          <%= t('catalog.community_heading') %>
+        </h2>
+      </div>
+      <span class="font-mono text-xs text-[#5C4F46] dark:text-[#B8ACA0]"><%= @community_recipes.size %></span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @community_recipes.each do |recipe| %>
+        <%= render 'recipes/card', recipe: recipe, show_owner_actions: false, pantry_match: @pantry_matches[recipe.id] %>
+      <% end %>
+    </div>
+  </section>
 <% end %>
 
 <!-- AI Sous-Chef Discovery Companion -->
