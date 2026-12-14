@@ -239,6 +239,7 @@ ar:
     no_account_html: 'جديد في <span dir="ltr">Recipe Atelier</span>؟'
     have_account: "لديك حساب بالفعل؟"
     forgot_password: "نسيت كلمة المرور؟"
+    errors_heading: "يرجى مراجعة الملاحظات التالية:"
   loader:
     loading: "جارٍ تجهيز مطبخك..."
     cold_start: "جارٍ إيقاظ خادم Render (قد يستغرق التشغيل الأول في الخطة المجانية حتى 30 ثانية)..."
@@ -389,6 +390,22 @@ ar:
     mailer_body: "تم طلب رابط لإعادة تعيين كلمة مرورك في Recipe Atelier. اضغط على الزر أدناه لاختيار كلمة مرور جديدة."
     mailer_cta: "إعادة تعيين كلمة المرور"
     mailer_ignore: "إذا لم تطلب ذلك، يمكنك تجاهل هذا البريد بأمان ولن تتغير كلمة مرورك."
+    delivery_error: "تعذّر إرسال بريد استعادة كلمة المرور حالياً. يرجى المحاولة مرة أخرى بعد قليل."
+  account_security:
+    title: "أمان الحساب وكلمة المرور"
+    back_to_studio: "العودة إلى استوديو الحساب"
+    new_password: "كلمة المرور الجديدة"
+    confirm_password: "تأكيد كلمة المرور الجديدة"
+    leave_blank_hint: "اتركه فارغاً إذا كنت لا ترغب في تغييره"
+    min_length_hint: "%{count} أحرف على الأقل"
+    current_password: "كلمة المرور الحالية"
+    current_password_hint: "مطلوبة لتأكيد أي تغيير في البريد الإلكتروني أو كلمة المرور."
+    pending_reconfirmation: "بانتظار تأكيد البريد الإلكتروني %{email}"
+    save_changes_btn: "حفظ التغييرات"
+    danger_zone_title: "منطقة الخطر"
+    delete_account_warning: "حذف حسابك وصفاتك الشخصية ومخزنك ومخطط وجباتك نهائياً. لا يمكن التراجع عن هذا الإجراء."
+    delete_account_btn: "حذف حسابي نهائياً"
+    protected_account_note: "تم تعطيل حذف الحساب هنا لحسابات المشرف العام وجلسات الوضع التجريبي."
   social:
     like: "إعجاب"
     unlike: "إلغاء الإعجاب"

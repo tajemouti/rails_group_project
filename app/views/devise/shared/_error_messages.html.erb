@@ -1,12 +1,9 @@
 <% if resource.errors.any? %>
-  <div id="error_explanation" data-turbo-cache="false">
-    <h2>
-      <%= I18n.t("errors.messages.not_saved",
-                 count: resource.errors.count,
-                 resource: resource.class.model_name.human.downcase)
-       %>
-    </h2>
-    <ul>
+  <div id="error_explanation" data-turbo-cache="false" class="rounded-2xl border border-[#C2410C]/35 bg-[#C2410C]/10 dark:bg-[#FB923C]/10 p-4 text-xs text-[#9A3412] dark:text-[#FDBA74] space-y-1.5">
+    <p class="font-semibold text-sm text-[#C2410C] dark:text-[#FB923C]">
+      <%= t('auth.errors_heading') %>
+    </p>
+    <ul class="list-disc ps-5 space-y-1">
       <% resource.errors.full_messages.each do |message| %>
         <li><%= message %></li>
       <% end %>

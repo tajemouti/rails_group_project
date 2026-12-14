@@ -4,7 +4,7 @@ Rails.application.routes.draw do
   match '/health', to: 'health#preflight', via: :options
   get '/tts', to: 'tts#show', as: :tts
 
-  devise_for :users, controllers: { sessions: 'users/sessions' }
+  devise_for :users, controllers: { sessions: 'users/sessions', passwords: 'users/passwords' }
 
   root 'public_recipes#index'
 
