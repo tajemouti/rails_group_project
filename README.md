@@ -50,6 +50,8 @@
 - **AI Sous-Chef (`POST /ai_sous_chef`):** Context-aware dish ideas, smart ingredient swaps, chef technique tips, and pantry boosters inside a Turbo Frame.
 - **1-Click Live Demo (`POST /demo_session`):** Instant access to a pre-seeded chef account (`chef@recipeatelier.app`) with 20 pantry ingredients and 7 curated recipes.
 
+[![Architecture diagram of tajemouti/rails_group_project](https://gitdiagram.com/tajemouti/rails_group_project/diagram.png)](https://gitdiagram.com/tajemouti/rails_group_project?utm_source=readme&utm_medium=picture)
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## 🚀 Live Demo <a name="live-demo"></a>
